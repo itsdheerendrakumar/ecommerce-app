@@ -7,6 +7,11 @@ import { DELIVERY_PAYOUT_PER_ORDER_INR } from "@/constants/delivery";
 import DeliveryPartner from "@/models/delivery-partner.model";
 import Order from "@/models/order.model";
 import { syncDeliveryPartnerDutyStatus } from "./rider-state.service";
+import {
+  createNotificationService,
+  dismissEntityNotificationsForRecipientService,
+  notifyAdminsService,
+} from "@/services/notification.service";
 
 export interface GetDeliveryOrdersParams {
   scope?: "active" | "history";
@@ -171,6 +176,59 @@ export async function updateDeliveryOrderStatusService(
   }
 
   const dutyStatus = await syncDeliveryPartnerDutyStatus(userId);
+
+  const metadata = {
+    order_number: order.order_number,
+    order_status: newStatus,
+  };
+  const adminOrderSearchUrl = `/admin/orders?search=${encodeURIComponent(order.order_number)}`;
+
+  if (newStatus === "out_for_delivery") {
+    await dismissEntityNotificationsForRecipientService(
+      userId,
+      order._id,
+      ["order_assigned", "order_ready_for_pickup"]
+    );
+    await createNotificationService({
+      recipient_id: order.user_id,
+      recipient_role: "customer",
+      type: "order_out_for_delivery",
+      title: "Order Out for Delivery",
+      message: `Order #${order.order_number} is out for delivery and on the way to you.`,
+      action_url: "/customer/orders",
+      entity_type: "order",
+      entity_id: order._id,
+      metadata,
+    });
+  } else if (newStatus === "delivered") {
+    await dismissEntityNotificationsForRecipientService(
+      userId,
+      order._id,
+      ["order_assigned", "order_ready_for_pickup"]
+    );
+    await Promise.all([
+      createNotificationService({
+        recipient_id: order.user_id,
+        recipient_role: "customer",
+        type: "order_delivered",
+        title: "Order Delivered",
+        message: `Order #${order.order_number} has been delivered. Thank you for shopping with us!`,
+        action_url: "/customer/orders",
+        entity_type: "order",
+        entity_id: order._id,
+        metadata,
+      }),
+      notifyAdminsService({
+        type: "order_delivered",
+        title: "Order Delivered",
+        message: `Order #${order.order_number} has been marked as delivered.`,
+        action_url: adminOrderSearchUrl,
+        entity_type: "order",
+        entity_id: order._id,
+        metadata,
+      }),
+    ]);
+  }
 
   return {
     order,

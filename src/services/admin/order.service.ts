@@ -7,6 +7,10 @@ import PaymentTransaction from "@/models/payment.model";
 import Product from "@/models/product.model";
 import User from "@/models/user.model";
 import { syncDeliveryPartnerDutyStatus } from "@/services/delivery/rider-state.service";
+import {
+  createNotificationService,
+  dismissEntityNotificationsForRecipientService,
+} from "@/services/notification.service";
 
 export interface GetAdminOrdersParams {
   search?: string;
@@ -291,7 +295,112 @@ export async function updateAdminOrderStatusService(
     await syncDeliveryPartnerDutyStatus(order.delivery_partner_id);
   }
 
+  await dispatchAdminOrderStatusNotifications(order, newStatus, cancelReason);
+
   return order;
+}
+
+async function dispatchAdminOrderStatusNotifications(
+  order: IOrder,
+  newStatus: OrderStatus,
+  cancelReason?: string
+): Promise<void> {
+  const locationParts = [
+    order.shipping_address?.city,
+    order.shipping_address?.pin_code,
+  ].filter(Boolean);
+  const locationLabel = locationParts.length > 0 ? ` (${locationParts.join(", ")})` : "";
+  const metadata = {
+    order_number: order.order_number,
+    order_status: newStatus,
+  };
+
+  if (newStatus === "processing") {
+    await createNotificationService({
+      recipient_id: order.user_id,
+      recipient_role: "customer",
+      type: "order_processing",
+      title: "Order Being Packed",
+      message: `Order #${order.order_number} is now being packed and prepared for dispatch.`,
+      action_url: "/customer/orders",
+      entity_type: "order",
+      entity_id: order._id,
+      metadata,
+    });
+    return;
+  }
+
+  if (newStatus === "shipped") {
+    await createNotificationService({
+      recipient_id: order.user_id,
+      recipient_role: "customer",
+      type: "order_shipped",
+      title: "Order Shipped",
+      message: `Order #${order.order_number} has been dispatched and handed to our delivery partner.`,
+      action_url: "/customer/orders",
+      entity_type: "order",
+      entity_id: order._id,
+      metadata,
+    });
+
+    if (order.delivery_partner_id) {
+      await dismissEntityNotificationsForRecipientService(
+        order.delivery_partner_id,
+        order._id,
+        ["order_assigned"]
+      );
+      await createNotificationService({
+        recipient_id: order.delivery_partner_id,
+        recipient_role: "delivery-partner",
+        type: "order_ready_for_pickup",
+        title: "Order Ready for Pickup",
+        message: `Order #${order.order_number}${locationLabel} is packed and ready for pickup.`,
+        action_url: "/delivery",
+        entity_type: "order",
+        entity_id: order._id,
+        metadata,
+      });
+    }
+    return;
+  }
+
+  if (newStatus === "cancelled" || newStatus === "returned") {
+    const isCancelled = newStatus === "cancelled";
+    await createNotificationService({
+      recipient_id: order.user_id,
+      recipient_role: "customer",
+      type: isCancelled ? "order_cancelled" : "order_returned",
+      title: isCancelled ? "Order Cancelled" : "Order Returned",
+      message: isCancelled
+        ? `Order #${order.order_number} has been cancelled.${cancelReason ? ` Reason: ${cancelReason}` : ""}`
+        : `Order #${order.order_number} has been marked as returned.`,
+      action_url: "/customer/orders",
+      entity_type: "order",
+      entity_id: order._id,
+      metadata,
+    });
+
+    if (order.delivery_partner_id) {
+      await dismissEntityNotificationsForRecipientService(
+        order.delivery_partner_id,
+        order._id,
+        ["order_assigned", "order_ready_for_pickup"]
+      );
+      await createNotificationService({
+        recipient_id: order.delivery_partner_id,
+        recipient_role: "delivery-partner",
+        type: isCancelled ? "order_cancelled" : "order_returned",
+        title: isCancelled ? "Assigned Order Cancelled" : "Assigned Order Returned",
+        message: isCancelled
+          ? `Order #${order.order_number} was cancelled and removed from active deliveries.`
+          : `Order #${order.order_number} was marked as returned.`,
+        action_url: "/delivery/history",
+        entity_type: "order",
+        entity_id: order._id,
+        metadata,
+      });
+    }
+  }
 }
 
 export async function assignDeliveryPartnerService(
@@ -333,6 +442,11 @@ export async function assignDeliveryPartnerService(
     );
   }
 
+  const previousPartnerId = order.delivery_partner_id
+    ? order.delivery_partner_id.toString()
+    : null;
+  const nextPartnerId = deliveryPartner._id.toString();
+
   order.delivery_partner_id = deliveryPartner._id;
 
   if (order.order_status === "confirmed") {
@@ -340,5 +454,54 @@ export async function assignDeliveryPartnerService(
   }
 
   await order.save();
+
+  if (previousPartnerId !== nextPartnerId) {
+    const metadata = {
+      order_number: order.order_number,
+      order_status: order.order_status,
+    };
+
+    if (previousPartnerId) {
+      await dismissEntityNotificationsForRecipientService(
+        previousPartnerId,
+        order._id,
+        ["order_assigned", "order_ready_for_pickup"]
+      );
+      await createNotificationService({
+        recipient_id: previousPartnerId,
+        recipient_role: "delivery-partner",
+        type: "order_reassigned",
+        title: "Order Reassigned",
+        message: `Order #${order.order_number} was reassigned to another delivery partner.`,
+        action_url: "/delivery",
+        entity_type: "order",
+        entity_id: order._id,
+        metadata,
+      });
+    }
+
+    const locationParts = [
+      order.shipping_address?.city,
+      order.shipping_address?.pin_code,
+    ].filter(Boolean);
+    const locationLabel = locationParts.length > 0 ? ` (${locationParts.join(", ")})` : "";
+    const statusHint =
+      order.order_status === "shipped"
+        ? "Ready for pickup!"
+        : "Preparing at store for dispatch.";
+
+    await createNotificationService({
+      recipient_id: deliveryPartner._id,
+      recipient_role: "delivery-partner",
+      type: "order_assigned",
+      title: "New Order Assigned",
+      message: `Order #${order.order_number}${locationLabel} assigned to you. ${statusHint}`,
+      action_url: "/delivery",
+      entity_type: "order",
+      entity_id: order._id,
+      metadata,
+    });
+  }
+
   return order;
 }

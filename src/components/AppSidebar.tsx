@@ -27,7 +27,7 @@ import {
 } from "@/components/ui/sidebar";
 import { Button } from "./ui/button";
 import { LogOut, LogIn } from "lucide-react";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { logout } from "@/lib/client-api/auth";
 import { useRouter } from "next/navigation";
 import { cn, getInitials } from "@/lib/utils";
@@ -36,6 +36,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const pathname = usePathname();
   const storeUser = useAppStore((state) => state.user);
   const clearUser = useAppStore((state) => state.clearUser);
+  const queryClient = useQueryClient();
   const router = useRouter();
   const { profileQuery } = useMe();
 
@@ -53,6 +54,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
     mutationFn: logout,
     onSuccess: () => {
       localStorage.clear();
+      queryClient.clear();
       clearUser();
       window.location.href = "/login";
     },
@@ -115,7 +117,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           className={cn(
             "transition-all duration-150",
             isActive &&
-              "bg-primary text-primary-foreground font-semibold shadow-xs hover:bg-primary/90 hover:text-primary-foreground"
+            "bg-primary text-primary-foreground font-semibold shadow-xs hover:bg-primary/90 hover:text-primary-foreground"
           )}
         >
           <div className="relative flex items-center justify-center shrink-0">

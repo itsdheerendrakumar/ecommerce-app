@@ -5,6 +5,10 @@ import Order from "@/models/order.model";
 import PaymentTransaction, { ICardDetails } from "@/models/payment.model";
 import Product from "@/models/product.model";
 import StripeWebhookEvent from "@/models/stripe-event.model";
+import {
+  createNotificationService,
+  notifyAdminsService,
+} from "@/services/notification.service";
 
 /**
  * Service to process verified Stripe webhook events.
@@ -159,6 +163,35 @@ async function handlePaymentIntentSucceeded(paymentIntent: Stripe.PaymentIntent)
     { new: true }
   );
 
+  const metadata = {
+    order_number: order.order_number,
+    order_status: order.order_status,
+  };
+  const adminOrderSearchUrl = `/admin/orders?search=${encodeURIComponent(order.order_number)}`;
+
+  await Promise.all([
+    createNotificationService({
+      recipient_id: order.user_id,
+      recipient_role: "customer",
+      type: "order_confirmed",
+      title: "Order Confirmed",
+      message: `Payment received! Order #${order.order_number} is confirmed.`,
+      action_url: "/customer/orders",
+      entity_type: "order",
+      entity_id: order._id,
+      metadata,
+    }),
+    notifyAdminsService({
+      type: "new_order_placed",
+      title: "New Paid Order",
+      message: `Order #${order.order_number} (${order.shipping_address?.recipient_name || order.customer_email}) is ready for fulfillment.`,
+      action_url: adminOrderSearchUrl,
+      entity_type: "order",
+      entity_id: order._id,
+      metadata,
+    }),
+  ]);
+
   console.log(`[Stripe Webhook] Successfully fulfilled Order: ${order.order_number}`);
 }
 
@@ -174,6 +207,8 @@ async function handlePaymentIntentFailed(paymentIntent: Stripe.PaymentIntent) {
   const order = orderId
     ? await Order.findById(orderId)
     : await Order.findOne({ stripe_payment_intent_id: paymentIntentId });
+
+  const wasAlreadyFailed = order?.payment_status === "failed";
 
   if (order) {
     order.payment_status = "failed";
@@ -191,6 +226,37 @@ async function handlePaymentIntentFailed(paymentIntent: Stripe.PaymentIntent) {
     }
   );
 
+  if (order && !wasAlreadyFailed) {
+    const metadata = {
+      order_number: order.order_number,
+      order_status: order.order_status,
+    };
+    const adminOrderSearchUrl = `/admin/orders?search=${encodeURIComponent(order.order_number)}`;
+
+    await Promise.all([
+      createNotificationService({
+        recipient_id: order.user_id,
+        recipient_role: "customer",
+        type: "payment_failed",
+        title: "Payment Failed",
+        message: `Payment failed for Order #${order.order_number}. Please retry checkout.`,
+        action_url: "/customer/orders",
+        entity_type: "order",
+        entity_id: order._id,
+        metadata,
+      }),
+      notifyAdminsService({
+        type: "payment_failed",
+        title: "Payment Failed",
+        message: `Payment failed for Order #${order.order_number}.`,
+        action_url: adminOrderSearchUrl,
+        entity_type: "order",
+        entity_id: order._id,
+        metadata,
+      }),
+    ]);
+  }
+
   console.warn(`[Stripe Webhook] Payment failed for PaymentIntent: ${paymentIntentId}`);
 }
 
@@ -206,6 +272,7 @@ async function handleChargeRefunded(charge: Stripe.Charge) {
   const order = await Order.findOne({ stripe_payment_intent_id: paymentIntentId });
   if (!order) return;
 
+  const wasAlreadyReturned = order.order_status === "returned";
   const isFullRefund = charge.refunded;
   order.payment_status = isFullRefund ? "refunded" : "partially_refunded";
   if (isFullRefund) {
@@ -229,6 +296,23 @@ async function handleChargeRefunded(charge: Stripe.Charge) {
       refunds: refundDetails,
     }
   );
+
+  if (isFullRefund && !wasAlreadyReturned) {
+    await createNotificationService({
+      recipient_id: order.user_id,
+      recipient_role: "customer",
+      type: "order_returned",
+      title: "Order Refunded",
+      message: `Order #${order.order_number} has been fully refunded.`,
+      action_url: "/customer/orders",
+      entity_type: "order",
+      entity_id: order._id,
+      metadata: {
+        order_number: order.order_number,
+        order_status: order.order_status,
+      },
+    });
+  }
 
   console.log(`[Stripe Webhook] Processed refund for Order: ${order.order_number}`);
 }

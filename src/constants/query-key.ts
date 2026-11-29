@@ -11,4 +11,5 @@ export const queryKeys = {
   adminOverview: "adminOverview",
   deliveryOrders: "deliveryOrders",
   deliveryStats: "deliveryStats",
+  notifications: "notifications",
 } as const;

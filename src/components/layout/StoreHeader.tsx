@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SidebarTrigger } from "@/components/ui/sidebar";
+import { NotificationBell } from "@/components/layout/NotificationBell";
 import { useAppStore } from "@/store/useAppStore";
 import { getInitials, cn } from "@/lib/utils";
 import { Heart, ShoppingCart, LogIn, LayoutDashboard, Truck } from "lucide-react";
@@ -118,6 +119,9 @@ export function StoreHeader() {
             )}
           </Button>
         </Link>
+
+        {/* Notification Bell (authenticated users) */}
+        {user && <NotificationBell />}
 
         {/* User Profile / Sign In */}
         {user ? (

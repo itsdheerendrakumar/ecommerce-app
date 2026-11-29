@@ -1,6 +1,7 @@
 "use client";
 
 import { SidebarTrigger } from "@/components/ui/sidebar";
+import { NotificationBell } from "@/components/layout/NotificationBell";
 import { useAppStore } from "@/store/useAppStore";
 import { getInitials } from "@/lib/utils";
 
@@ -16,6 +17,7 @@ export function ProtectedHeader() {
       </div>
 
       <div className="flex items-center gap-3">
+        {user && <NotificationBell />}
         {user && (
           <div className="flex items-center gap-2.5">
             <div
