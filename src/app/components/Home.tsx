@@ -145,7 +145,7 @@ export default function Home() {
                                         </span>
                                         <h3 className="font-bold text-sm line-clamp-1 mb-2">{product.name}</h3>
                                         <div className="flex justify-between items-center mt-auto pt-2">
-                                            <span className="font-black text-base">${product.price.toFixed(2)}</span>
+                                            <span className="font-black text-base">₹{product.price.toLocaleString("en-IN")}</span>
                                             <Link href={`/product/${product.id}`}>
                                                 <Button size="sm" variant="outline" className="rounded-full text-xs font-semibold h-7 px-3">
                                                     Details
@@ -168,9 +168,9 @@ export default function Home() {
                             <Truck className="w-5 h-5" />
                         </div>
                         <div>
-                            <h3 className="font-bold text-sm mb-1">Free Delivery Worldwide</h3>
+                            <h3 className="font-bold text-sm mb-1">Free Delivery Across India</h3>
                             <p className="text-xs text-muted-foreground leading-relaxed">
-                                Complimentary shipping on orders over $200 with real-time package tracking.
+                                Complimentary shipping on orders over ₹500 with real-time package tracking.
                             </p>
                         </div>
                     </div>

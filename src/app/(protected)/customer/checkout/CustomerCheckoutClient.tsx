@@ -438,7 +438,7 @@ export default function CustomerCheckoutClient() {
                       <p className="text-[11px] text-muted-foreground">Qty: {item.quantity}</p>
                     </div>
                     <span className="text-xs font-bold">
-                      ₹{(item.product.price * item.quantity).toFixed(2)}
+                      ₹{(item.product.price * item.quantity).toLocaleString("en-IN")}
                     </span>
                   </div>
                 ))}
@@ -448,7 +448,7 @@ export default function CustomerCheckoutClient() {
               <div className="border-t pt-3.5 space-y-2 text-xs">
                 <div className="flex justify-between text-muted-foreground">
                   <span>Subtotal</span>
-                  <span className="font-semibold text-foreground">₹{subtotal.toFixed(2)}</span>
+                  <span className="font-semibold text-foreground">₹{subtotal.toLocaleString("en-IN")}</span>
                 </div>
                 <div className="flex justify-between text-muted-foreground">
                   <span>Delivery Fee</span>
@@ -456,18 +456,18 @@ export default function CustomerCheckoutClient() {
                     {shippingFee === 0 ? (
                       <span className="text-emerald-600 font-bold">FREE</span>
                     ) : (
-                      `₹${shippingFee.toFixed(2)}`
+                      `₹${shippingFee.toLocaleString("en-IN")}`
                     )}
                   </span>
                 </div>
                 {shippingFee > 0 && (
                   <p className="text-[10px] text-muted-foreground">
-                    Add ₹{(500 - subtotal).toFixed(2)} more for free delivery!
+                    Add ₹{(500 - subtotal).toLocaleString("en-IN")} more for free delivery!
                   </p>
                 )}
                 <div className="border-t pt-2.5 flex justify-between font-black text-base text-foreground">
                   <span>Total Payable</span>
-                  <span className="text-primary text-lg">₹{total.toFixed(2)}</span>
+                  <span className="text-primary text-lg">₹{total.toLocaleString("en-IN")}</span>
                 </div>
               </div>
             </CardContent>

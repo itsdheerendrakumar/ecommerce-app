@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { AdminOverviewData } from "@/types/admin-overview";
 import {
-  DollarSign,
+  IndianRupee,
   ShoppingCart,
   Clock,
   Package,
@@ -70,7 +70,7 @@ export function OverviewKpis({ data, isLoading }: OverviewKpisProps) {
     );
   }
 
-  const { kpis, catalogSummary, usersAndFleet, currency } = data;
+  const { kpis, catalogSummary, usersAndFleet } = data;
   const stockAlertsCount = catalogSummary.outOfStockCount + catalogSummary.lowStockCount;
 
   return (
@@ -82,19 +82,19 @@ export function OverviewKpis({ data, isLoading }: OverviewKpisProps) {
             Net Revenue
           </CardTitle>
           <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-            <DollarSign className="w-4 h-4" />
+            <IndianRupee className="w-4 h-4" />
           </div>
         </CardHeader>
         <CardContent className="space-y-2">
           <div className="flex items-baseline justify-between gap-2 flex-wrap">
             <p className="text-2xl sm:text-3xl font-black text-foreground tracking-tight">
-              {formatCurrency(kpis.netRevenue, currency)}
+              {formatCurrency(kpis.netRevenue)}
             </p>
             <DeltaPill delta={kpis.revenueDeltaPercent} />
           </div>
           <p className="text-[11px] text-muted-foreground">
-            Gross {formatCurrency(kpis.grossRevenue, currency)} • Refunded{" "}
-            {formatCurrency(kpis.refundedAmount, currency)}
+            Gross {formatCurrency(kpis.grossRevenue)} • Refunded{" "}
+            {formatCurrency(kpis.refundedAmount)}
           </p>
         </CardContent>
       </Card>
@@ -119,7 +119,7 @@ export function OverviewKpis({ data, isLoading }: OverviewKpisProps) {
           <p className="text-[11px] text-muted-foreground">
             Paid: <span className="font-semibold text-foreground">{kpis.paidOrders}</span> • AOV{" "}
             <span className="font-semibold text-foreground">
-              {formatCurrency(kpis.averageOrderValue, currency)}
+              {formatCurrency(kpis.averageOrderValue)}
             </span>
           </p>
         </CardContent>

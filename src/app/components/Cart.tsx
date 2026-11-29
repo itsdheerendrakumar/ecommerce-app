@@ -65,7 +65,7 @@ export default function Cart() {
                           {item.product.category}
                         </span>
                         <h3 className="font-bold text-base truncate">{item.product.name}</h3>
-                        <p className="text-xs text-muted-foreground">${item.product.price.toFixed(2)} each</p>
+                        <p className="text-xs text-muted-foreground">₹{item.product.price.toLocaleString("en-IN")} each</p>
 
                         <div className="flex items-center justify-center sm:justify-start gap-2 pt-2">
                           <button
@@ -88,7 +88,7 @@ export default function Cart() {
 
                       <div className="flex flex-col items-end justify-between self-stretch gap-2">
                         <p className="font-extrabold text-lg text-foreground">
-                          ${(item.product.price * item.quantity).toFixed(2)}
+                          ₹{(item.product.price * item.quantity).toLocaleString("en-IN")}
                         </p>
                         <Button
                           variant="ghost"
@@ -113,7 +113,7 @@ export default function Cart() {
                 <CardContent className="space-y-3.5 text-sm">
                   <div className="flex justify-between text-muted-foreground">
                     <span>Subtotal</span>
-                    <span className="font-semibold text-foreground">${total.toFixed(2)}</span>
+                    <span className="font-semibold text-foreground">₹{total.toLocaleString("en-IN")}</span>
                   </div>
                   <div className="flex justify-between text-muted-foreground">
                     <span>Estimated Shipping</span>
@@ -121,7 +121,7 @@ export default function Cart() {
                   </div>
                   <div className="border-t pt-3.5 flex justify-between font-black text-xl">
                     <span>Total</span>
-                    <span className="text-primary">${total.toFixed(2)}</span>
+                    <span className="text-primary">₹{total.toLocaleString("en-IN")}</span>
                   </div>
                 </CardContent>
                 <CardFooter>

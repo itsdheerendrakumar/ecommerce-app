@@ -129,8 +129,6 @@ export default function CustomerOrdersClient() {
               ? format(new Date(order.createdAt), "dd MMM yyyy, hh:mm a")
               : "Recent";
 
-            const currencySymbol = order.currency?.toLowerCase() === "inr" ? "₹" : "$";
-
             return (
               <Card key={order._id} className="overflow-hidden rounded-2xl border shadow-xs">
                 <CardHeader className="bg-muted/30 border-b p-5">
@@ -175,7 +173,7 @@ export default function CustomerOrdersClient() {
                           <p className="text-xs text-muted-foreground">Qty: {item.quantity}</p>
                         </div>
                         <p className="font-bold text-sm text-foreground">
-                          {currencySymbol}{item.total_price.toFixed(2)}
+                          ₹{item.total_price.toLocaleString("en-IN")}
                         </p>
                       </div>
                     ))}
@@ -194,7 +192,7 @@ export default function CustomerOrdersClient() {
                     <div className="sm:text-right">
                       <p className="text-xs text-muted-foreground">Total Amount</p>
                       <p className="text-xl font-black text-primary">
-                        {currencySymbol}{order.pricing.total_amount.toFixed(2)}
+                        ₹{order.pricing.total_amount.toLocaleString("en-IN")}
                       </p>
                     </div>
                   </div>

@@ -67,7 +67,7 @@ export interface IOrder extends Document {
   shipping_address: IOrderAddress;       // Immutable address snapshot
   billing_address?: IOrderAddress;
   pricing: IOrderPricing;                // Financial breakdown
-  currency: string;                      // ISO currency code in lowercase (e.g. 'usd', 'inr')
+  currency: string;                      // ISO currency code in lowercase ('inr')
   order_status: OrderStatus;
   payment_status: PaymentStatus;
   payment_method: PaymentMethod;
@@ -245,6 +245,7 @@ const orderSchema = new Schema<IOrder>(
     currency: {
       type: String,
       required: true,
+      enum: ["inr"],
       default: "inr",
       lowercase: true,
       trim: true,

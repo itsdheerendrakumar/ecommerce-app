@@ -283,11 +283,11 @@ export default function Shop() {
                     <div className="flex items-baseline justify-between mt-auto pt-3 border-t">
                       <div className="flex items-baseline gap-1.5">
                         <span className="font-extrabold text-base text-foreground">
-                          ${product.price.toFixed(2)}
+                          ₹{product.price.toLocaleString("en-IN")}
                         </span>
                         {product.originalPrice && (
                           <span className="text-xs text-muted-foreground line-through">
-                            ${product.originalPrice.toFixed(2)}
+                            ₹{product.originalPrice.toLocaleString("en-IN")}
                           </span>
                         )}
                       </div>

@@ -6,7 +6,7 @@ import {
   Users,
   Settings,
   History,
-  DollarSign,
+  IndianRupee,
   User,
   Shield,
   Truck,
@@ -118,7 +118,7 @@ export const adminNavItems: NavItem[] = [
 export const deliveryNavItems: NavItem[] = [
   { name: "Active Deliveries", path: APP_ROUTES.DELIVERY.PORTAL, icon: LayoutDashboard, isProtected: true },
   { name: "Order History", path: APP_ROUTES.DELIVERY.HISTORY, icon: History, isProtected: true },
-  { name: "Earnings", path: APP_ROUTES.DELIVERY.EARNINGS, icon: DollarSign, isProtected: true },
+  { name: "Earnings", path: APP_ROUTES.DELIVERY.EARNINGS, icon: IndianRupee, isProtected: true },
   { name: "Profile", path: APP_ROUTES.DELIVERY.PROFILE, icon: User, isProtected: true },
 ];
 

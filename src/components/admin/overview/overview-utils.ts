@@ -1,32 +1,22 @@
 import type { OrderStatus } from "@/models/order.model";
 import { DUTY_STATUS_CONFIG } from "@/constants/delivery";
 
-export function formatCurrency(amount: number, currency: string = "inr"): string {
-  const isInr = currency?.toLowerCase() === "inr";
-  const symbol = isInr ? "₹" : "$";
-  const locale = isInr ? "en-IN" : "en-US";
-  const formatted = Number(amount || 0).toLocaleString(locale, {
-    minimumFractionDigits: amount % 1 === 0 ? 0 : 2,
+export function formatCurrency(amount: number): string {
+  const safeAmount = Number(amount || 0);
+  const formatted = safeAmount.toLocaleString("en-IN", {
+    minimumFractionDigits: Number.isInteger(safeAmount) ? 0 : 2,
     maximumFractionDigits: 2,
   });
-  return `${symbol}${formatted}`;
+  return `₹${formatted}`;
 }
 
-export function formatCompactCurrency(amount: number, currency: string = "inr"): string {
-  const isInr = currency?.toLowerCase() === "inr";
-  const symbol = isInr ? "₹" : "$";
+export function formatCompactCurrency(amount: number): string {
   const val = Number(amount || 0);
 
-  if (isInr) {
-    if (val >= 10000000) return `${symbol}${(val / 10000000).toFixed(1)}Cr`;
-    if (val >= 100000) return `${symbol}${(val / 100000).toFixed(1)}L`;
-    if (val >= 1000) return `${symbol}${(val / 1000).toFixed(1)}k`;
-    return `${symbol}${Math.round(val)}`;
-  }
-
-  if (val >= 1000000) return `${symbol}${(val / 1000000).toFixed(1)}M`;
-  if (val >= 1000) return `${symbol}${(val / 1000).toFixed(1)}k`;
-  return `${symbol}${Math.round(val)}`;
+  if (val >= 10000000) return `₹${(val / 10000000).toFixed(1)}Cr`;
+  if (val >= 100000) return `₹${(val / 100000).toFixed(1)}L`;
+  if (val >= 1000) return `₹${(val / 1000).toFixed(1)}k`;
+  return `₹${Math.round(val)}`;
 }
 
 export const ORDER_STATUS_STYLE_MAP: Record<

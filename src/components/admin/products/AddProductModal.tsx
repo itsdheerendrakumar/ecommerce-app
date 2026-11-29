@@ -15,7 +15,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import {
   Package,
-  DollarSign,
+  IndianRupee,
   Layers,
   Hash,
   FileText,
@@ -663,15 +663,15 @@ export function AddProductModal({ open, onOpenChange, onSuccess }: AddProductMod
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <Label htmlFor="product-price">Selling Price ($) *</Label>
+                <Label htmlFor="product-price">Selling Price (₹) *</Label>
                 <div className="relative">
-                  <DollarSign className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
+                  <IndianRupee className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
                   <input
                     id="product-price"
                     type="number"
                     step="0.01"
                     min="0"
-                    placeholder="0.00"
+                    placeholder="0"
                     {...register("price", { valueAsNumber: true })}
                     className={inputClass(!!errors.price)}
                   />
@@ -686,17 +686,17 @@ export function AddProductModal({ open, onOpenChange, onSuccess }: AddProductMod
 
               <div className="space-y-1.5">
                 <Label htmlFor="product-original-price">
-                  Original Price ($){" "}
+                  Original Price (₹){" "}
                   <span className="text-muted-foreground font-normal">(optional)</span>
                 </Label>
                 <div className="relative">
-                  <DollarSign className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
+                  <IndianRupee className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
                   <input
                     id="product-original-price"
                     type="number"
                     step="0.01"
                     min="0"
-                    placeholder="0.00"
+                    placeholder="0"
                     {...register("originalPrice", { valueAsNumber: true })}
                     className={inputClass(!!errors.originalPrice)}
                   />

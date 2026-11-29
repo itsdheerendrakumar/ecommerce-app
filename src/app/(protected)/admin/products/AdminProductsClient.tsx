@@ -308,10 +308,10 @@ export default function AdminProductsClient() {
                       {product.name}
                     </h3>
                     <div className="flex items-baseline gap-2">
-                      <p className="text-lg font-black text-foreground">${product.price.toFixed(2)}</p>
+                      <p className="text-lg font-black text-foreground">₹{product.price.toLocaleString("en-IN")}</p>
                       {product.originalPrice && (
                         <p className="text-xs text-muted-foreground line-through">
-                          ${product.originalPrice.toFixed(2)}
+                          ₹{product.originalPrice.toLocaleString("en-IN")}
                         </p>
                       )}
                     </div>

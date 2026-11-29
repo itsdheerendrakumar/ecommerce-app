@@ -50,7 +50,6 @@ function ChartSkeletonCard({
 
 export function OverviewCharts({ data, isLoading }: OverviewChartsProps) {
   const router = useRouter();
-  const currency = data?.currency || "inr";
 
   const paymentMethods = useMemo(
     () => data?.charts.paymentBreakdown.byMethod ?? [],
@@ -131,7 +130,7 @@ export function OverviewCharts({ data, isLoading }: OverviewChartsProps) {
             style: { fontSize: "11px", fontWeight: 600 },
           },
           labels: {
-            formatter: (val) => formatCompactCurrency(val ?? 0, currency),
+            formatter: (val) => formatCompactCurrency(val ?? 0),
           },
         },
         {
@@ -152,7 +151,7 @@ export function OverviewCharts({ data, isLoading }: OverviewChartsProps) {
         intersect: false,
         y: [
           {
-            formatter: (val) => formatCurrency(val ?? 0, currency),
+            formatter: (val) => formatCurrency(val ?? 0),
           },
           {
             formatter: (val) => `${Math.round(val ?? 0)} order(s)`,
@@ -164,7 +163,7 @@ export function OverviewCharts({ data, isLoading }: OverviewChartsProps) {
         horizontalAlign: "right",
       },
     };
-  }, [data, currency]);
+  }, [data]);
 
   // 2. Payment Methods Donut Chart
   const totalMethodOrders = paymentMethods.reduce((acc, m) => acc + m.count, 0);
@@ -216,7 +215,7 @@ export function OverviewCharts({ data, isLoading }: OverviewChartsProps) {
           formatter: (val, opts) => {
             const idx = opts?.seriesIndex ?? -1;
             const method = idx >= 0 ? paymentMethods[idx] : undefined;
-            const rev = method ? formatCurrency(method.revenue, currency) : "";
+            const rev = method ? formatCurrency(method.revenue) : "";
             return `${val ?? 0} orders (${rev})`;
           },
         },
@@ -225,7 +224,7 @@ export function OverviewCharts({ data, isLoading }: OverviewChartsProps) {
         position: "bottom",
       },
     };
-  }, [paymentMethods, totalMethodOrders, currency]);
+  }, [paymentMethods, totalMethodOrders]);
 
   // 3. Order Fulfillment Pipeline (Horizontal Bar Chart)
   const totalStatusOrders = statusItems.reduce((acc, s) => acc + s.count, 0);
@@ -287,13 +286,13 @@ export function OverviewCharts({ data, isLoading }: OverviewChartsProps) {
           formatter: (val, opts) => {
             const idx = opts?.dataPointIndex ?? -1;
             const item = idx >= 0 ? statusItems[idx] : undefined;
-            const rev = item ? formatCurrency(item.revenue, currency) : "";
+            const rev = item ? formatCurrency(item.revenue) : "";
             return `${val ?? 0} orders • ${rev}`;
           },
         },
       },
     };
-  }, [statusItems, currency, router]);
+  }, [statusItems, router]);
 
   // 4. Revenue by Category (Horizontal Bar Chart)
   const categorySeries = useMemo(
@@ -335,14 +334,14 @@ export function OverviewCharts({ data, isLoading }: OverviewChartsProps) {
       },
       dataLabels: {
         enabled: true,
-        formatter: (val) => formatCompactCurrency(Number(val ?? 0), currency),
+        formatter: (val) => formatCompactCurrency(Number(val ?? 0)),
         style: { fontSize: "11px", fontWeight: 700 },
       },
       legend: { show: false },
       xaxis: {
         categories: categoryItems.map((c) => c.category),
         labels: {
-          formatter: (val) => formatCompactCurrency(Number(val ?? 0), currency),
+          formatter: (val) => formatCompactCurrency(Number(val ?? 0)),
         },
       },
       yaxis: {
@@ -356,13 +355,13 @@ export function OverviewCharts({ data, isLoading }: OverviewChartsProps) {
             const safeVal = val ?? 0;
             const idx = opts?.dataPointIndex ?? -1;
             const item = idx >= 0 ? categoryItems[idx] : undefined;
-            if (!item) return formatCurrency(safeVal, currency);
-            return `${formatCurrency(safeVal, currency)} (${item.unitsSold} units • ${item.orderCount} orders)`;
+            if (!item) return formatCurrency(safeVal);
+            return `${formatCurrency(safeVal)} (${item.unitsSold} units • ${item.orderCount} orders)`;
           },
         },
       },
     };
-  }, [categoryItems, currency, router]);
+  }, [categoryItems, router]);
 
   if (isLoading || !data) {
     return (

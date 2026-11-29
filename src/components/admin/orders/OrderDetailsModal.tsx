@@ -77,8 +77,6 @@ export function OrderDetailsModal({
     setTimeout(() => setCopiedKey(null), 2000);
   };
 
-  const currencySymbol = order?.currency?.toLowerCase() === "inr" ? "₹" : "$";
-
   return (
     <>
       <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
@@ -271,13 +269,13 @@ export function OrderDetailsModal({
                             )}
                           </div>
                           <p className="text-xs sm:text-sm text-muted-foreground">
-                            {currencySymbol}{item.price.toFixed(2)} × {item.quantity}{" "}
+                            ₹{item.price.toLocaleString("en-IN")} × {item.quantity}{" "}
                             {item.quantity > 1 && "units"}
                             {item.quantity <= 1 && "unit"}
                           </p>
                         </div>
                         <p className="font-black text-base sm:text-lg text-foreground shrink-0">
-                          {currencySymbol}{item.total_price.toFixed(2)}
+                          ₹{item.total_price.toLocaleString("en-IN")}
                         </p>
                       </div>
 
@@ -334,7 +332,7 @@ export function OrderDetailsModal({
               <div className="flex justify-between text-muted-foreground">
                 <span>Items Subtotal</span>
                 <span className="font-semibold text-foreground">
-                  {currencySymbol}{order.pricing.subtotal.toFixed(2)}
+                  ₹{order.pricing.subtotal.toLocaleString("en-IN")}
                 </span>
               </div>
               <div className="flex justify-between text-muted-foreground">
@@ -342,18 +340,18 @@ export function OrderDetailsModal({
                 <span className="font-semibold text-foreground">
                   {order.pricing.shipping_fee === 0 && "FREE"}
                   {order.pricing.shipping_fee !== 0 &&
-                    `${currencySymbol}${order.pricing.shipping_fee.toFixed(2)}`}
+                    `₹${order.pricing.shipping_fee.toLocaleString("en-IN")}`}
                 </span>
               </div>
               {order.pricing.discount > 0 && (
                 <div className="flex justify-between text-emerald-600 font-medium">
                   <span>Discounts Applied</span>
-                  <span>-{currencySymbol}{order.pricing.discount.toFixed(2)}</span>
+                  <span>-₹{order.pricing.discount.toLocaleString("en-IN")}</span>
                 </div>
               )}
               <div className="border-t pt-2 flex justify-between text-base font-black text-foreground">
                 <span>Grand Total</span>
-                <span className="text-primary">{currencySymbol}{order.pricing.total_amount.toFixed(2)}</span>
+                <span className="text-primary">₹{order.pricing.total_amount.toLocaleString("en-IN")}</span>
               </div>
             </div>
 

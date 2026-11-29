@@ -224,12 +224,12 @@ export function ProductDetailsModal({
                   </span>
                   <div className="flex items-baseline gap-2.5">
                     <span className="text-3xl font-black text-foreground">
-                      ${product.price.toFixed(2)}
+                      ₹{product.price.toLocaleString("en-IN")}
                     </span>
                     {hasDiscount && (
                       <>
                         <span className="text-base text-muted-foreground line-through">
-                          ${product.originalPrice!.toFixed(2)}
+                          ₹{product.originalPrice!.toLocaleString("en-IN")}
                         </span>
                         <span className="bg-rose-600/10 text-rose-600 dark:text-rose-400 text-xs font-bold px-2 py-0.5 rounded-full">
                           {discountPercent}% OFF

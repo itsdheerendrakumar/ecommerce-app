@@ -36,7 +36,6 @@ export function DeliveryOrderDetailsModal({
     return null;
   }
 
-  const currencySymbol = order.currency?.toLowerCase() === "inr" ? "₹" : "$";
   const fullAddress = [
     order.shipping_address.address_line_1,
     order.shipping_address.address_line_2,
@@ -151,7 +150,7 @@ export function DeliveryOrderDetailsModal({
                       </div>
                     </div>
                     <span className="text-sm font-bold text-foreground shrink-0">
-                      {currencySymbol}{item.total_price.toFixed(2)}
+                      ₹{item.total_price.toLocaleString("en-IN")}
                     </span>
                   </div>
                 );
@@ -165,7 +164,7 @@ export function DeliveryOrderDetailsModal({
               <span className="font-medium">Order Value (Prepaid)</span>
             </div>
             <span className="font-black text-foreground">
-              {currencySymbol}{order.pricing.total_amount.toFixed(2)}
+              ₹{order.pricing.total_amount.toLocaleString("en-IN")}
             </span>
           </div>
 

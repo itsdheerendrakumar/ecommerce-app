@@ -36,7 +36,7 @@ export interface IPaymentTransaction extends Document {
   stripe_customer_id?: string;         // Stripe Customer ID (cus_...) if saved
   amount: number;                      // Total amount billed
   amount_received: number;              // Actual amount collected by Stripe
-  currency: string;                    // e.g., 'usd', 'inr'
+  currency: string;                    // Always 'inr'
   status: StripePaymentIntentStatus;   // Real-time status matching Stripe
   payment_method_type?: string;        // e.g., 'card', 'apple_pay', 'google_pay'
   card_details?: ICardDetails;         // Non-sensitive card metadata for receipt rendering
@@ -64,6 +64,8 @@ const stripeRefundSchema = new Schema<IStripeRefund>(
     currency: {
       type: String,
       required: true,
+      enum: ["inr"],
+      default: "inr",
       lowercase: true,
       trim: true,
     },
@@ -144,6 +146,8 @@ const paymentTransactionSchema = new Schema<IPaymentTransaction>(
     currency: {
       type: String,
       required: true,
+      enum: ["inr"],
+      default: "inr",
       lowercase: true,
       trim: true,
     },

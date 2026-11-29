@@ -15,7 +15,6 @@ interface StripePaymentFormProps {
 export function StripePaymentForm({
   totalAmount,
   orderNumber,
-  currency = "inr",
   onSuccess,
 }: StripePaymentFormProps) {
   const stripe = useStripe();
@@ -57,8 +56,6 @@ export function StripePaymentForm({
     }
   };
 
-  const currencySymbol = currency.toLowerCase() === "inr" ? "₹" : "$";
-
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       <PaymentElement
@@ -85,7 +82,7 @@ export function StripePaymentForm({
           </>
         ) : (
           <>
-            <Lock className="w-4 h-4 mr-2" /> Pay {currencySymbol}{totalAmount.toFixed(2)} Securely
+            <Lock className="w-4 h-4 mr-2" /> Pay ₹{totalAmount.toLocaleString("en-IN")} Securely
           </>
         )}
       </Button>

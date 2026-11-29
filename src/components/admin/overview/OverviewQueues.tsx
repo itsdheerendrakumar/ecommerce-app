@@ -80,7 +80,7 @@ export function OverviewQueues({
     );
   }
 
-  const { actionQueues, usersAndFleet, systemHealth, currency } = data;
+  const { actionQueues, usersAndFleet, systemHealth } = data;
   const { ordersNeedingAction, lowStockProducts, topSellingProducts, activeRiders } =
     actionQueues;
 
@@ -166,7 +166,7 @@ export function OverviewQueues({
 
                       <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0">
                         <span className="text-sm font-black text-primary mr-1">
-                          {formatCurrency(order.total_amount, order.currency || currency)}
+                          {formatCurrency(order.total_amount)}
                         </span>
 
                         <Button
@@ -286,7 +286,7 @@ export function OverviewQueues({
                                 {product.name}
                               </p>
                               <p className="text-[11px] text-muted-foreground truncate">
-                                {product.category} • {formatCurrency(product.price, currency)}
+                                {product.category} • {formatCurrency(product.price)}
                               </p>
                             </div>
                           </div>
@@ -344,7 +344,7 @@ export function OverviewQueues({
                         </div>
 
                         <span className="text-xs font-black text-primary shrink-0">
-                          {formatCurrency(item.revenue, currency)}
+                          {formatCurrency(item.revenue)}
                         </span>
                       </div>
                     ))}
@@ -460,7 +460,7 @@ export function OverviewQueues({
             <div className="p-3 rounded-xl border bg-card flex items-center justify-between text-xs">
               <span className="text-muted-foreground font-medium">Catalog Stock Value</span>
               <span className="font-black text-foreground">
-                {formatCurrency(data.catalogSummary.catalogValue, currency)}
+                {formatCurrency(data.catalogSummary.catalogValue)}
               </span>
             </div>
             <div className="p-3 rounded-xl border bg-card flex items-center justify-between text-xs">

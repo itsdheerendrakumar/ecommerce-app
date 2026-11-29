@@ -136,11 +136,11 @@ export default function ProductDetails() {
 
             <div className="flex items-baseline gap-3">
               <span className="text-4xl font-black text-foreground">
-                ${product.price.toFixed(2)}
+                ₹{product.price.toLocaleString("en-IN")}
               </span>
               {product.originalPrice && (
                 <span className="text-xl text-muted-foreground line-through">
-                  ${product.originalPrice.toFixed(2)}
+                  ₹{product.originalPrice.toLocaleString("en-IN")}
                 </span>
               )}
             </div>
@@ -198,8 +198,8 @@ export default function ProductDetails() {
                   </>
                 ) : (
                   <>
-                    <ShoppingCart className="w-4 h-4 mr-2" /> Add to Cart - $
-                    {(product.price * qty).toFixed(2)}
+                    <ShoppingCart className="w-4 h-4 mr-2" /> Add to Cart - ₹
+                    {(product.price * qty).toLocaleString("en-IN")}
                   </>
                 )}
               </Button>

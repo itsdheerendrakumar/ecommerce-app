@@ -157,7 +157,6 @@ export async function getAdminOverviewService(
     prevOrderSummaryAgg,
     refundsAgg,
     liveOpsAgg,
-    latestOrderDoc,
     orderStatusAgg,
     trendAgg,
     categoryAgg,
@@ -273,10 +272,7 @@ export async function getAdminOverviewService(
       },
     ]),
 
-    // 5. Latest order currency
-    Order.findOne().sort({ createdAt: -1 }).select("currency").lean(),
-
-    // 6. Order status breakdown in range
+    // 5. Order status breakdown in range
     Order.aggregate([
       { $match: rangeMatch },
       {
@@ -783,7 +779,7 @@ export async function getAdminOverviewService(
       order_status: o.order_status,
       payment_status: o.payment_status,
       payment_method: o.payment_method,
-      currency: o.currency || "inr",
+      currency: "inr",
       total_amount: o.pricing?.total_amount || 0,
       recipient_name: o.shipping_address?.recipient_name || "Customer",
       city: o.shipping_address?.city || "",
@@ -847,14 +843,9 @@ export async function getAdminOverviewService(
     totalCompletedDeliveries: 0,
   };
 
-  const latestCurrency =
-    latestOrderDoc && typeof latestOrderDoc === "object" && "currency" in latestOrderDoc
-      ? String((latestOrderDoc as { currency?: string }).currency || "inr")
-      : "inr";
-
   return {
     range,
-    currency: latestCurrency,
+    currency: "inr",
     generatedAt: now.toISOString(),
     kpis: {
       netRevenue,

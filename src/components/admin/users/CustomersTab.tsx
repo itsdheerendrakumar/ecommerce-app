@@ -217,7 +217,7 @@ export function CustomersTab() {
                   <div className="text-right">
                     <p className="text-[11px] text-muted-foreground">Lifetime Spent</p>
                     <p className="font-bold text-foreground text-sm">
-                      ${customer.spent.toFixed(2)}
+                      ₹{customer.spent.toLocaleString("en-IN")}
                     </p>
                   </div>
                 </div>
@@ -279,7 +279,7 @@ export function CustomersTab() {
                     </span>
                   </TableCell>
                   <TableCell className="text-right font-bold text-sm text-foreground">
-                    ${customer.spent.toFixed(2)}
+                    ₹{customer.spent.toLocaleString("en-IN")}
                   </TableCell>
                   <TableCell className="text-center text-xs text-muted-foreground font-medium">
                     {customer.joinedDate}

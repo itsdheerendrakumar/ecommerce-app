@@ -372,7 +372,7 @@ export async function getDeliveryPartnerStatsService(userId: string) {
         ? order.items.reduce((acc, item) => acc + (item.quantity || 0), 0)
         : 0,
       order_total: order.pricing?.total_amount ?? 0,
-      currency: order.currency || "inr",
+      currency: "inr",
       delivered_at: order.delivered_at ? new Date(order.delivered_at).toISOString() : null,
       payout_amount: DELIVERY_PAYOUT_PER_ORDER_INR,
     })),

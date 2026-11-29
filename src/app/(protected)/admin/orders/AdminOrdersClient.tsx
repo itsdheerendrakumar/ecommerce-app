@@ -33,7 +33,7 @@ import {
   Eye,
   X,
   UserCheck,
-  DollarSign,
+  IndianRupee,
   TrendingUp,
   Ban,
 } from "lucide-react";
@@ -192,7 +192,7 @@ export default function AdminOrdersClient() {
           <CardHeader className="p-4 pb-2">
             <div className="flex items-center justify-between text-muted-foreground">
               <span className="text-xs font-bold uppercase tracking-wider">Total Revenue</span>
-              <DollarSign className="w-4 h-4 text-emerald-600" />
+              <IndianRupee className="w-4 h-4 text-emerald-600" />
             </div>
           </CardHeader>
           <CardContent className="p-4 pt-0">
@@ -371,7 +371,6 @@ export default function AdminOrdersClient() {
             const isTerminalStatus = ["delivered", "cancelled", "returned"].includes(
               order.order_status
             );
-            const currencySymbol = order.currency?.toLowerCase() === "inr" ? "₹" : "$";
             const formattedDate = order.createdAt
               ? format(new Date(order.createdAt), "dd MMM yyyy, hh:mm a")
               : "Recent";
@@ -430,7 +429,7 @@ export default function AdminOrdersClient() {
                   <div className="flex items-center gap-2">
                     <span className="text-xs text-muted-foreground">Total:</span>
                     <span className="text-base font-black text-primary">
-                      {currencySymbol}{order.pricing.total_amount.toFixed(2)}
+                      ₹{order.pricing.total_amount.toLocaleString("en-IN")}
                     </span>
                   </div>
                 </div>

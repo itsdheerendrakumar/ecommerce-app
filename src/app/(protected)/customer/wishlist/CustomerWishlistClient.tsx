@@ -84,7 +84,7 @@ export default function CustomerWishlistClient() {
                   </span>
                   <h3 className="font-bold text-base line-clamp-1 mb-2 text-foreground">{product.name}</h3>
                   <p className="font-extrabold text-xl text-primary mb-4">
-                    ${product.price.toFixed(2)}
+                    ₹{product.price.toLocaleString("en-IN")}
                   </p>
                   <Button
                     className="w-full mt-auto rounded-xl font-semibold"
