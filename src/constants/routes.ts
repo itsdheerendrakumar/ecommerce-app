@@ -24,7 +24,6 @@ export const APP_ROUTES = {
     PRODUCT: (id: string | number) => `/product/${id}`,
   },
   CUSTOMER: {
-    PORTAL: "/customer",
     ORDERS: "/customer/orders",
     WISHLIST: "/customer/wishlist",
     PROFILE: "/customer/profile",
@@ -89,7 +88,6 @@ export const customerNavSections: NavSection[] = [
   {
     label: "Account & Orders",
     items: [
-      { name: "Dashboard", path: APP_ROUTES.CUSTOMER.PORTAL, icon: User, isProtected: true },
       { name: "Order History", path: APP_ROUTES.CUSTOMER.ORDERS, icon: PackageCheck, isProtected: true },
       { name: "Profile Settings", path: APP_ROUTES.CUSTOMER.PROFILE, icon: Settings, isProtected: true },
     ],

@@ -81,9 +81,6 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
     if (path === "/cart") {
       return pathname === "/cart" || pathname === "/customer/checkout";
     }
-    if (path === "/customer") {
-      return pathname === "/customer";
-    }
     if (path === "/admin") {
       return pathname === "/admin" || pathname === "/admin/dashboard";
     }

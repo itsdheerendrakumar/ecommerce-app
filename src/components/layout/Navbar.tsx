@@ -146,7 +146,7 @@ export function PublicNavbar() {
                   </Button>
                 </Link>
               ) : (
-                <Link href="/customer">
+                <Link href="/customer/profile">
                   <Button
                     size="sm"
                     className={cn(
@@ -164,7 +164,7 @@ export function PublicNavbar() {
 
               {/* Avatar circle with initials or profile picture */}
               <Link
-                href={role === "admin" ? "/admin" : role === "delivery-partner" ? "/delivery" : "/customer"}
+                href={role === "admin" ? "/admin" : role === "delivery-partner" ? "/delivery" : "/customer/profile"}
                 title={user.name || user.email}
               >
                 <div

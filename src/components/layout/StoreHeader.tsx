@@ -28,6 +28,12 @@ export function StoreHeader() {
 
   const isCartActive = pathname === "/cart" || pathname === "/customer/checkout";
   const isWishlistActive = pathname === "/customer/wishlist";
+  const profileHref =
+    role === "admin"
+      ? "/admin/settings"
+      : role === "delivery-partner"
+        ? "/delivery/profile"
+        : "/customer/profile";
 
   return (
     <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between border-b bg-background/95 px-4 backdrop-blur-md">
@@ -125,7 +131,7 @@ export function StoreHeader() {
 
         {/* User Profile / Sign In & Sign Up */}
         {user ? (
-          <Link href="/customer" className="flex items-center gap-2 group pl-1">
+          <Link href={profileHref} className="flex items-center gap-2 group pl-1">
             <div
               title={user.name || user.email}
               className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary font-bold text-xs ring-1 ring-primary/20 overflow-hidden group-hover:scale-105 transition-transform"
