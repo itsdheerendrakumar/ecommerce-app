@@ -74,7 +74,7 @@ export const GET = asyncHandler(async (request: Request) => {
       features: doc.features || [],
       images: sortedImages,
       rawImages: doc.images || [],
-      rating: 4.8,
+      rating: 0,
       reviews: [],
       status: doc.status,
       createdAt: doc.createdAt,

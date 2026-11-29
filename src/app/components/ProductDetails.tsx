@@ -123,7 +123,7 @@ export default function ProductDetails() {
                 </span>
                 <div className="flex items-center text-amber-500 text-xs font-semibold">
                   <Star className="w-3.5 h-3.5 fill-current mr-1" />
-                  {product.rating || 4.8} ({product.reviews?.length || 0} reviews)
+                  {product.rating ?? 0} ({product.reviews?.length || 0} reviews)
                 </div>
               </div>
               <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-foreground">

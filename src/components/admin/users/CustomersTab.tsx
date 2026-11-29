@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import {
   Users,
   Search,
@@ -11,8 +12,14 @@ import {
   ShoppingBag,
   LayoutGrid,
   Table as TableIcon,
+  Loader2,
+  AlertCircle,
+  RefreshCw,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import {
   Table,
   TableHeader,
@@ -22,84 +29,79 @@ import {
   TableCell,
 } from "@/components/ui/table";
 import { getInitials, cn } from "@/lib/utils";
-import type { CustomerUser } from "@/lib/validations/delivery-partner";
+import { getAdminCustomers } from "@/lib/client-api/admin";
+import type { CustomerUserItem } from "@/lib/client-api/admin/types";
+import { queryKeys } from "@/constants/query-key";
+import { useDebounce } from "@/hooks/useDebounce";
 
-const initialCustomers: CustomerUser[] = [
-  {
-    id: "c1",
-    name: "Alice Freeman",
-    email: "alice@example.com",
-    phone: "+1 (555) 234-5678",
-    city: "Manhattan, NY",
-    totalOrders: 4,
-    spent: 840,
-    status: "active",
-    joinedDate: "Oct 2023",
-  },
-  {
-    id: "c2",
-    name: "David Kim",
-    email: "david@example.com",
-    phone: "+1 (555) 876-5432",
-    city: "Brooklyn, NY",
-    totalOrders: 2,
-    spent: 320,
-    status: "active",
-    joinedDate: "Sep 2023",
-  },
-  {
-    id: "c3",
-    name: "Sophia Zhang",
-    email: "sophia@example.com",
-    phone: "+1 (555) 432-1098",
-    city: "Queens, NY",
-    totalOrders: 7,
-    spent: 1450,
-    status: "active",
-    joinedDate: "Nov 2023",
-  },
-  {
-    id: "c4",
-    name: "Marcus Vance",
-    email: "marcus.v@example.com",
-    phone: "+1 (555) 654-3210",
-    city: "Jersey City, NJ",
-    totalOrders: 11,
-    spent: 2890,
-    status: "active",
-    joinedDate: "Jan 2024",
-  },
-  {
-    id: "c5",
-    name: "Elena Rostova",
-    email: "elena.r@example.com",
-    phone: "+1 (555) 987-6543",
-    city: "Bronx, NY",
-    totalOrders: 3,
-    spent: 510,
-    status: "active",
-    joinedDate: "Feb 2024",
-  },
-];
+function formatJoinedDate(dateStr?: string): string {
+  if (!dateStr) return "Recently";
+  const parsed = new Date(dateStr);
+  if (isNaN(parsed.getTime())) return "Recently";
+  return parsed.toLocaleDateString("en-US", { month: "short", year: "numeric" });
+}
+
+function getCustomerDisplayName(customer: CustomerUserItem): string {
+  return customer.name || customer.email.split("@")[0] || "Customer";
+}
+
+function CustomerStatusBadge({ isActive }: { isActive: boolean }) {
+  return (
+    <span
+      className={cn(
+        "inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full",
+        isActive
+          ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+          : "bg-muted text-muted-foreground"
+      )}
+    >
+      <span
+        className={cn(
+          "w-1.5 h-1.5 rounded-full",
+          isActive ? "bg-emerald-500" : "bg-muted-foreground/60"
+        )}
+      />
+      {isActive ? "Active" : "Inactive"}
+    </span>
+  );
+}
 
 export function CustomersTab() {
   const [customerViewMode, setCustomerViewMode] = useState<"card" | "table">("card");
   const [searchQuery, setSearchQuery] = useState("");
-  const [customers] = useState<CustomerUser[]>(initialCustomers);
+  const [page, setPage] = useState(1);
+  const limit = 10;
 
-  const filteredCustomers = customers.filter(
-    (c) =>
-      c.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      c.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      c.phone.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      c.city.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  const debouncedSearch = useDebounce(searchQuery, 350);
+
+  const { data, isLoading, isFetching, isError, error, refetch } = useQuery({
+    queryKey: [queryKeys.adminCustomers, { page, limit, search: debouncedSearch }],
+    queryFn: () =>
+      getAdminCustomers({
+        page,
+        limit,
+        search: debouncedSearch,
+      }),
+  });
+
+  const customers: CustomerUserItem[] = data?.data?.data || [];
+  const meta = data?.meta ?? {
+    page,
+    limit,
+    total: customers.length,
+    totalPages: Math.max(1, Math.ceil(customers.length / limit)),
+  };
+
+  const hasSearch = Boolean(debouncedSearch.trim());
 
   return (
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <p className="text-xs text-muted-foreground">
-          Showing registered customer directory and transaction records.
+        <p className="text-xs text-muted-foreground flex items-center gap-2">
+          <span>Showing registered customer accounts and order totals.</span>
+          {isFetching && !isLoading && (
+            <Loader2 className="w-3.5 h-3.5 animate-spin text-muted-foreground" />
+          )}
         </p>
 
         <div className="flex items-center gap-2 self-end sm:self-auto">
@@ -109,13 +111,19 @@ export function CustomersTab() {
               type="text"
               placeholder="Search customers..."
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setPage(1);
+              }}
               className="w-full h-8 pl-8 pr-7 rounded-lg border border-border bg-background text-xs placeholder:text-muted-foreground/60 outline-none focus:border-primary focus:ring-1 focus:ring-primary/20"
             />
             {searchQuery && (
               <button
                 type="button"
-                onClick={() => setSearchQuery("")}
+                onClick={() => {
+                  setSearchQuery("");
+                  setPage(1);
+                }}
                 className="absolute right-2 top-2 text-muted-foreground hover:text-foreground"
               >
                 <X className="w-3.5 h-3.5" />
@@ -156,81 +164,144 @@ export function CustomersTab() {
         </div>
       </div>
 
-      {filteredCustomers.length === 0 ? (
+      {isLoading ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {[1, 2, 3].map((idx) => (
+            <Card
+              key={idx}
+              className="rounded-2xl border border-border/80 shadow-xs p-5 animate-pulse space-y-4"
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-muted" />
+                <div className="space-y-2 flex-1">
+                  <div className="h-4 bg-muted rounded w-1/2" />
+                  <div className="h-3 bg-muted rounded w-1/3" />
+                </div>
+              </div>
+              <div className="h-10 bg-muted/50 rounded-xl" />
+              <div className="h-14 bg-muted/40 rounded-xl" />
+            </Card>
+          ))}
+        </div>
+      ) : isError ? (
+        <Card className="rounded-2xl border border-destructive/30 bg-destructive/5 text-center py-10">
+          <CardContent className="space-y-3">
+            <AlertCircle className="w-10 h-10 text-destructive mx-auto" />
+            <h3 className="font-semibold text-base text-destructive">
+              Failed to load customers
+            </h3>
+            <p className="text-xs text-muted-foreground max-w-md mx-auto">
+              {(error as Error)?.message || "An unexpected error occurred while fetching customers."}
+            </p>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => refetch()}
+              className="gap-1.5 rounded-xl text-xs"
+            >
+              <RefreshCw className="w-3.5 h-3.5" />
+              <span>Retry</span>
+            </Button>
+          </CardContent>
+        </Card>
+      ) : customers.length === 0 ? (
         <Card className="rounded-2xl border text-center py-12">
           <CardContent className="space-y-3">
             <Users className="w-10 h-10 text-muted-foreground mx-auto stroke-1" />
-            <h3 className="font-semibold text-base">No customers found</h3>
+            <h3 className="font-semibold text-base">
+              {hasSearch ? "No matching customers" : "No customers found"}
+            </h3>
             <p className="text-xs text-muted-foreground">
-              Try adjusting your search criteria.
+              {hasSearch
+                ? "Try adjusting your search criteria."
+                : "Customer accounts will appear here as shoppers register."}
             </p>
+            {hasSearch && (
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  setSearchQuery("");
+                  setPage(1);
+                }}
+                className="rounded-xl text-xs"
+              >
+                Clear Search
+              </Button>
+            )}
           </CardContent>
         </Card>
       ) : customerViewMode === "card" ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {filteredCustomers.map((customer) => (
-            <Card
-              key={customer.id}
-              className="rounded-2xl border border-border/80 shadow-xs hover:border-zinc-300 dark:hover:border-zinc-700 transition-all overflow-hidden"
-            >
-              <CardContent className="p-5 space-y-4">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm shrink-0">
-                      {getInitials(customer.name)}
+          {customers.map((customer) => {
+            const customerId = customer._id || customer.id || customer.email;
+            const displayName = getCustomerDisplayName(customer);
+            const joinedDate = formatJoinedDate(customer.createdAt);
+
+            return (
+              <Card
+                key={customerId}
+                className="rounded-2xl border border-border/80 shadow-xs hover:border-zinc-300 dark:hover:border-zinc-700 transition-all overflow-hidden"
+              >
+                <CardContent className="p-5 space-y-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm shrink-0">
+                        {getInitials(displayName)}
+                      </div>
+                      <div className="min-w-0">
+                        <p className="font-bold text-sm text-foreground truncate">
+                          {displayName}
+                        </p>
+                        <p className="text-[11px] text-muted-foreground flex items-center gap-1 mt-0.5 truncate">
+                          <MapPin className="w-3 h-3 text-muted-foreground shrink-0" />
+                          {customer.city || "No address yet"}
+                        </p>
+                      </div>
                     </div>
-                    <div className="min-w-0">
-                      <p className="font-bold text-sm text-foreground truncate">
-                        {customer.name}
-                      </p>
-                      <p className="text-[11px] text-muted-foreground flex items-center gap-1 mt-0.5 truncate">
-                        <MapPin className="w-3 h-3 text-muted-foreground shrink-0" />
-                        {customer.city}
-                      </p>
-                    </div>
+
+                    <span className="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full bg-muted text-muted-foreground shrink-0">
+                      {joinedDate}
+                    </span>
                   </div>
 
-                  <span className="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full bg-muted text-muted-foreground">
-                    {customer.joinedDate}
-                  </span>
-                </div>
-
-                <div className="space-y-1.5 text-xs text-muted-foreground pt-1 border-t border-border/50">
-                  <p className="flex items-center gap-2 truncate">
-                    <Mail className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
-                    <span className="truncate">{customer.email}</span>
-                  </p>
-                  <p className="flex items-center gap-2 truncate">
-                    <Phone className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
-                    <span>{customer.phone}</span>
-                  </p>
-                </div>
-
-                <div className="bg-muted/40 rounded-xl p-3 flex justify-between items-center text-xs">
-                  <div>
-                    <p className="text-[11px] text-muted-foreground">Total Orders</p>
-                    <p className="font-bold text-foreground text-sm flex items-center gap-1">
-                      <ShoppingBag className="w-3.5 h-3.5 text-primary" />
-                      {customer.totalOrders}
+                  <div className="space-y-1.5 text-xs text-muted-foreground pt-1 border-t border-border/50">
+                    <p className="flex items-center gap-2 truncate">
+                      <Mail className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
+                      <span className="truncate">{customer.email}</span>
+                    </p>
+                    <p className="flex items-center gap-2 truncate">
+                      <Phone className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
+                      <span>{customer.phone || "No phone"}</span>
                     </p>
                   </div>
-                  <div className="text-right">
-                    <p className="text-[11px] text-muted-foreground">Lifetime Spent</p>
-                    <p className="font-bold text-foreground text-sm">
-                      ₹{customer.spent.toLocaleString("en-IN")}
-                    </p>
+
+                  <div className="bg-muted/40 rounded-xl p-3 flex justify-between items-center text-xs">
+                    <div>
+                      <p className="text-[11px] text-muted-foreground">Total Orders</p>
+                      <p className="font-bold text-foreground text-sm flex items-center gap-1">
+                        <ShoppingBag className="w-3.5 h-3.5 text-primary" />
+                        {customer.totalOrders ?? 0}
+                      </p>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-[11px] text-muted-foreground">Lifetime Spent</p>
+                      <p className="font-bold text-foreground text-sm">
+                        ₹{(customer.totalSpent ?? 0).toLocaleString("en-IN")}
+                      </p>
+                    </div>
                   </div>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
+                </CardContent>
+              </Card>
+            );
+          })}
         </div>
       ) : (
         <Card className="rounded-2xl border border-border/80 shadow-xs overflow-hidden">
           <Table>
             <TableHeader className="bg-muted/40">
               <TableRow>
-                <TableHead className="w-[280px]">Customer</TableHead>
+                <TableHead className="w-[260px]">Customer</TableHead>
                 <TableHead>Location</TableHead>
                 <TableHead>Contact Information</TableHead>
                 <TableHead className="text-center">Total Orders</TableHead>
@@ -240,61 +311,138 @@ export function CustomersTab() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {filteredCustomers.map((customer) => (
-                <TableRow key={customer.id} className="hover:bg-muted/30 transition-colors">
-                  <TableCell>
-                    <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs shrink-0">
-                        {getInitials(customer.name)}
+              {customers.map((customer) => {
+                const customerId = customer._id || customer.id || customer.email;
+                const displayName = getCustomerDisplayName(customer);
+                const joinedDate = formatJoinedDate(customer.createdAt);
+
+                return (
+                  <TableRow key={customerId} className="hover:bg-muted/30 transition-colors">
+                    <TableCell>
+                      <div className="flex items-center gap-3">
+                        <div className="w-9 h-9 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs shrink-0">
+                          {getInitials(displayName)}
+                        </div>
+                        <div className="min-w-0">
+                          <p className="font-semibold text-sm text-foreground truncate">
+                            {displayName}
+                          </p>
+                        </div>
                       </div>
-                      <div className="min-w-0">
-                        <p className="font-semibold text-sm text-foreground truncate">
-                          {customer.name}
+                    </TableCell>
+                    <TableCell>
+                      <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
+                        <MapPin className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
+                        {customer.city || "—"}
+                      </span>
+                    </TableCell>
+                    <TableCell>
+                      <div className="space-y-1 text-xs">
+                        <p className="flex items-center gap-1.5 text-foreground font-medium">
+                          <Mail className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
+                          <span>{customer.email}</span>
+                        </p>
+                        <p className="flex items-center gap-1.5 text-muted-foreground">
+                          <Phone className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
+                          <span>{customer.phone || "No phone"}</span>
                         </p>
                       </div>
-                    </div>
-                  </TableCell>
-                  <TableCell>
-                    <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
-                      <MapPin className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
-                      {customer.city}
-                    </span>
-                  </TableCell>
-                  <TableCell>
-                    <div className="space-y-1 text-xs">
-                      <p className="flex items-center gap-1.5 text-foreground font-medium">
-                        <Mail className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
-                        <span>{customer.email}</span>
-                      </p>
-                      <p className="flex items-center gap-1.5 text-muted-foreground">
-                        <Phone className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
-                        <span>{customer.phone}</span>
-                      </p>
-                    </div>
-                  </TableCell>
-                  <TableCell className="text-center">
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary/10 text-primary font-bold text-xs">
-                      <ShoppingBag className="w-3 h-3" />
-                      {customer.totalOrders}
-                    </span>
-                  </TableCell>
-                  <TableCell className="text-right font-bold text-sm text-foreground">
-                    ₹{customer.spent.toLocaleString("en-IN")}
-                  </TableCell>
-                  <TableCell className="text-center text-xs text-muted-foreground font-medium">
-                    {customer.joinedDate}
-                  </TableCell>
-                  <TableCell className="text-center">
-                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                      Active
-                    </span>
-                  </TableCell>
-                </TableRow>
-              ))}
+                    </TableCell>
+                    <TableCell className="text-center">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary/10 text-primary font-bold text-xs">
+                        <ShoppingBag className="w-3 h-3" />
+                        {customer.totalOrders ?? 0}
+                      </span>
+                    </TableCell>
+                    <TableCell className="text-right font-bold text-sm text-foreground">
+                      ₹{(customer.totalSpent ?? 0).toLocaleString("en-IN")}
+                    </TableCell>
+                    <TableCell className="text-center text-xs text-muted-foreground font-medium">
+                      {joinedDate}
+                    </TableCell>
+                    <TableCell className="text-center">
+                      <CustomerStatusBadge isActive={customer.is_active} />
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
             </TableBody>
           </Table>
         </Card>
+      )}
+
+      {meta.total > 0 && (
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-border/60">
+          <p className="text-xs text-muted-foreground">
+            Showing{" "}
+            <span className="font-semibold text-foreground">
+              {(meta.page - 1) * limit + 1}
+            </span>{" "}
+            to{" "}
+            <span className="font-semibold text-foreground">
+              {Math.min(meta.page * limit, meta.total)}
+            </span>{" "}
+            of <span className="font-semibold text-foreground">{meta.total}</span> customers
+          </p>
+
+          <div className="flex items-center gap-1.5">
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={meta.page <= 1 || isFetching}
+              onClick={() => setPage(meta.page - 1)}
+              className="h-8 px-2.5 text-xs rounded-lg gap-1"
+            >
+              <ChevronLeft className="w-3.5 h-3.5" />
+              <span>Previous</span>
+            </Button>
+
+            <div className="flex items-center gap-1">
+              {Array.from({ length: meta.totalPages }, (_, i) => i + 1)
+                .filter(
+                  (p) =>
+                    p === 1 ||
+                    p === meta.totalPages ||
+                    Math.abs(p - meta.page) <= 1
+                )
+                .map((p, idx, arr) => {
+                  const prev = arr[idx - 1];
+                  const showEllipsis = prev && p - prev > 1;
+
+                  return (
+                    <div key={p} className="flex items-center">
+                      {showEllipsis && (
+                        <span className="px-1 text-xs text-muted-foreground">...</span>
+                      )}
+                      <Button
+                        variant={p === meta.page ? "default" : "outline"}
+                        size="sm"
+                        disabled={isFetching}
+                        onClick={() => setPage(p)}
+                        className={cn(
+                          "w-8 h-8 p-0 text-xs rounded-lg",
+                          p === meta.page && "font-bold"
+                        )}
+                      >
+                        {p}
+                      </Button>
+                    </div>
+                  );
+                })}
+            </div>
+
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={meta.page >= meta.totalPages || isFetching}
+              onClick={() => setPage(meta.page + 1)}
+              className="h-8 px-2.5 text-xs rounded-lg gap-1"
+            >
+              <span>Next</span>
+              <ChevronRight className="w-3.5 h-3.5" />
+            </Button>
+          </div>
+        </div>
       )}
     </div>
   );

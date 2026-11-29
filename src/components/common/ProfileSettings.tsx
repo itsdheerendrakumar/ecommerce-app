@@ -22,10 +22,7 @@ import {
   Loader2,
   Eye,
   EyeOff,
-  MapPin,
   Truck,
-  Edit,
-  Trash2,
   CheckCircle2,
   Key,
 } from "lucide-react";
@@ -560,7 +557,6 @@ export function ProfileSettings({ defaultTab = "personal", role: forcedRole }: P
 
   const isAdmin = role === "admin";
   const isDelivery = role === "delivery-partner";
-  const isCustomer = !isAdmin && !isDelivery;
 
   const headerTitle = isAdmin
     ? "Admin Profile Settings"
@@ -572,7 +568,7 @@ export function ProfileSettings({ defaultTab = "personal", role: forcedRole }: P
     ? "Manage your administrator profile and security credentials."
     : isDelivery
     ? "Manage your courier verification details, vehicle info, and account security."
-    : "Manage your customer profile, saved addresses, and security credentials.";
+    : "Manage your customer profile and security credentials.";
 
   const badgeText = isAdmin
     ? "Administrator"
@@ -607,21 +603,6 @@ export function ProfileSettings({ defaultTab = "personal", role: forcedRole }: P
           >
             <User className="w-4 h-4 mr-2" /> Personal Info
           </Button>
-
-          {isCustomer && (
-            <Button
-              variant={activeTab === "addresses" ? "default" : "ghost"}
-              className={cn(
-                "w-full justify-start rounded-xl font-semibold text-sm transition-all",
-                activeTab === "addresses"
-                  ? "bg-primary text-primary-foreground shadow-sm hover:bg-primary/90"
-                  : "text-muted-foreground hover:text-foreground hover:bg-muted"
-              )}
-              onClick={() => setActiveTab("addresses")}
-            >
-              <MapPin className="w-4 h-4 mr-2" /> Addresses
-            </Button>
-          )}
 
           {isDelivery && (
             <Button
@@ -659,45 +640,6 @@ export function ProfileSettings({ defaultTab = "personal", role: forcedRole }: P
 
           {/* Security Tab: COMMON COMPONENT */}
           {activeTab === "security" && <ChangePasswordCard />}
-
-          {/* Customer Addresses Tab */}
-          {isCustomer && activeTab === "addresses" && (
-            <Card className="rounded-2xl border shadow-xs">
-              <CardHeader className="flex flex-row items-center justify-between">
-                <CardTitle className="text-lg">Saved Shipping Addresses</CardTitle>
-                <Button size="sm" className="rounded-full">
-                  Add New
-                </Button>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="p-4 border rounded-xl border-primary/40 bg-primary/5 flex justify-between items-start">
-                  <div>
-                    <div className="flex items-center space-x-2 mb-1.5">
-                      <span className="font-bold text-sm">Home (Default)</span>
-                      <span className="px-2 py-0.5 bg-primary text-primary-foreground text-[10px] font-bold rounded-full">
-                        Primary
-                      </span>
-                    </div>
-                    <p className="text-xs text-muted-foreground leading-relaxed">
-                      123 Main St, Apt 4B
-                      <br />
-                      New York, NY 10001
-                      <br />
-                      United States
-                    </p>
-                  </div>
-                  <div className="flex space-x-1">
-                    <Button variant="ghost" size="sm">
-                      <Edit className="w-4 h-4" />
-                    </Button>
-                    <Button variant="ghost" size="sm" className="text-destructive">
-                      <Trash2 className="w-4 h-4" />
-                    </Button>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          )}
 
           {/* Delivery Courier Info Tab */}
           {isDelivery && activeTab === "courier" && (

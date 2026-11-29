@@ -2,6 +2,7 @@ export const queryKeys = {
   me: "me",
   deliveryPartners: "deliveryPartners",
   deliveryPartnerDetail: "deliveryPartnerDetail",
+  adminCustomers: "adminCustomers",
   adminProducts: "adminProducts",
   products: "products",
   product: "product",

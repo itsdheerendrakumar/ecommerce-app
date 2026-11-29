@@ -65,6 +65,29 @@ export interface GetDeliveryPartnerDetailResponse {
   };
 }
 
+export interface CustomerUserItem {
+  _id: string;
+  id?: string;
+  name?: string;
+  email: string;
+  phone?: string;
+  role: "customer";
+  is_active: boolean;
+  createdAt?: string;
+  updatedAt?: string;
+  totalOrders: number;
+  totalSpent: number;
+  city?: string | null;
+}
+
+export interface GetCustomersResponse {
+  message: string;
+  data?: {
+    data: CustomerUserItem[];
+  };
+  meta?: PaginationMeta;
+}
+
 export interface GetDeliveryPartnersParams {
   role?: "customer" | "delivery-partner";
   page?: number;

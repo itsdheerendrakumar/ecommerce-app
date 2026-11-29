@@ -4,6 +4,7 @@ import type {
     GetDeliveryPartnersParams,
     GetDeliveryPartnersResponse,
     GetDeliveryPartnerDetailResponse,
+    GetCustomersResponse,
 } from "./types";
 
 export async function createDeliveryPartner(payload: DeliveryPartnerFormData): Promise<{ message: string }> {
@@ -11,7 +12,7 @@ export async function createDeliveryPartner(payload: DeliveryPartnerFormData): P
     return response.data;
 }
 
-export async function getDeliveryPartners(params: GetDeliveryPartnersParams = {}): Promise<GetDeliveryPartnersResponse> {
+async function fetchAdminUsers<TResponse>(params: GetDeliveryPartnersParams): Promise<TResponse> {
     const { role = "delivery-partner", page = 1, limit = 10, search, startDate, endDate } = params;
 
     const query = new URLSearchParams();
@@ -22,10 +23,26 @@ export async function getDeliveryPartners(params: GetDeliveryPartnersParams = {}
     if (startDate) query.set("startDate", startDate);
     if (endDate) query.set("endDate", endDate);
 
-    const response = await instance.get<GetDeliveryPartnersResponse>(
+    const response = await instance.get<TResponse>(
         `/admin/delivery-partner?${query.toString()}`
     );
     return response.data;
+}
+
+export async function getDeliveryPartners(params: GetDeliveryPartnersParams = {}): Promise<GetDeliveryPartnersResponse> {
+    return fetchAdminUsers<GetDeliveryPartnersResponse>({
+        ...params,
+        role: params.role ?? "delivery-partner",
+    });
+}
+
+export async function getAdminCustomers(
+    params: Omit<GetDeliveryPartnersParams, "role"> = {}
+): Promise<GetCustomersResponse> {
+    return fetchAdminUsers<GetCustomersResponse>({
+        ...params,
+        role: "customer",
+    });
 }
 
 export async function getDeliveryPartnerById(id: string): Promise<GetDeliveryPartnerDetailResponse> {

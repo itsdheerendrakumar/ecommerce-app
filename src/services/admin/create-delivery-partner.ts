@@ -5,7 +5,9 @@ import { generateTemporaryPassword } from "@/lib/utils";
 import { hashPassword } from "@/lib/bycrypt";
 import { DeliveryPartnerFormData } from "@/lib/validations/delivery-partner";
 import User from "@/models/user.model";
+import Customer from "@/models/customer.model";
 import DeliveryPartner from "@/models/delivery-partner.model";
+import Order from "@/models/order.model";
 import ApiError from "@/lib/api-error";
 
 export interface GetUserListingParams {
@@ -127,6 +129,83 @@ export async function getUserListing({
 
     const total = await User.countDocuments(filter);
     const totalPages = Math.ceil(total / limitNumber);
+
+    if (role === "customer") {
+        const rawCustomers = await User.find(filter)
+            .select("name email phone role is_active createdAt")
+            .sort({ createdAt: -1 })
+            .skip(skip)
+            .limit(limitNumber)
+            .lean();
+
+        const customerIds = rawCustomers.map((c) => c._id);
+
+        const [orderStats, customerProfiles] = customerIds.length > 0
+            ? await Promise.all([
+                Order.aggregate<{
+                    _id: mongoose.Types.ObjectId;
+                    totalOrders: number;
+                    totalSpent: number;
+                    lastCity?: string;
+                }>([
+                    { $match: { user_id: { $in: customerIds } } },
+                    { $sort: { createdAt: -1 } },
+                    {
+                        $group: {
+                            _id: "$user_id",
+                            totalOrders: { $sum: 1 },
+                            totalSpent: {
+                                $sum: {
+                                    $cond: [
+                                        { $eq: ["$payment_status", "paid"] },
+                                        "$pricing.total_amount",
+                                        0,
+                                    ],
+                                },
+                            },
+                            lastCity: { $first: "$shipping_address.city" },
+                        },
+                    },
+                ]),
+                Customer.find({ user_id: { $in: customerIds } })
+                    .select("user_id addresses")
+                    .lean(),
+            ])
+            : [[], []];
+
+        const orderStatsMap = new Map(
+            orderStats.map((stat) => [String(stat._id), stat])
+        );
+        const savedCityMap = new Map(
+            customerProfiles.map((profile) => {
+                const defaultAddr = profile.addresses?.find((addr) => addr.is_default) || profile.addresses?.[0];
+                return [String(profile.user_id), defaultAddr?.city || null];
+            })
+        );
+
+        const users = rawCustomers.map((customer) => {
+            const idStr = String(customer._id);
+            const stats = orderStatsMap.get(idStr);
+            const city = stats?.lastCity || savedCityMap.get(idStr) || null;
+
+            return {
+                ...customer,
+                totalOrders: stats?.totalOrders ?? 0,
+                totalSpent: stats?.totalSpent ?? 0,
+                city,
+            };
+        });
+
+        return {
+            users,
+            meta: {
+                page: pageNumber,
+                limit: limitNumber,
+                total,
+                totalPages,
+            },
+        };
+    }
 
     const users = await User.find(filter)
         .select("name email phone role is_active createdAt")

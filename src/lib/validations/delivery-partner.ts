@@ -157,15 +157,3 @@ export interface DeliveryPartnerPayload {
 }
 
 export type DeliveryPartner = DeliveryPartnerPayload;
-
-export interface CustomerUser {
-  id: string;
-  name: string;
-  email: string;
-  phone: string;
-  city: string;
-  totalOrders: number;
-  spent: number;
-  status: "active" | "inactive";
-  joinedDate: string;
-}

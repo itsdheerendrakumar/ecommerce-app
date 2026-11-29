@@ -10,14 +10,6 @@ export interface Review {
   date: string;
 }
 
-export interface Message {
-  id: string;
-  orderId: string;
-  senderId: string;
-  text: string;
-  timestamp: string;
-}
-
 export interface Product {
   id: string;
   _id?: string;
@@ -38,42 +30,21 @@ export interface Product {
   updatedAt?: string;
 }
 
-export interface Order {
-  id: string;
-  customerId: string;
-  products: { productId: string; quantity: number }[];
-  total: number;
-  status: 'pending' | 'processing' | 'shipped' | 'out_for_delivery' | 'delivered';
-  deliveryPartnerId?: string | null;
-  address: string;
-  date: string;
-}
-
 interface AppState {
   // User Profile
   user: UserProfile | null;
   setUser: (user: UserProfile | null) => void;
   clearUser: () => void;
 
-  // E-commerce state
-  orders: Order[];
+  // Cart & Wishlist state
   cart: { product: Product; quantity: number }[];
   wishlist: string[];
-  messages: Message[];
   addToCart: (product: Product) => void;
   removeFromCart: (productId: string) => void;
   updateCartQuantity: (productId: string, quantity: number) => void;
   clearCart: () => void;
   toggleWishlist: (productId: string) => void;
-  placeOrder: (customerId: string, address: string) => void;
-  updateOrderStatus: (orderId: string, status: Order['status'], deliveryPartnerId?: string) => void;
-  sendMessage: (orderId: string, senderId: string, text: string) => void;
 }
-
-const mockOrders: Order[] = [
-  { id: 'ORD-8921', customerId: '1', products: [{ productId: 'p1', quantity: 1 }], total: 348.00, status: 'processing', address: '123 Main St, NY', date: '2023-10-10' },
-  { id: 'ORD-7642', customerId: '1', products: [{ productId: 'p5', quantity: 2 }], total: 320.00, status: 'out_for_delivery', deliveryPartnerId: '3', address: '456 Park Ave, NY', date: '2023-10-09' },
-];
 
 export const useAppStore = create<AppState>()(
   persist(
@@ -83,15 +54,10 @@ export const useAppStore = create<AppState>()(
       setUser: (user) => set({ user }),
       clearUser: () => set({ user: null }),
 
-      // Orders & Customer State
-      orders: mockOrders,
+      // Cart & Wishlist State
       cart: [],
       wishlist: [],
-      messages: [
-        { id: 'm1', orderId: 'ORD-7642', senderId: '3', text: 'Hi, I have picked up your order and am on the way!', timestamp: '10:00 AM' },
-        { id: 'm2', orderId: 'ORD-7642', senderId: '1', text: 'Great, thanks! Please ring the doorbell.', timestamp: '10:05 AM' }
-      ],
-      
+
       addToCart: (product) => {
         set((state) => {
           const existing = state.cart.find(item => item.product.id === product.id);
@@ -108,64 +74,20 @@ export const useAppStore = create<AppState>()(
           return { cart: state.cart.map(item => item.product.id === productId ? { ...item, quantity } : item) };
         });
       },
-      
+
       removeFromCart: (productId) => {
         set((state) => ({ cart: state.cart.filter(item => item.product.id !== productId) }));
       },
-      
+
       clearCart: () => set({ cart: [] }),
 
       toggleWishlist: (productId) => {
         set((state) => ({
-          wishlist: state.wishlist.includes(productId) 
+          wishlist: state.wishlist.includes(productId)
             ? state.wishlist.filter(id => id !== productId)
             : [...state.wishlist, productId]
         }));
       },
-      
-      placeOrder: (customerId, address) => {
-        set((state) => {
-          const total = state.cart.reduce((sum, item) => sum + (item.product.price * item.quantity), 0);
-          const newOrder: Order = {
-            id: `ORD-${Math.floor(Math.random() * 10000)}`,
-            customerId,
-            address,
-            total,
-            status: 'pending',
-            date: new Date().toISOString().split('T')[0],
-            products: state.cart.map(item => ({ productId: item.product.id, quantity: item.quantity }))
-          };
-          return { orders: [newOrder, ...state.orders], cart: [] };
-        });
-      },
-
-      updateOrderStatus: (orderId, status, deliveryPartnerId) => {
-        set((state) => ({
-          orders: state.orders.map(order => {
-            if (order.id === orderId) {
-              const updated = { ...order, status };
-              if (deliveryPartnerId !== undefined) updated.deliveryPartnerId = deliveryPartnerId;
-              return updated;
-            }
-            return order;
-          })
-        }));
-      },
-
-      sendMessage: (orderId, senderId, text) => {
-        set((state) => ({
-          messages: [
-            ...state.messages,
-            {
-              id: `m${Date.now()}`,
-              orderId,
-              senderId,
-              text,
-              timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-            }
-          ]
-        }));
-      }
     }),
     {
       name: 'ecommerce-app-storage',
