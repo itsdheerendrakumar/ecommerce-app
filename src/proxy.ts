@@ -32,7 +32,7 @@ export function proxy(request: NextRequest) {
   const payload = parseJwtPayload(accessToken) || parseJwtPayload(refreshToken);
   const role = payload?.data?.role;
 
-  // 1. Storefront routes: Disallow admin and redirect to admin dashboard
+  // 1. Storefront routes: Disallow admin and delivery partner and redirect to their portals
   const isStorefront =
     pathname === "/" ||
     pathname.startsWith("/shop") ||
@@ -41,6 +41,10 @@ export function proxy(request: NextRequest) {
 
   if (isStorefront && role === "admin") {
     return NextResponse.redirect(new URL("/admin/dashboard", request.url));
+  }
+
+  if (isStorefront && role === "delivery-partner") {
+    return NextResponse.redirect(new URL("/delivery", request.url));
   }
 
   // 2. Protected routes: Require active session and appropriate role
