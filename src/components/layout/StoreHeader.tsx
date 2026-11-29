@@ -6,7 +6,7 @@ import { SidebarTrigger } from "@/components/ui/sidebar";
 import { NotificationBell } from "@/components/layout/NotificationBell";
 import { useAppStore } from "@/store/useAppStore";
 import { getInitials, cn } from "@/lib/utils";
-import { Heart, ShoppingCart, LogIn, LayoutDashboard, Truck } from "lucide-react";
+import { Heart, ShoppingCart, LogIn, UserPlus, LayoutDashboard, Truck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState, useEffect } from "react";
 
@@ -123,7 +123,7 @@ export function StoreHeader() {
         {/* Notification Bell (authenticated users) */}
         {user && <NotificationBell />}
 
-        {/* User Profile / Sign In */}
+        {/* User Profile / Sign In & Sign Up */}
         {user ? (
           <Link href="/customer" className="flex items-center gap-2 group pl-1">
             <div
@@ -145,11 +145,25 @@ export function StoreHeader() {
             </span>
           </Link>
         ) : (
-          <Link href="/login">
-            <Button size="sm" className="rounded-full h-8 px-3.5 text-xs font-bold shadow-xs">
-              <LogIn className="w-3.5 h-3.5 mr-1.5" /> Sign In
-            </Button>
-          </Link>
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <Link href="/login">
+              <Button
+                variant="outline"
+                size="sm"
+                className="rounded-full h-8 px-2.5 sm:px-3.5 text-xs font-semibold shadow-xs cursor-pointer"
+              >
+                <LogIn className="w-3.5 h-3.5 mr-1 sm:mr-1.5" /> Sign In
+              </Button>
+            </Link>
+            <Link href="/signup">
+              <Button
+                size="sm"
+                className="rounded-full h-8 px-2.5 sm:px-3.5 text-xs font-bold shadow-xs cursor-pointer"
+              >
+                <UserPlus className="w-3.5 h-3.5 mr-1 sm:mr-1.5" /> Sign Up
+              </Button>
+            </Link>
+          </div>
         )}
       </div>
     </header>
