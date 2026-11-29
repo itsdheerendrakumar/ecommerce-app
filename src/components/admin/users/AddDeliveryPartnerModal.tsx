@@ -1,7 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   Dialog,
@@ -12,6 +11,7 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import { DatePicker } from "@/components/common/DatePicker";
 import {
   deliveryPartnerSchema,
   type DeliveryPartner,
@@ -20,7 +20,6 @@ import {
   User,
   Mail,
   Phone,
-  Calendar,
   Bike,
   CreditCard,
   Truck,
@@ -54,6 +53,7 @@ export function AddDeliveryPartnerModal({
 
   const {
     register,
+    control,
     handleSubmit,
     reset,
     formState: { errors },
@@ -78,14 +78,6 @@ export function AddDeliveryPartnerModal({
       emergency_contact_phone: "",
     },
   });
-
-  const [maxDobDate, setMaxDobDate] = useState<string | undefined>(undefined);
-
-  useEffect(() => {
-    const date = new Date();
-    date.setFullYear(date.getFullYear() - 18);
-    setMaxDobDate(date.toISOString().split("T")[0]);
-  }, []);
 
   const createDeliveryPartnerMutation = useMutation({
     mutationFn: createDeliveryPartner,
@@ -206,21 +198,27 @@ export function AddDeliveryPartnerModal({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
               <Label htmlFor="dp-dob">Date of Birth</Label>
-              <div className="relative">
-                <Calendar className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
-                <input
-                  id="dp-dob"
-                  type="date"
-                  max={maxDobDate}
-                  placeholder="Enter date of birth"
-                  {...register("dob")}
-                  className={`w-full h-10 pl-9 pr-3 rounded-lg border bg-background text-sm text-foreground transition-all placeholder:text-muted-foreground/60 outline-none ${
-                    errors.dob
-                      ? "border-destructive focus:ring-2 focus:ring-destructive/30"
-                      : "border-border hover:border-zinc-400 focus:border-primary focus:ring-2 focus:ring-primary/20"
-                  }`}
-                />
-              </div>
+              <Controller
+                control={control}
+                name="dob"
+                render={({ field }) => (
+                  <DatePicker
+                    id="dp-dob"
+                    value={field.value}
+                    onChange={field.onChange}
+                    onBlur={field.onBlur}
+                    placeholder="Enter DOB"
+                    minAgeYears={18}
+                    disabled={createDeliveryPartnerMutation.isPending}
+                    hasError={Boolean(errors.dob)}
+                    className={`h-10 px-3 gap-2 rounded-lg text-sm transition-all ${
+                      errors.dob
+                        ? "border-destructive focus-visible:ring-2 focus-visible:ring-destructive/30"
+                        : "border-border hover:border-zinc-400 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20"
+                    }`}
+                  />
+                )}
+              />
               {errors.dob && (
                 <p className="text-xs text-destructive flex items-center gap-1 mt-1">
                   <AlertCircle className="w-3.5 h-3.5" />

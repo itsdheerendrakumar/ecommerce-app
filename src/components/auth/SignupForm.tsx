@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -10,7 +10,6 @@ import {
   Mail,
   Lock,
   Phone,
-  Calendar,
   Eye,
   EyeOff,
   ArrowRight,
@@ -20,6 +19,7 @@ import {
 } from "lucide-react";
 import { signupSchema, type SignupFormData } from "@/lib/validations/auth";
 import { PasswordStrengthMeter } from "./PasswordStrengthMeter";
+import { DatePicker } from "@/components/common/DatePicker";
 import { Label } from "@/components/ui/label";
 import { useMutation } from "@tanstack/react-query";
 import { signup } from "@/lib/client-api/auth";
@@ -35,6 +35,7 @@ export function SignupForm() {
 
   const {
     register,
+    control,
     handleSubmit,
     watch,
     reset,
@@ -62,14 +63,6 @@ export function SignupForm() {
   })
 
   const passwordValue = watch("password") || "";
-
-  const [maxDobDate, setMaxDobDate] = useState<string | undefined>(undefined);
-
-  useEffect(() => {
-    const date = new Date();
-    date.setFullYear(date.getFullYear() - 13);
-    setMaxDobDate(date.toISOString().split("T")[0]);
-  }, []);
 
   useEffect(() => {
     if(user) router.push("/")
@@ -185,20 +178,28 @@ export function SignupForm() {
 
           <div className="space-y-1.5">
             <Label htmlFor="signup-dob">Date of Birth</Label>
-            <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-muted-foreground">
-                <Calendar className="size-4" />
-              </div>
-              <input
-                id="signup-dob"
-                type="date"
-                max={maxDobDate}
-                placeholder="Enter date of birth"
-                disabled={signupMutation.isPending}
-                {...register("dob")}
-                className={getInputClasses(Boolean(errors.dob))}
-              />
-            </div>
+            <Controller
+              control={control}
+              name="dob"
+              render={({ field }) => (
+                <DatePicker
+                  id="signup-dob"
+                  value={field.value}
+                  onChange={field.onChange}
+                  onBlur={field.onBlur}
+                  placeholder="Enter DOB"
+                  minAgeYears={13}
+                  disabled={signupMutation.isPending}
+                  hasError={Boolean(errors.dob)}
+                  placeholderClassName="text-muted-foreground/50"
+                  className={`h-11.5 px-3.5 gap-2.5 rounded-xl text-sm transition-all ${
+                    errors.dob
+                      ? "border-destructive focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-destructive/60"
+                      : "border-border/80 hover:border-zinc-400 dark:hover:border-zinc-600 focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-primary/70"
+                  }`}
+                />
+              )}
+            />
             {errors.dob && (
               <motion.p
                 initial={{ opacity: 0, y: -4 }}

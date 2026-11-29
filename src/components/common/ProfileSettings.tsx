@@ -272,7 +272,7 @@ export function ProfilePictureCard() {
                 type="tel"
                 value={phone || user?.phone || ""}
                 onChange={(e) => setPhone(e.target.value)}
-                placeholder="+1 (555) 000-0000"
+                placeholder="Enter mobile number"
                 className="w-full p-2.5 border rounded-xl bg-card text-sm focus:ring-2 focus:ring-primary/20 outline-none transition-all"
               />
             </div>
