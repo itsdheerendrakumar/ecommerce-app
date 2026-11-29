@@ -14,7 +14,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   User,
   Shield,
-  Bell,
   Lock,
   Mail,
   Phone,
@@ -570,7 +569,7 @@ export function ProfileSettings({ defaultTab = "personal", role: forcedRole }: P
     : "Customer Account";
 
   const headerSubtitle = isAdmin
-    ? "Manage your administrator profile, security credentials, and preferences."
+    ? "Manage your administrator profile and security credentials."
     : isDelivery
     ? "Manage your courier verification details, vehicle info, and account security."
     : "Manage your customer profile, saved addresses, and security credentials.";
@@ -651,21 +650,6 @@ export function ProfileSettings({ defaultTab = "personal", role: forcedRole }: P
           >
             <Shield className="w-4 h-4 mr-2" /> Security
           </Button>
-
-          {(isAdmin || isCustomer) && (
-            <Button
-              variant={activeTab === "notifications" ? "default" : "ghost"}
-              className={cn(
-                "w-full justify-start rounded-xl font-semibold text-sm transition-all",
-                activeTab === "notifications"
-                  ? "bg-primary text-primary-foreground shadow-sm hover:bg-primary/90"
-                  : "text-muted-foreground hover:text-foreground hover:bg-muted"
-              )}
-              onClick={() => setActiveTab("notifications")}
-            >
-              <Bell className="w-4 h-4 mr-2" /> Notifications
-            </Button>
-          )}
         </div>
 
         {/* Tab Panels */}
@@ -816,128 +800,6 @@ export function ProfileSettings({ defaultTab = "personal", role: forcedRole }: P
                 <p className="text-xs text-muted-foreground border-t pt-3">
                   To update your vehicle, KYC documents, or bank payout account, contact your store administrator.
                 </p>
-              </CardContent>
-            </Card>
-          )}
-
-          {/* Notifications Tab */}
-          {activeTab === "notifications" && (
-            <Card className="rounded-2xl border shadow-xs">
-              <CardHeader>
-                <CardTitle className="text-lg">Notification Preferences</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4 text-sm">
-                {isAdmin ? (
-                  <form
-                    onSubmit={(e) => {
-                      e.preventDefault();
-                      toast.success("Notification preferences saved!");
-                    }}
-                    className="space-y-4"
-                  >
-                    <div className="flex items-center justify-between p-3.5 border rounded-xl">
-                      <div>
-                        <p className="font-semibold text-foreground">Order Placed Alerts</p>
-                        <p className="text-xs text-muted-foreground">
-                          Receive instant alerts whenever a new order is received
-                        </p>
-                      </div>
-                      <input
-                        type="checkbox"
-                        defaultChecked
-                        className="h-4 w-4 rounded accent-primary cursor-pointer"
-                      />
-                    </div>
-
-                    <div className="flex items-center justify-between p-3.5 border rounded-xl">
-                      <div>
-                        <p className="font-semibold text-foreground">Delivery Fleet Dispatch</p>
-                        <p className="text-xs text-muted-foreground">
-                          Get notified when couriers accept, pick up, or deliver orders
-                        </p>
-                      </div>
-                      <input
-                        type="checkbox"
-                        defaultChecked
-                        className="h-4 w-4 rounded accent-primary cursor-pointer"
-                      />
-                    </div>
-
-                    <div className="flex items-center justify-between p-3.5 border rounded-xl">
-                      <div>
-                        <p className="font-semibold text-foreground">Low Inventory Warnings</p>
-                        <p className="text-xs text-muted-foreground">
-                          Receive warning notifications when product stock falls below 10 units
-                        </p>
-                      </div>
-                      <input
-                        type="checkbox"
-                        defaultChecked
-                        className="h-4 w-4 rounded accent-primary cursor-pointer"
-                      />
-                    </div>
-
-                    <div className="flex items-center justify-between p-3.5 border rounded-xl">
-                      <div>
-                        <p className="font-semibold text-foreground">Security & System Log Alerts</p>
-                        <p className="text-xs text-muted-foreground">
-                          Critical notices regarding system logins and configuration updates
-                        </p>
-                      </div>
-                      <input
-                        type="checkbox"
-                        defaultChecked
-                        className="h-4 w-4 rounded accent-primary cursor-pointer"
-                      />
-                    </div>
-
-                    <div className="pt-2">
-                      <Button type="submit" className="rounded-xl font-semibold">
-                        Save Notification Preferences
-                      </Button>
-                    </div>
-                  </form>
-                ) : (
-                  <form
-                    onSubmit={(e) => {
-                      e.preventDefault();
-                      toast.success("Notification preferences saved!");
-                    }}
-                    className="space-y-4"
-                  >
-                    <div className="flex items-center justify-between p-3.5 border rounded-xl">
-                      <div>
-                        <p className="font-semibold text-foreground">Order Updates</p>
-                        <p className="text-xs text-muted-foreground">
-                          Receive real-time tracking updates when status changes
-                        </p>
-                      </div>
-                      <input
-                        type="checkbox"
-                        defaultChecked
-                        className="h-4 w-4 rounded accent-primary cursor-pointer"
-                      />
-                    </div>
-                    <div className="flex items-center justify-between p-3.5 border rounded-xl">
-                      <div>
-                        <p className="font-semibold text-foreground">Promotions & Discounts</p>
-                        <p className="text-xs text-muted-foreground">
-                          Be the first to hear about seasonal sales and exclusive member discounts
-                        </p>
-                      </div>
-                      <input
-                        type="checkbox"
-                        defaultChecked
-                        className="h-4 w-4 rounded accent-primary cursor-pointer"
-                      />
-                    </div>
-                    <div className="pt-2">
-                      <Button type="submit" className="rounded-xl font-semibold">
-                        Save Notification Preferences
-                      </Button>
-                    </div>
-                  </form>
-                )}
               </CardContent>
             </Card>
           )}
