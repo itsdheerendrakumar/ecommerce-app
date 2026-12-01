@@ -25,7 +25,9 @@ import {
   Truck,
   CheckCircle2,
   Key,
+  MapPin,
 } from "lucide-react";
+import { SavedAddressesTab } from "@/components/customer/SavedAddressesTab";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 
@@ -557,6 +559,7 @@ export function ProfileSettings({ defaultTab = "personal", role: forcedRole }: P
 
   const isAdmin = role === "admin";
   const isDelivery = role === "delivery-partner";
+  const isCustomer = !isAdmin && !isDelivery;
 
   const headerTitle = isAdmin
     ? "Admin Profile Settings"
@@ -568,7 +571,7 @@ export function ProfileSettings({ defaultTab = "personal", role: forcedRole }: P
     ? "Manage your administrator profile and security credentials."
     : isDelivery
     ? "Manage your courier verification details, vehicle info, and account security."
-    : "Manage your customer profile and security credentials.";
+    : "Manage your customer profile, saved addresses, and security credentials.";
 
   const badgeText = isAdmin
     ? "Administrator"
@@ -604,6 +607,21 @@ export function ProfileSettings({ defaultTab = "personal", role: forcedRole }: P
             <User className="w-4 h-4 mr-2" /> Personal Info
           </Button>
 
+          {isCustomer && (
+            <Button
+              variant={activeTab === "addresses" ? "default" : "ghost"}
+              className={cn(
+                "w-full justify-start rounded-xl font-semibold text-sm transition-all",
+                activeTab === "addresses"
+                  ? "bg-primary text-primary-foreground shadow-sm hover:bg-primary/90"
+                  : "text-muted-foreground hover:text-foreground hover:bg-muted"
+              )}
+              onClick={() => setActiveTab("addresses")}
+            >
+              <MapPin className="w-4 h-4 mr-2" /> Saved Addresses
+            </Button>
+          )}
+
           {isDelivery && (
             <Button
               variant={activeTab === "courier" ? "default" : "ghost"}
@@ -637,6 +655,9 @@ export function ProfileSettings({ defaultTab = "personal", role: forcedRole }: P
         <div className="md:col-span-3 space-y-6">
           {/* Personal Info Tab: COMMON COMPONENT */}
           {activeTab === "personal" && <ProfilePictureCard />}
+
+          {/* Customer Saved Addresses Tab */}
+          {isCustomer && activeTab === "addresses" && <SavedAddressesTab />}
 
           {/* Security Tab: COMMON COMPONENT */}
           {activeTab === "security" && <ChangePasswordCard />}

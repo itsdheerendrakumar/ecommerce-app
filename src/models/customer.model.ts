@@ -1,6 +1,9 @@
 import { Schema, model, models, Model, Types } from "mongoose";
 
+export type CustomerAddressType = "home" | "work" | "other";
+
 export interface ICustomerAddress {
+    _id?: Types.ObjectId | string;
     recipient_name?: string;
     phone?: string;
     address_line_1: string;
@@ -8,7 +11,7 @@ export interface ICustomerAddress {
     city: string;
     state: string;
     pin_code: string;
-    address_type?: "home" | "work" | "other";
+    address_type?: CustomerAddressType;
     is_default: boolean;
 }
 
@@ -20,20 +23,20 @@ export interface ICustomer {
 }
 
 const customerAddressSchema = new Schema<ICustomerAddress>({
-    recipient_name: { type: String },
-    phone: { type: String },
-    address_line_1: { type: String, required: true },
-    address_line_2: { type: String },
-    city: { type: String, required: true },
-    state: { type: String, required: true },
-    pin_code: { type: String, required: true },
+    recipient_name: { type: String, trim: true },
+    phone: { type: String, trim: true },
+    address_line_1: { type: String, required: true, trim: true },
+    address_line_2: { type: String, trim: true },
+    city: { type: String, required: true, trim: true },
+    state: { type: String, required: true, trim: true },
+    pin_code: { type: String, required: true, trim: true },
     address_type: {
         type: String,
         enum: ["home", "work", "other"],
         default: "home"
     },
     is_default: { type: Boolean, default: false }
-}, { _id: false });
+});
 
 const customerSchema = new Schema<ICustomer>(
     {
@@ -45,7 +48,7 @@ const customerSchema = new Schema<ICustomer>(
         },
         addresses: [customerAddressSchema],
     },
-    { timestamps: true, _id: false }
+    { timestamps: true }
 );
 
 const Customer: Model<ICustomer> =
