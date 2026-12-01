@@ -299,7 +299,7 @@ export function LoginForm() {
             href="/signup"
             className="font-semibold text-primary hover:underline underline-offset-4"
           >
-            Sign up
+            Create an account
           </Link>
         </p>
       </form>
