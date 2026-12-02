@@ -193,3 +193,48 @@ export const changePasswordApiSchema = z
 
 export type ChangePasswordApiPayload = z.infer<typeof changePasswordApiSchema>;
 
+export const googleAuthCodeSchema = z.object({
+  code: z.string().min(1, "Google authorization code is required"),
+  rememberMe: z.boolean().optional(),
+});
+
+export const googleCompleteFormSchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(1, "Full name is required")
+    .min(2, "Name must be at least 2 characters")
+    .max(60, "Name must not exceed 60 characters")
+    .regex(
+      /^[\p{L}\s'.-]+$/u,
+      "Name can only contain letters, spaces, periods, hyphens, and apostrophes"
+    ),
+  mobile: z
+    .string()
+    .min(1, "Mobile number is required")
+    .regex(/^[0-9+\s()-]{10,16}$/, "Please enter a valid phone number")
+    .refine(
+      (val) => {
+        const digits = val.replace(/\D/g, "");
+        return digits.length >= 10 && digits.length <= 15;
+      },
+      { message: "Mobile number must have between 10 and 15 digits" }
+    ),
+  dob: z
+    .string()
+    .min(1, "Date of birth is required")
+    .refine(validateAge, {
+      message: "You must be at least 13 years old with a valid date of birth",
+    }),
+});
+
+export type GoogleCompleteFormData = z.infer<typeof googleCompleteFormSchema>;
+
+export const googleCompleteSignupSchema = googleCompleteFormSchema.extend({
+  idToken: z.string().min(1, "Google identity token is required"),
+  rememberMe: z.boolean().optional(),
+});
+
+export type GoogleCompleteSignupPayload = z.infer<typeof googleCompleteSignupSchema>;
+
+

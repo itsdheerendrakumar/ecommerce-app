@@ -23,13 +23,17 @@ import { DatePicker } from "@/components/common/DatePicker";
 import { Label } from "@/components/ui/label";
 import { useMutation } from "@tanstack/react-query";
 import { signup } from "@/lib/client-api/auth";
-import { SignupPayload } from "@/lib/client-api/auth/types";
+import type { PendingGoogleSignup, SignupPayload } from "@/lib/client-api/auth/types";
 import { useRouter } from "next/navigation";
 import { useAppStore } from "@/store/useAppStore";
+import { GoogleAuthButton } from "./GoogleAuthButton";
+import { GoogleCompleteProfileForm } from "./GoogleCompleteProfileForm";
 
 export function SignupForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [pendingGoogleSignup, setPendingGoogleSignup] = useState<PendingGoogleSignup | null>(null);
+  const [isGooglePending, setIsGooglePending] = useState(false);
   const router = useRouter();
   const {user} = useAppStore();
 
@@ -67,6 +71,15 @@ export function SignupForm() {
   useEffect(() => {
     if(user) router.push("/")
   }, [user, router]);
+
+  if (pendingGoogleSignup) {
+    return (
+      <GoogleCompleteProfileForm
+        pending={pendingGoogleSignup}
+        onCancel={() => setPendingGoogleSignup(null)}
+      />
+    );
+  }
 
   const onSubmit = async (data: SignupFormData) => {
     signupMutation.mutate(data)
@@ -319,31 +332,13 @@ export function SignupForm() {
             </span>
           </div>
 
-          <button
-            type="button"
-            disabled={signupMutation.isPending}
-            className="w-full h-11.5 flex items-center justify-center gap-2.5 rounded-xl border border-border bg-background hover:bg-muted text-foreground text-sm font-semibold transition-all shadow-xs cursor-pointer disabled:opacity-50"
-          >
-            <svg className="size-4.5 shrink-0" viewBox="0 0 24 24">
-              <path
-                fill="#4285F4"
-                d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.65v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.14z"
-              />
-              <path
-                fill="#34A853"
-                d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"
-              />
-              <path
-                fill="#FBBC05"
-                d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.16 0 9.97 0 12c0 2.03.45 3.84 1.25 5.42l4.03-3.15z"
-              />
-              <path
-                fill="#EA4335"
-                d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"
-              />
-            </svg>
-            <span>Continue with Google</span>
-          </button>
+          <GoogleAuthButton
+            mode="signup"
+            rememberMe={true}
+            disabled={signupMutation.isPending || isGooglePending}
+            onNeedsProfile={setPendingGoogleSignup}
+            onPendingChange={setIsGooglePending}
+          />
         </div>
 
         <p className="text-center text-xs text-muted-foreground pt-3">

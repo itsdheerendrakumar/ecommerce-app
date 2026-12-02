@@ -36,6 +36,11 @@ const userSchema = new Schema(
             type: Boolean,
             default: true,
         },
+        googleId: {
+            type: String,
+            unique: true,
+            sparse: true,
+        },
     },
     {
         timestamps: true,

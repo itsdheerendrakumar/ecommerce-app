@@ -5,6 +5,9 @@ import type {
   SignupResponse,
   LoginResponse,
   ProfileResponse,
+  GoogleAuthCodePayload,
+  GoogleAuthResponse,
+  GoogleCompleteSignupPayload,
 } from "./types";
 
 export async function signup(payload: SignupPayload): Promise<SignupResponse> {
@@ -15,6 +18,26 @@ export async function signup(payload: SignupPayload): Promise<SignupResponse> {
 export async function login(payload: LoginPayload): Promise<LoginResponse> {
   const response = await instance.post<LoginResponse>("/login", payload);
   return response.data;
+}
+
+export async function authenticateWithGoogle(
+  payload: GoogleAuthCodePayload
+): Promise<GoogleAuthResponse> {
+  const response = await instance.post<{
+    message: string;
+    data: { data: GoogleAuthResponse };
+  }>("/google", payload);
+  return response.data.data.data;
+}
+
+export async function completeGoogleSignup(
+  payload: GoogleCompleteSignupPayload
+): Promise<GoogleAuthResponse> {
+  const response = await instance.post<{
+    message: string;
+    data: { data: GoogleAuthResponse };
+  }>("/google/complete", payload);
+  return response.data.data.data;
 }
 
 export async function getProfile(): Promise<ProfileResponse> {

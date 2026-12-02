@@ -11,7 +11,7 @@ import ApiError from "@/lib/api-error";
 export async function login(payload: LoginPayload): Promise<void> {
     await connectDb();
     const user = await User.findOne({email: payload.email});
-    if(!user)
+    if(!user || !user.password)
         throw new ApiError(400, "Invalid credentials");
 
     const isMatched = await comparePassword(user.password, payload.password);
