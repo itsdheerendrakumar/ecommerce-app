@@ -119,7 +119,7 @@ export function LoginForm() {
           Welcome back
         </h1>
         <p className="text-sm text-muted-foreground">
-          Enter your credentials to access your StoreFront account
+          Enter your credentials to access your Ecommerce account
         </p>
       </div>
 

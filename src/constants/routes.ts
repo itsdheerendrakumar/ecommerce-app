@@ -137,15 +137,15 @@ export const SIDEBAR_ROLE_CONFIGS: Record<string, RoleSidebarConfig> = {
   },
   customer: {
     sectionLabel: "Customer Portal",
-    headerTitle: "StoreFront",
+    headerTitle: "Ecommerce",
     headerSubtitle: "Customer Account",
     headerIcon: ShoppingBag,
     items: customerNavItems,
     sections: customerNavSections,
   },
   guest: {
-    sectionLabel: "StoreFront",
-    headerTitle: "StoreFront",
+    sectionLabel: "Ecommerce",
+    headerTitle: "Ecommerce",
     headerSubtitle: "Welcome Guest",
     headerIcon: ShoppingBag,
     items: guestNavItems,

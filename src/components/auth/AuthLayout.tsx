@@ -15,7 +15,7 @@ export function AuthLayout({ children }: AuthLayoutProps) {
       <div className="relative hidden lg:flex lg:w-[56%] xl:w-[58%] 2xl:w-[60%] flex-col justify-between p-10 xl:p-14 overflow-hidden border-r border-border/40">
         <img
           src="https://images.unsplash.com/photo-1600607686527-6fb886090705?q=80&w=2000&auto=format&fit=crop"
-          alt="StoreFront Lifestyle E-Commerce"
+          alt="Ecommerce Lifestyle Store"
           className="absolute inset-0 w-full h-full object-cover scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/60" />
@@ -30,7 +30,7 @@ export function AuthLayout({ children }: AuthLayoutProps) {
             </div>
             <div className="flex flex-col">
               <span className="font-extrabold text-2xl tracking-tight text-white drop-shadow-md">
-                StoreFront
+                Ecommerce
               </span>
             </div>
           </Link>
@@ -49,7 +49,7 @@ export function AuthLayout({ children }: AuthLayoutProps) {
             Experience the next generation of online shopping with bespoke curations and fast delivery.
           </p>
           <p className="text-white/60 text-xs">
-            &copy; 2026 StoreFront Inc. All rights reserved.
+            &copy; 2026 Ecommerce. All rights reserved.
           </p>
         </div>
       </div>
@@ -60,7 +60,7 @@ export function AuthLayout({ children }: AuthLayoutProps) {
             <div className="size-9 rounded-xl bg-primary text-primary-foreground flex items-center justify-center shadow-sm">
               <ShoppingBag className="size-4.5" />
             </div>
-            <span className="font-extrabold">StoreFront</span>
+            <span className="font-extrabold">Ecommerce</span>
           </Link>
           <Link
             href="/"

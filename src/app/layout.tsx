@@ -15,7 +15,7 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "E-commerce App",
+  title: "Ecommerce",
   description: "",
 };
 

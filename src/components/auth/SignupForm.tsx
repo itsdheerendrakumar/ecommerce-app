@@ -98,7 +98,7 @@ export function SignupForm() {
           Create an account
         </h1>
         <p className="text-sm text-muted-foreground">
-          Enter your personal details to get started with StoreFront
+          Enter your personal details to get started with Ecommerce
         </p>
       </div>
 

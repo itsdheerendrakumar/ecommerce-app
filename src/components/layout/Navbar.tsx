@@ -31,10 +31,10 @@ export function PublicNavbar() {
         {/* Brand */}
         <Link href="/" className="flex items-center gap-2.5">
           <div className="w-9 h-9 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-extrabold text-lg shadow-sm">
-            S
+            E
           </div>
           <span className="font-extrabold text-xl tracking-tight">
-            StoreFront<span className="text-primary">.</span>
+            Ecommerce<span className="text-primary">.</span>
           </span>
         </Link>
 

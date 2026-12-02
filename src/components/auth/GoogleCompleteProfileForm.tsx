@@ -117,7 +117,7 @@ export function GoogleCompleteProfileForm({
         </h1>
         <p className="text-sm text-muted-foreground">
           Your Google account is verified. Add your mobile number and date of
-          birth to finish creating your StoreFront account.
+          birth to finish creating your Ecommerce account.
         </p>
       </div>
 

@@ -41,10 +41,10 @@ export function StoreHeader() {
         <SidebarTrigger className="-ml-1" />
         <Link href="/" className="flex items-center gap-2 group">
           <div className="w-7 h-7 rounded-lg bg-primary text-primary-foreground flex items-center justify-center font-extrabold text-sm shadow-xs group-hover:scale-105 transition-transform">
-            S
+            E
           </div>
           <span className="font-extrabold text-base tracking-tight hidden sm:inline">
-            StoreFront<span className="text-primary">.</span>
+            Ecommerce<span className="text-primary">.</span>
           </span>
         </Link>
       </div>
