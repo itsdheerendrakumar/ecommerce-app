@@ -98,6 +98,18 @@ export interface IAdminCustomerUser {
   phone?: string;
 }
 
+export interface IAdminOrderRefund {
+  stripe_refund_id: string;
+  amount: number;
+  currency: string;
+  status: string;
+  reason?: string;
+  note?: string;
+  failure_reason?: string;
+  initiated_by?: "customer" | "admin" | "system";
+  created_at: string;
+}
+
 export interface IAdminOrder {
   _id: string;
   order_number: string;
@@ -119,7 +131,12 @@ export interface IAdminOrder {
   shipped_at?: string;
   delivered_at?: string;
   cancelled_at?: string;
+  cancelled_by?: "customer" | "admin" | "system";
   cancel_reason?: string;
+  refund_status?: "none" | "pending" | "succeeded" | "failed";
+  refunded_amount?: number;
+  refunded_at?: string;
+  refund_failure_reason?: string;
   createdAt: string;
   updatedAt: string;
 }
@@ -177,6 +194,7 @@ export interface GetAdminOrderDetailResponse {
         receipt_url?: string;
         failure_code?: string;
         failure_message?: string;
+        refunds?: IAdminOrderRefund[];
       };
     };
   };
@@ -223,5 +241,13 @@ export async function assignDeliveryPartnerApi(
   const response = await instance.patch(`/admin/orders/${orderId}/assign`, {
     delivery_partner_id,
   });
+  return response.data;
+}
+
+export async function refundAdminOrderApi(
+  orderId: string,
+  payload: { amount?: number; reason?: string; mark_returned?: boolean }
+): Promise<{ message: string; data?: { data: IAdminOrder } }> {
+  const response = await instance.post(`/admin/orders/${orderId}/refund`, payload);
   return response.data;
 }

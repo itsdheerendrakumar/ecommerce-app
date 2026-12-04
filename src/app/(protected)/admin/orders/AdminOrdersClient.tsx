@@ -14,6 +14,7 @@ import {
   IAdminOrder,
 } from "@/lib/client-api/admin/order";
 import { queryKeys } from "@/constants/query-key";
+import { getPaymentBadgeConfig } from "@/lib/order-status-ui";
 import { useDebounce } from "@/hooks/useDebounce";
 import { OrderDetailsModal } from "@/components/admin/orders/OrderDetailsModal";
 import { AssignPartnerModal } from "@/components/admin/orders/AssignPartnerModal";
@@ -299,6 +300,7 @@ export default function AdminOrdersClient() {
               <option value="out_for_delivery">Out for Delivery</option>
               <option value="delivered">Delivered</option>
               <option value="cancelled">Cancelled</option>
+              <option value="returned">Returned</option>
             </select>
 
             <select
@@ -313,7 +315,10 @@ export default function AdminOrdersClient() {
               <option value="paid">Paid</option>
               <option value="pending">Pending</option>
               <option value="failed">Failed</option>
+              <option value="refund_pending">Refund Pending</option>
               <option value="refunded">Refunded</option>
+              <option value="partially_refunded">Partially Refunded</option>
+              <option value="cancelled">Voided / Cancelled</option>
             </select>
 
             <select
@@ -415,13 +420,17 @@ export default function AdminOrdersClient() {
 
                     <span
                       className={`text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full ${
-                        order.payment_status === "paid"
-                          ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-400"
-                          : "bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-400"
+                        getPaymentBadgeConfig(order.payment_status).badgeClass
                       }`}
                     >
-                      {order.payment_status}
+                      {getPaymentBadgeConfig(order.payment_status).label}
                     </span>
+
+                    {order.refund_status === "failed" && (
+                      <span className="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-red-100 text-red-800 dark:bg-red-950/60 dark:text-red-400 border border-red-200 dark:border-red-800/60">
+                        Refund Failed
+                      </span>
+                    )}
 
                     <span className="text-xs text-muted-foreground pl-1">• Placed on {formattedDate}</span>
                   </div>

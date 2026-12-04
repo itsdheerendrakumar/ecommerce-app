@@ -10,12 +10,17 @@ export type StripePaymentIntentStatus =
   | "succeeded"
   | "failed";
 
+export type RefundInitiator = "customer" | "admin" | "system";
+
 export interface IStripeRefund {
   stripe_refund_id: string;
   amount: number;         // Amount in standard currency units (e.g. 15.50)
   currency: string;
-  status: string;         // 'succeeded', 'failed', 'pending'
+  status: string;         // 'succeeded', 'failed', 'pending', 'requires_action', 'canceled'
   reason?: string;
+  note?: string;
+  failure_reason?: string;
+  initiated_by?: RefundInitiator;
   created_at: Date;
 }
 
@@ -77,6 +82,18 @@ const stripeRefundSchema = new Schema<IStripeRefund>(
     reason: {
       type: String,
       trim: true,
+    },
+    note: {
+      type: String,
+      trim: true,
+    },
+    failure_reason: {
+      type: String,
+      trim: true,
+    },
+    initiated_by: {
+      type: String,
+      enum: ["customer", "admin", "system"],
     },
     created_at: {
       type: Date,

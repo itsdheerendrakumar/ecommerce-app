@@ -4,13 +4,19 @@ import { connectDb } from "@/lib/db";
 import ApiError from "@/lib/api-error";
 import Order, { IOrder, OrderStatus } from "@/models/order.model";
 import PaymentTransaction from "@/models/payment.model";
-import Product from "@/models/product.model";
 import User from "@/models/user.model";
 import { syncDeliveryPartnerDutyStatus } from "@/services/delivery/rider-state.service";
+import {
+  cancelOrderWithRefundService,
+  issueStripeRefundForOrderService,
+  restoreOrderInventoryStock,
+  type IssueStripeRefundResult,
+} from "@/services/order-refund.service";
 import {
   createNotificationService,
   dismissEntityNotificationsForRecipientService,
 } from "@/services/notification.service";
+import type { RefundOrderInput } from "@/lib/validations/admin-order";
 
 export interface GetAdminOrdersParams {
   search?: string;
@@ -137,12 +143,17 @@ async function getAdminOrderStatsInternal(): Promise<AdminOrderStats> {
     ]),
     Order.aggregate([
       {
-        $match: { payment_status: "paid" },
+        $match: {
+          payment_status: {
+            $in: ["paid", "refund_pending", "refunded", "partially_refunded"],
+          },
+        },
       },
       {
         $group: {
           _id: null,
-          totalRevenue: { $sum: "$pricing.total_amount" },
+          grossRevenue: { $sum: "$pricing.total_amount" },
+          refundedAmount: { $sum: { $ifNull: ["$refunded_amount", 0] } },
         },
       },
     ]),
@@ -156,7 +167,9 @@ async function getAdminOrderStatsInternal(): Promise<AdminOrderStats> {
     totalOrders += item.count;
   }
 
-  const totalRevenue = revenueResult[0]?.totalRevenue || 0;
+  const grossRevenue = revenueResult[0]?.grossRevenue || 0;
+  const refundedTotal = revenueResult[0]?.refundedAmount || 0;
+  const totalRevenue = Math.max(0, Number((grossRevenue - refundedTotal).toFixed(2)));
   const pendingFulfillment =
     (statusMap["confirmed"] || 0) + (statusMap["processing"] || 0) + (statusMap["pending"] || 0);
   const inTransit =
@@ -262,22 +275,55 @@ export async function updateAdminOrderStatusService(
   }
 
   if (newStatus === "cancelled") {
-    order.cancelled_at = new Date();
-    if (cancelReason) {
-      order.cancel_reason = cancelReason;
+    const result = await cancelOrderWithRefundService({
+      orderId,
+      actor: "admin",
+      cancelReason,
+    });
+    return result.order;
+  }
+
+  if (newStatus === "returned") {
+    const preReturnOrder = await Order.findOneAndUpdate(
+      {
+        _id: order._id,
+        order_status: { $in: ["shipped", "out_for_delivery", "delivered"] },
+      },
+      { $set: { order_status: "returned" } },
+      { new: false }
+    );
+
+    if (!preReturnOrder) {
+      throw new ApiError(
+        400,
+        `Invalid order status progression. Cannot transition from "${currentStatus}" to "returned".`
+      );
     }
 
     if (
-      ["confirmed", "processing", "shipped", "out_for_delivery"].includes(currentStatus) ||
-      order.payment_status === "paid"
+      Boolean(preReturnOrder.paid_at) ||
+      ["paid", "refund_pending", "partially_refunded", "refunded"].includes(
+        preReturnOrder.payment_status
+      )
     ) {
-      for (const item of order.items) {
-        await Product.updateOne(
-          { _id: item.product_id },
-          { $inc: { stock: item.quantity } }
-        );
-      }
+      await restoreOrderInventoryStock(preReturnOrder.items);
     }
+
+    const updatedReturnOrder = await Order.findById(preReturnOrder._id);
+    if (!updatedReturnOrder) {
+      throw new ApiError(404, "Order not found");
+    }
+
+    if (updatedReturnOrder.delivery_partner_id) {
+      await syncDeliveryPartnerDutyStatus(updatedReturnOrder.delivery_partner_id);
+    }
+
+    await dispatchAdminOrderStatusNotifications(
+      updatedReturnOrder,
+      "returned",
+      cancelReason
+    );
+    return updatedReturnOrder;
   }
 
   order.order_status = newStatus;
@@ -288,16 +334,24 @@ export async function updateAdminOrderStatusService(
 
   await order.save();
 
-  if (
-    order.delivery_partner_id &&
-    (newStatus === "cancelled" || newStatus === "returned")
-  ) {
-    await syncDeliveryPartnerDutyStatus(order.delivery_partner_id);
-  }
-
   await dispatchAdminOrderStatusNotifications(order, newStatus, cancelReason);
 
   return order;
+}
+
+export async function refundAdminOrderService(
+  orderId: string,
+  input: RefundOrderInput
+): Promise<IssueStripeRefundResult> {
+  return issueStripeRefundForOrderService({
+    orderId,
+    amountInInr: input.amount,
+    initiatedBy: "admin",
+    reason: input.reason,
+    markReturned: input.mark_returned,
+    throwOnStripeError: true,
+    sendNotification: true,
+  });
 }
 
 async function dispatchAdminOrderStatusNotifications(

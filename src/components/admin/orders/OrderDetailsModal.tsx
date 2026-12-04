@@ -1,6 +1,6 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Dialog,
   DialogContent,
@@ -10,18 +10,27 @@ import {
 } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   getAdminOrderDetailApi,
   getOrderItemImages,
+  IAdminOrder,
+  refundAdminOrderApi,
   ResolvedOrderItemImage,
 } from "@/lib/client-api/admin/order";
+import {
+  formatInrAmount,
+  getPaymentBadgeConfig,
+  getRefundBadgeConfig,
+} from "@/lib/order-status-ui";
 import { queryKeys } from "@/constants/query-key";
 import {
   Package,
   Truck,
   CreditCard,
   MapPin,
-  Clock,
   ExternalLink,
   Copy,
   Check,
@@ -31,8 +40,10 @@ import {
   ChevronRight,
   ZoomIn,
   Tag,
+  RotateCcw,
+  Loader2,
 } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { format } from "date-fns";
 import { toast } from "sonner";
 
@@ -40,7 +51,7 @@ interface OrderDetailsModalProps {
   orderId: string | null;
   isOpen: boolean;
   onClose: () => void;
-  onAssignPartner?: (order: any) => void;
+  onAssignPartner?: (order: IAdminOrder) => void;
 }
 
 export function OrderDetailsModal({
@@ -49,18 +60,32 @@ export function OrderDetailsModal({
   onClose,
   onAssignPartner,
 }: OrderDetailsModalProps) {
+  const queryClient = useQueryClient();
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [showRefundForm, setShowRefundForm] = useState(false);
+  const [refundMode, setRefundMode] = useState<"full" | "partial">("full");
+  const [partialAmount, setPartialAmount] = useState("");
+  const [refundReason, setRefundReason] = useState("");
+  const [markReturned, setMarkReturned] = useState(false);
   const [previewGallery, setPreviewGallery] = useState<{
     productName: string;
     images: ResolvedOrderItemImage[];
     activeIndex: number;
   } | null>(null);
 
-  useEffect(() => {
-    if (!isOpen) {
-      setPreviewGallery(null);
-    }
-  }, [isOpen, orderId]);
+  const resetLocalState = () => {
+    setPreviewGallery(null);
+    setShowRefundForm(false);
+    setRefundMode("full");
+    setPartialAmount("");
+    setRefundReason("");
+    setMarkReturned(false);
+  };
+
+  const handleClose = () => {
+    resetLocalState();
+    onClose();
+  };
 
   const { data: response, isLoading } = useQuery({
     queryKey: [queryKeys.adminOrderDetail, orderId],
@@ -70,6 +95,39 @@ export function OrderDetailsModal({
 
   const order = response?.data?.data;
 
+  const refundMutation = useMutation({
+    mutationFn: (payload: {
+      amount?: number;
+      reason?: string;
+      mark_returned?: boolean;
+    }) => refundAdminOrderApi(orderId!, payload),
+    onSuccess: (res) => {
+      toast.success(res.message || "Stripe refund processed");
+      setShowRefundForm(false);
+      setPartialAmount("");
+      setRefundReason("");
+      setMarkReturned(false);
+      queryClient.invalidateQueries({
+        queryKey: [queryKeys.adminOrderDetail, orderId],
+      });
+      queryClient.invalidateQueries({ queryKey: [queryKeys.adminOrders] });
+      queryClient.invalidateQueries({ queryKey: [queryKeys.adminOverview] });
+      queryClient.invalidateQueries({ queryKey: [queryKeys.customerOrders] });
+      queryClient.invalidateQueries({ queryKey: [queryKeys.notifications] });
+    },
+    onError: (err: unknown) => {
+      const errObj = err as {
+        response?: { data?: { message?: string } };
+        message?: string;
+      };
+      toast.error(
+        errObj?.response?.data?.message ||
+          errObj?.message ||
+          "Failed to issue Stripe refund"
+      );
+    },
+  });
+
   const copyToClipboard = (text: string, key: string) => {
     navigator.clipboard.writeText(text);
     setCopiedKey(key);
@@ -77,9 +135,66 @@ export function OrderDetailsModal({
     setTimeout(() => setCopiedKey(null), 2000);
   };
 
+  const totalPaid =
+    order?.payment?.amount_received && order.payment.amount_received > 0
+      ? order.payment.amount_received
+      : order?.paid_at ||
+          ["paid", "refund_pending", "refunded", "partially_refunded"].includes(
+            order?.payment_status || ""
+          )
+        ? order?.pricing.total_amount ?? 0
+        : 0;
+
+  const refundsList = order?.payment?.refunds || [];
+  const succeededRefunded = refundsList
+    .filter((r) => r.status === "succeeded")
+    .reduce((sum, r) => sum + r.amount, 0);
+  const pendingRefunded = refundsList
+    .filter((r) => r.status === "pending" || r.status === "requires_action")
+    .reduce((sum, r) => sum + r.amount, 0);
+  const effectiveRefunded =
+    succeededRefunded > 0 ? succeededRefunded : order?.refunded_amount ?? 0;
+  const remainingRefundable = Math.max(
+    0,
+    Number((totalPaid - effectiveRefunded - pendingRefunded).toFixed(2))
+  );
+  const canIssueRefund =
+    Boolean(order?.stripe_payment_intent_id) &&
+    totalPaid > 0 &&
+    remainingRefundable > 0 &&
+    order?.refund_status !== "pending";
+
+  const handleRefundSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!order) return;
+
+    let amountToSend: number | undefined;
+    if (refundMode === "partial") {
+      const numeric = Number(partialAmount);
+      if (!Number.isFinite(numeric) || numeric <= 0) {
+        toast.error("Enter a valid partial refund amount greater than ₹0");
+        return;
+      }
+      if (numeric > remainingRefundable) {
+        toast.error(
+          `Partial amount cannot exceed ${formatInrAmount(remainingRefundable)}`
+        );
+        return;
+      }
+      amountToSend = numeric;
+    }
+
+    refundMutation.mutate({
+      amount: amountToSend,
+      reason: refundReason.trim() || undefined,
+      mark_returned:
+        order.order_status === "delivered" ? markReturned : undefined,
+    });
+  };
+
   return (
     <>
-      <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
+      <Dialog open={isOpen} onOpenChange={(open) => !open && handleClose()}>
       <DialogContent className="sm:max-w-4xl lg:max-w-5xl max-h-[90vh] overflow-y-auto p-0 rounded-3xl gap-0 border">
         <DialogHeader className="p-6 pb-4 border-b bg-muted/20">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -104,12 +219,10 @@ export function OrderDetailsModal({
                 </span>
                 <span
                   className={`text-xs uppercase font-extrabold px-3 py-1 rounded-full ${
-                    order.payment_status === "paid"
-                      ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-400"
-                      : "bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-400"
+                    getPaymentBadgeConfig(order.payment_status).badgeClass
                   }`}
                 >
-                  {order.payment_status}
+                  {getPaymentBadgeConfig(order.payment_status).label}
                 </span>
               </div>
             )}
@@ -359,6 +472,7 @@ export function OrderDetailsModal({
               <div className="p-3.5 rounded-2xl border border-destructive/30 bg-destructive/5 text-xs space-y-1">
                 <p className="font-bold text-destructive">
                   Cancelled
+                  {order.cancelled_by && ` by ${order.cancelled_by}`}
                   {order.cancelled_at &&
                     ` on ${format(new Date(order.cancelled_at), "dd MMM yyyy 'at' hh:mm a")}`}
                 </p>
@@ -366,6 +480,263 @@ export function OrderDetailsModal({
                   <p className="text-muted-foreground">
                     Reason: <span className="text-foreground font-medium">{order.cancel_reason}</span>
                   </p>
+                )}
+              </div>
+            )}
+
+            {(totalPaid > 0 || refundsList.length > 0 || order.refund_status === "failed") && (
+              <div className="p-4 rounded-2xl border bg-card space-y-3 text-xs">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <RotateCcw className="w-4 h-4 text-primary" />
+                    <h4 className="font-bold uppercase tracking-wider text-muted-foreground">
+                      Stripe Refunds & Adjustments
+                    </h4>
+                    <span
+                      className={`text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full ${
+                        getRefundBadgeConfig(order.refund_status).badgeClass
+                      }`}
+                    >
+                      {getRefundBadgeConfig(order.refund_status).label}
+                    </span>
+                  </div>
+
+                  {canIssueRefund && !showRefundForm && (
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant={order.refund_status === "failed" ? "destructive" : "outline"}
+                      className="h-8 rounded-xl text-xs font-semibold"
+                      disabled={refundMutation.isPending}
+                      onClick={() => {
+                        if (order.refund_status === "failed") {
+                          refundMutation.mutate({
+                            reason: order.cancel_reason || "Retry failed Stripe refund",
+                          });
+                        } else {
+                          setShowRefundForm(true);
+                        }
+                      }}
+                    >
+                      {refundMutation.isPending ? (
+                        <>
+                          <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" /> Processing...
+                        </>
+                      ) : order.refund_status === "failed" ? (
+                        <>
+                          <RotateCcw className="w-3.5 h-3.5 mr-1.5" /> Retry Full Refund (
+                          {formatInrAmount(remainingRefundable)})
+                        </>
+                      ) : (
+                        <>
+                          <RotateCcw className="w-3.5 h-3.5 mr-1.5" /> Issue Stripe Refund
+                        </>
+                      )}
+                    </Button>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-3 gap-2 pt-1 text-center">
+                  <div className="rounded-xl bg-muted/40 p-2.5 border">
+                    <p className="text-[10px] uppercase font-bold text-muted-foreground">Paid</p>
+                    <p className="text-sm font-black text-foreground">
+                      {formatInrAmount(totalPaid)}
+                    </p>
+                  </div>
+                  <div className="rounded-xl bg-muted/40 p-2.5 border">
+                    <p className="text-[10px] uppercase font-bold text-muted-foreground">Refunded</p>
+                    <p className="text-sm font-black text-blue-600 dark:text-blue-400">
+                      {formatInrAmount(effectiveRefunded)}
+                    </p>
+                  </div>
+                  <div className="rounded-xl bg-muted/40 p-2.5 border">
+                    <p className="text-[10px] uppercase font-bold text-muted-foreground">
+                      Refundable
+                    </p>
+                    <p className="text-sm font-black text-foreground">
+                      {formatInrAmount(remainingRefundable)}
+                    </p>
+                  </div>
+                </div>
+
+                {order.refund_status === "failed" && order.refund_failure_reason && (
+                  <div className="p-3 rounded-xl border border-destructive/30 bg-destructive/5 text-destructive flex items-start gap-2">
+                    <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+                    <div className="space-y-1 flex-1">
+                      <p className="font-bold">Last Refund Attempt Failed</p>
+                      <p className="text-[11px] opacity-90">{order.refund_failure_reason}</p>
+                    </div>
+                  </div>
+                )}
+
+                {showRefundForm && canIssueRefund && (
+                  <form
+                    onSubmit={handleRefundSubmit}
+                    className="p-3.5 rounded-xl border bg-muted/30 space-y-3"
+                  >
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setRefundMode("full")}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
+                          refundMode === "full"
+                            ? "bg-primary text-primary-foreground border-primary"
+                            : "bg-background text-muted-foreground border-border"
+                        }`}
+                      >
+                        Full Remaining ({formatInrAmount(remainingRefundable)})
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setRefundMode("partial")}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
+                          refundMode === "partial"
+                            ? "bg-primary text-primary-foreground border-primary"
+                            : "bg-background text-muted-foreground border-border"
+                        }`}
+                      >
+                        Partial Amount
+                      </button>
+                    </div>
+
+                    {refundMode === "partial" && (
+                      <div className="space-y-1.5">
+                        <Label htmlFor="partial-refund-amount" className="text-[11px] font-bold">
+                          Refund Amount (INR, max {formatInrAmount(remainingRefundable)})
+                        </Label>
+                        <Input
+                          id="partial-refund-amount"
+                          type="number"
+                          step="0.01"
+                          min="1"
+                          max={remainingRefundable}
+                          value={partialAmount}
+                          onChange={(e) => setPartialAmount(e.target.value)}
+                          placeholder={`e.g. ${Math.min(100, remainingRefundable)}`}
+                          className="h-9 rounded-xl text-xs bg-background"
+                          disabled={refundMutation.isPending}
+                          required
+                        />
+                      </div>
+                    )}
+
+                    <div className="space-y-1.5">
+                      <Label htmlFor="admin-refund-reason" className="text-[11px] font-bold">
+                        Refund Reason / Audit Note
+                      </Label>
+                      <Input
+                        id="admin-refund-reason"
+                        value={refundReason}
+                        onChange={(e) => setRefundReason(e.target.value)}
+                        placeholder="e.g. Damaged item returned or customer adjustment"
+                        maxLength={500}
+                        className="h-9 rounded-xl text-xs bg-background"
+                        disabled={refundMutation.isPending}
+                      />
+                    </div>
+
+                    {order.order_status === "delivered" && (
+                      <label className="flex items-center gap-2 text-xs font-medium cursor-pointer select-none">
+                        <Checkbox
+                          checked={markReturned}
+                          onCheckedChange={(checked) => setMarkReturned(Boolean(checked))}
+                          disabled={refundMutation.isPending}
+                        />
+                        <span>Also mark order as Returned and restore inventory stock</span>
+                      </label>
+                    )}
+
+                    <div className="flex justify-end gap-2 pt-1">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        className="h-8 rounded-xl text-xs"
+                        onClick={() => setShowRefundForm(false)}
+                        disabled={refundMutation.isPending}
+                      >
+                        Cancel
+                      </Button>
+                      <Button
+                        type="submit"
+                        size="sm"
+                        className="h-8 rounded-xl text-xs font-bold"
+                        disabled={refundMutation.isPending}
+                      >
+                        {refundMutation.isPending ? (
+                          <>
+                            <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" />{" "}
+                            Refunding...
+                          </>
+                        ) : (
+                          "Confirm Stripe Refund"
+                        )}
+                      </Button>
+                    </div>
+                  </form>
+                )}
+
+                {refundsList.length > 0 && (
+                  <div className="space-y-2 pt-1">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                      Refund History ({refundsList.length})
+                    </p>
+                    <div className="divide-y rounded-xl border bg-muted/20">
+                      {refundsList.map((r) => (
+                        <div
+                          key={r.stripe_refund_id}
+                          className="p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                        >
+                          <div className="space-y-0.5">
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <span className="font-mono font-semibold text-foreground">
+                                {r.stripe_refund_id}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => copyToClipboard(r.stripe_refund_id, r.stripe_refund_id)}
+                                className="p-0.5 hover:bg-muted rounded text-muted-foreground"
+                              >
+                                {copiedKey === r.stripe_refund_id ? (
+                                  <Check className="w-3 h-3 text-emerald-600" />
+                                ) : (
+                                  <Copy className="w-3 h-3" />
+                                )}
+                              </button>
+                              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-background border">
+                                {r.status}
+                              </span>
+                              {r.initiated_by && (
+                                <span className="text-[10px] text-muted-foreground capitalize">
+                                  by {r.initiated_by}
+                                </span>
+                              )}
+                            </div>
+                            {(r.note || r.reason) && (
+                              <p className="text-[11px] text-muted-foreground">
+                                {r.note || r.reason}
+                              </p>
+                            )}
+                            {r.failure_reason && (
+                              <p className="text-[11px] text-destructive font-medium">
+                                Failure: {r.failure_reason}
+                              </p>
+                            )}
+                          </div>
+                          <div className="sm:text-right shrink-0">
+                            <p className="font-black text-sm text-foreground">
+                              {formatInrAmount(r.amount)}
+                            </p>
+                            <p className="text-[10px] text-muted-foreground">
+                              {r.created_at
+                                ? format(new Date(r.created_at), "dd MMM yy, hh:mm a")
+                                : "—"}
+                            </p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 )}
               </div>
             )}
@@ -404,7 +775,7 @@ export function OrderDetailsModal({
         )}
 
         <div className="p-4 border-t bg-muted/10 flex justify-end">
-          <Button variant="outline" className="rounded-xl h-10 px-5 text-xs font-semibold" onClick={onClose}>
+          <Button variant="outline" className="rounded-xl h-10 px-5 text-xs font-semibold" onClick={handleClose}>
             Close
           </Button>
         </div>

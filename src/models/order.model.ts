@@ -14,8 +14,14 @@ export type PaymentStatus =
   | "pending"          // Awaiting payment capture / webhook confirmation
   | "paid"             // Funds settled
   | "failed"           // Card/payment attempt failed
+  | "refund_pending"   // Stripe refund initiated and awaiting settlement
   | "refunded"         // Fully refunded
-  | "partially_refunded"; // Partial refund processed
+  | "partially_refunded" // Partial refund processed
+  | "cancelled";       // Unpaid payment intent cancelled before capture
+
+export type RefundStatus = "none" | "pending" | "succeeded" | "failed";
+
+export type CancelledBy = "customer" | "admin" | "system";
 
 export type PaymentMethod = "stripe" | "cod";
 
@@ -78,7 +84,12 @@ export interface IOrder extends Document {
   shipped_at?: Date;
   delivered_at?: Date;
   cancelled_at?: Date;
+  cancelled_by?: CancelledBy;
   cancel_reason?: string;
+  refund_status: RefundStatus;
+  refunded_amount: number;
+  refunded_at?: Date;
+  refund_failure_reason?: string;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -271,8 +282,10 @@ const orderSchema = new Schema<IOrder>(
         "pending",
         "paid",
         "failed",
+        "refund_pending",
         "refunded",
         "partially_refunded",
+        "cancelled",
       ],
       default: "pending",
       index: true,
@@ -310,7 +323,29 @@ const orderSchema = new Schema<IOrder>(
     cancelled_at: {
       type: Date,
     },
+    cancelled_by: {
+      type: String,
+      enum: ["customer", "admin", "system"],
+    },
     cancel_reason: {
+      type: String,
+      trim: true,
+    },
+    refund_status: {
+      type: String,
+      enum: ["none", "pending", "succeeded", "failed"],
+      default: "none",
+      index: true,
+    },
+    refunded_amount: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+    refunded_at: {
+      type: Date,
+    },
+    refund_failure_reason: {
       type: String,
       trim: true,
     },

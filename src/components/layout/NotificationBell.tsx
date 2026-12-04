@@ -87,6 +87,16 @@ const NOTIFICATION_VISUAL_MAP: Record<NotificationType, NotificationVisualConfig
     iconBgClass: "bg-orange-100 dark:bg-orange-950/60",
     iconTextClass: "text-orange-600 dark:text-orange-400",
   },
+  order_refunded: {
+    icon: RotateCcw,
+    iconBgClass: "bg-emerald-100 dark:bg-emerald-950/60",
+    iconTextClass: "text-emerald-600 dark:text-emerald-400",
+  },
+  refund_failed: {
+    icon: AlertTriangle,
+    iconBgClass: "bg-red-100 dark:bg-red-950/60",
+    iconTextClass: "text-red-600 dark:text-red-400",
+  },
   new_order_placed: {
     icon: ShoppingBag,
     iconBgClass: "bg-primary/10",

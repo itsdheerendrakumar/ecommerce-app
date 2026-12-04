@@ -86,9 +86,18 @@ const PAYMENT_STATUS_LABELS: Record<string, string> = {
   paid: "Paid",
   pending: "Pending",
   failed: "Failed",
+  refund_pending: "Refund Pending",
   refunded: "Refunded",
   partially_refunded: "Partially Refunded",
+  cancelled: "Cancelled",
 };
+
+const SETTLED_PAYMENT_STATUSES: PaymentStatus[] = [
+  "paid",
+  "refund_pending",
+  "refunded",
+  "partially_refunded",
+];
 
 function getDateWindow(range: OverviewRange) {
   const now = new Date();
@@ -182,11 +191,17 @@ export async function getAdminOverviewService(
           _id: null,
           totalOrders: { $sum: 1 },
           paidOrders: {
-            $sum: { $cond: [{ $eq: ["$payment_status", "paid"] }, 1, 0] },
+            $sum: {
+              $cond: [{ $in: ["$payment_status", SETTLED_PAYMENT_STATUSES] }, 1, 0],
+            },
           },
           grossRevenue: {
             $sum: {
-              $cond: [{ $eq: ["$payment_status", "paid"] }, "$pricing.total_amount", 0],
+              $cond: [
+                { $in: ["$payment_status", SETTLED_PAYMENT_STATUSES] },
+                "$pricing.total_amount",
+                0,
+              ],
             },
           },
           deliveredCount: {
@@ -211,7 +226,11 @@ export async function getAdminOverviewService(
               totalOrders: { $sum: 1 },
               grossRevenue: {
                 $sum: {
-                  $cond: [{ $eq: ["$payment_status", "paid"] }, "$pricing.total_amount", 0],
+                  $cond: [
+                    { $in: ["$payment_status", SETTLED_PAYMENT_STATUSES] },
+                    "$pricing.total_amount",
+                    0,
+                  ],
                 },
               },
             },
@@ -299,7 +318,11 @@ export async function getAdminOverviewService(
           orders: { $sum: 1 },
           revenue: {
             $sum: {
-              $cond: [{ $eq: ["$payment_status", "paid"] }, "$pricing.total_amount", 0],
+              $cond: [
+                { $in: ["$payment_status", SETTLED_PAYMENT_STATUSES] },
+                "$pricing.total_amount",
+                0,
+              ],
             },
           },
         },

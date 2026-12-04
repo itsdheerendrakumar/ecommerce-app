@@ -9,6 +9,8 @@ export const NOTIFICATION_TYPES = [
   "order_delivered",
   "order_cancelled",
   "order_returned",
+  "order_refunded",
+  "refund_failed",
   "new_order_placed",
   "payment_failed",
 ] as const;
