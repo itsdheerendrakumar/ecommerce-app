@@ -4,6 +4,12 @@ import User from "@/models/user.model";
 import ApiError from "@/lib/api-error";
 import { comparePassword, hashPassword } from "@/lib/bycrypt";
 
+const LOGIN_PAGE_TEST_USER_EMAILS = new Set([
+  "testadmin1@yopmail.com",
+  "testcustomer1@yopmail.com",
+  "testdeliverpartner@yopmail.com",
+]);
+
 export interface ChangePasswordServiceParams {
   currentPassword: string;
   newPassword: string;
@@ -28,6 +34,12 @@ export async function changePasswordService(
   const user = await User.findById(userId).select("+password");
   if (!user) {
     throw new ApiError(404, "User not found");
+  }
+
+  const normalizedEmail =
+    typeof user.email === "string" ? user.email.trim().toLowerCase() : "";
+  if (LOGIN_PAGE_TEST_USER_EMAILS.has(normalizedEmail)) {
+    throw new ApiError(403, "Passord cannot be changed for this user");
   }
 
   if (!user.password) {
