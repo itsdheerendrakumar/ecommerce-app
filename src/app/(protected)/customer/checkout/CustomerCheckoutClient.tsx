@@ -231,11 +231,11 @@ export default function CustomerCheckoutClient() {
 
   if (isSuccess) {
     return (
-      <div className="flex min-h-[65vh] flex-col items-center justify-center p-6 text-center">
+      <div className="flex min-h-[65dvh] flex-col items-center justify-center p-4 sm:p-6 text-center w-full">
         <motion.div
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
-          className="max-w-md w-full bg-card border rounded-3xl p-8 shadow-lg space-y-6"
+          className="max-w-md w-full bg-card border rounded-3xl p-6 sm:p-8 shadow-lg space-y-6"
         >
           <div className="w-20 h-20 bg-emerald-100 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400 rounded-3xl flex items-center justify-center mx-auto shadow-sm">
             <CheckCircle2 className="w-10 h-10" />
@@ -303,22 +303,22 @@ export default function CustomerCheckoutClient() {
   const isBusy = isInitializingPayment || createAddressMutation.isPending;
 
   return (
-    <div className="max-w-4xl mx-auto space-y-8 pb-16">
+    <div className="w-full max-w-4xl mx-auto space-y-6 sm:space-y-8 pb-16 min-w-0">
       <div className="border-b pb-4">
-        <h1 className="text-3xl font-extrabold tracking-tight">
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
           Express Checkout
         </h1>
-        <p className="text-sm text-muted-foreground mt-1">
+        <p className="text-xs sm:text-sm text-muted-foreground mt-1">
           Complete your delivery address and pay securely via Stripe.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
         {/* Left Column: Address & Payment Gateway */}
-        <div className="lg:col-span-7 space-y-6">
+        <div className="lg:col-span-7 space-y-6 min-w-0">
           <Card className="rounded-2xl border shadow-xs">
-            <CardHeader className="border-b bg-muted/20 pb-4">
-              <div className="flex items-center justify-between gap-2">
+            <CardHeader className="border-b bg-muted/20 p-4 sm:p-6 pb-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <CardTitle className="text-base flex items-center">
                   <Truck className="w-4 h-4 mr-2 text-primary" /> 1. Shipping
                   Address
@@ -361,7 +361,7 @@ export default function CustomerCheckoutClient() {
               </div>
             </CardHeader>
 
-            <CardContent className="p-5 space-y-4">
+            <CardContent className="p-4 sm:p-5 space-y-4">
               {clientSecret && lockedAddress ? (
                 <div className="p-4 rounded-xl border bg-muted/20 space-y-1">
                   <p className="text-sm font-bold text-foreground">
@@ -512,10 +512,10 @@ export default function CustomerCheckoutClient() {
                 exit={{ opacity: 0, y: 15 }}
               >
                 <Card className="rounded-2xl border shadow-sm ring-2 ring-primary/20">
-                  <CardHeader className="border-b bg-muted/20 pb-4">
-                    <CardTitle className="text-base flex items-center justify-between">
+                  <CardHeader className="border-b bg-muted/20 p-4 sm:p-6 pb-4">
+                    <CardTitle className="text-base flex flex-wrap items-center justify-between gap-2">
                       <span className="flex items-center">
-                        <CreditCard className="w-4 h-4 mr-2 text-primary" /> 2.
+                        <CreditCard className="w-4 h-4 mr-2 text-primary shrink-0" /> 2.
                         Complete Payment via Stripe
                       </span>
                       <span className="text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-400 px-2.5 py-0.5 rounded-full">
@@ -523,7 +523,7 @@ export default function CustomerCheckoutClient() {
                       </span>
                     </CardTitle>
                   </CardHeader>
-                  <CardContent className="p-5">
+                  <CardContent className="p-4 sm:p-5">
                     <Elements
                       stripe={getStripe()}
                       options={{
@@ -552,9 +552,9 @@ export default function CustomerCheckoutClient() {
         </div>
 
         {/* Right Column: Order Summary */}
-        <div className="lg:col-span-5 space-y-4">
-          <Card className="rounded-2xl border shadow-xs sticky top-20">
-            <CardHeader className="border-b bg-muted/20 pb-4">
+        <div className="lg:col-span-5 space-y-4 min-w-0">
+          <Card className="rounded-2xl border shadow-xs lg:sticky lg:top-20">
+            <CardHeader className="border-b bg-muted/20 p-4 sm:p-6 pb-4">
               <CardTitle className="text-base flex items-center justify-between">
                 <span>Order Summary</span>
                 <span className="text-xs font-normal text-muted-foreground">
@@ -562,7 +562,7 @@ export default function CustomerCheckoutClient() {
                 </span>
               </CardTitle>
             </CardHeader>
-            <CardContent className="p-5 space-y-4">
+            <CardContent className="p-4 sm:p-5 space-y-4">
               <div className="divide-y max-h-60 overflow-y-auto pr-1">
                 {cart.map((item) => (
                   <div

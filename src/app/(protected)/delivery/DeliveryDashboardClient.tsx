@@ -173,11 +173,11 @@ export default function DeliveryDashboardClient() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6 pb-16">
-      <div className="border-b pb-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
+    <div className="w-full max-w-5xl mx-auto space-y-6 pb-16 min-w-0">
+      <div className="border-b pb-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="min-w-0">
           <div className="flex items-center gap-2.5 flex-wrap">
-            <h1 className="text-3xl font-extrabold tracking-tight">Active Deliveries</h1>
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">Active Deliveries</h1>
             {stats?.vehicle?.number && (
               <span className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full bg-muted text-muted-foreground border">
                 <Bike className="w-3.5 h-3.5 text-primary" />
@@ -241,7 +241,7 @@ export default function DeliveryDashboardClient() {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
         <Card className="rounded-2xl border shadow-xs">
           <CardHeader className="p-4 pb-2 flex flex-row items-center justify-between space-y-0">
             <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
@@ -311,9 +311,9 @@ export default function DeliveryDashboardClient() {
         </Card>
       </div>
 
-      <Card className="rounded-2xl border shadow-xs p-4 bg-card">
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-          <div className="relative flex-1">
+      <Card className="rounded-2xl border shadow-xs p-3.5 sm:p-4 bg-card">
+        <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+          <div className="relative flex-1 min-w-0">
             <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
             <Input
               placeholder="Search by Order #, Customer Name, City, or PIN..."
@@ -338,7 +338,7 @@ export default function DeliveryDashboardClient() {
             )}
           </div>
 
-          <div className="flex p-1 bg-muted rounded-xl border border-border/60 w-fit">
+          <div className="flex p-1 bg-muted rounded-xl border border-border/60 w-full md:w-fit overflow-x-auto scrollbar-none">
             {[
               { value: "all" as const, label: "All Active" },
               { value: "shipped" as const, label: "Pickup Ready" },
@@ -352,7 +352,7 @@ export default function DeliveryDashboardClient() {
                   setPage(1);
                 }}
                 className={cn(
-                  "px-3 py-1.5 rounded-lg text-xs font-semibold transition-all",
+                  "flex-1 md:flex-initial whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold transition-all",
                   statusFilter === tab.value
                     ? "bg-primary text-primary-foreground shadow-xs"
                     : "text-muted-foreground hover:text-foreground"
@@ -391,7 +391,7 @@ export default function DeliveryDashboardClient() {
       )}
 
       {!isOrdersLoading && !isOrdersError && orders.length === 0 && (
-        <div className="text-center py-20 bg-card rounded-3xl border border-dashed space-y-3">
+        <div className="text-center py-16 sm:py-20 px-4 sm:px-8 bg-card rounded-3xl border border-dashed space-y-3">
           <div className="flex h-14 w-14 mx-auto items-center justify-center rounded-2xl bg-muted text-muted-foreground">
             <Package className="w-7 h-7" />
           </div>
@@ -430,7 +430,7 @@ export default function DeliveryDashboardClient() {
                   getCardAccentClass(order.order_status)
                 )}
               >
-                <div className="bg-muted/30 border-b px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div className="bg-muted/30 border-b px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5 flex-wrap">
                     <span className="font-mono font-black text-sm text-foreground">
                       {order.order_number}
@@ -453,9 +453,9 @@ export default function DeliveryDashboardClient() {
                   </span>
                 </div>
 
-                <CardContent className="p-5 space-y-4">
+                <CardContent className="p-4 sm:p-5 space-y-4">
                   <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-                    <div className="md:col-span-7 space-y-1.5">
+                    <div className="md:col-span-7 space-y-1.5 min-w-0">
                       <p className="text-sm font-bold text-foreground">
                         {order.shipping_address.recipient_name}
                       </p>
@@ -566,7 +566,7 @@ export default function DeliveryDashboardClient() {
       )}
 
       {meta && meta.totalPages > 1 && (
-        <div className="flex items-center justify-between gap-3 pt-4 border-t">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t">
           <p className="text-xs text-muted-foreground">
             Page <span className="font-semibold text-foreground">{page}</span> of{" "}
             <span className="font-semibold text-foreground">{meta.totalPages}</span> ({meta.total}{" "}

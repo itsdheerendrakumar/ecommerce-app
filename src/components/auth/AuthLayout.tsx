@@ -11,7 +11,7 @@ interface AuthLayoutProps {
 
 export function AuthLayout({ children }: AuthLayoutProps) {
   return (
-    <div className="relative min-h-screen w-full flex flex-col lg:flex-row bg-background text-foreground overflow-x-hidden">
+    <div className="relative min-h-dvh w-full flex flex-col lg:flex-row bg-background text-foreground overflow-x-clip">
       <div className="relative hidden lg:flex lg:w-[56%] xl:w-[58%] 2xl:w-[60%] flex-col justify-between p-10 xl:p-14 overflow-hidden border-r border-border/40">
         <img
           src="https://images.unsplash.com/photo-1600607686527-6fb886090705?q=80&w=2000&auto=format&fit=crop"
@@ -54,8 +54,8 @@ export function AuthLayout({ children }: AuthLayoutProps) {
         </div>
       </div>
 
-      <div className="flex-1 lg:w-[44%] xl:w-[42%] 2xl:w-[40%] flex flex-col justify-center items-center px-6 sm:px-12 md:px-16 lg:px-12 xl:px-16 py-10 lg:py-16 bg-background">
-        <div className="w-full max-w-lg lg:hidden flex items-center justify-between mb-8">
+      <div className="flex-1 lg:w-[44%] xl:w-[42%] 2xl:w-[40%] flex flex-col justify-center items-center px-4 sm:px-10 md:px-16 lg:px-12 xl:px-16 py-6 sm:py-10 lg:py-16 bg-background min-w-0">
+        <div className="w-full max-w-lg lg:hidden flex items-center justify-between gap-2 mb-6 sm:mb-8">
           <Link href="/" className="flex items-center gap-2.5 font-bold text-xl">
             <div className="size-9 rounded-xl bg-primary text-primary-foreground flex items-center justify-center shadow-sm">
               <ShoppingBag className="size-4.5" />

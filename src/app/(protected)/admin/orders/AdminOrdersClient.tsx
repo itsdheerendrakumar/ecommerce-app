@@ -168,11 +168,11 @@ export default function AdminOrdersClient() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto space-y-8 pb-16">
+    <div className="w-full max-w-7xl mx-auto space-y-6 sm:space-y-8 pb-16 min-w-0">
       <div className="border-b pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight">Orders Management</h1>
-          <p className="text-sm text-muted-foreground mt-1">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">Orders Management</h1>
+          <p className="text-xs sm:text-sm text-muted-foreground mt-1">
             Real-time ecommerce order fulfillment, dispatch pipelines, and payment audit tracking.
           </p>
         </div>
@@ -188,7 +188,7 @@ export default function AdminOrdersClient() {
         </Button>
       </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
         <Card className="rounded-2xl border shadow-xs bg-gradient-to-br from-card to-muted/30">
           <CardHeader className="p-4 pb-2">
             <div className="flex items-center justify-between text-muted-foreground">
@@ -256,9 +256,9 @@ export default function AdminOrdersClient() {
         </Card>
       </div>
 
-      <Card className="rounded-2xl border shadow-xs p-4 bg-card">
-        <div className="flex flex-col md:flex-row items-stretch md:items-center gap-3">
-          <div className="relative flex-1">
+      <Card className="rounded-2xl border shadow-xs p-3.5 sm:p-4 bg-card">
+        <div className="flex flex-col lg:flex-row items-stretch lg:items-center gap-3">
+          <div className="relative flex-1 min-w-0">
             <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
             <Input
               placeholder="Search by Order #, Customer Email, Phone, Recipient..."
@@ -283,14 +283,14 @@ export default function AdminOrdersClient() {
             )}
           </div>
 
-          <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap">
+          <div className="grid grid-cols-1 sm:grid-cols-3 lg:flex lg:items-center gap-2">
             <select
               value={orderStatus}
               onChange={(e) => {
                 setOrderStatus(e.target.value);
                 setPage(1);
               }}
-              className="h-10 px-3 text-xs rounded-xl border bg-background font-medium focus:ring-2 focus:ring-primary/20 outline-none"
+              className="h-10 w-full lg:w-auto px-3 text-xs rounded-xl border bg-background font-medium focus:ring-2 focus:ring-primary/20 outline-none"
             >
               <option value="all">Order Status: All</option>
               <option value="pending">Pending</option>
@@ -309,7 +309,7 @@ export default function AdminOrdersClient() {
                 setPaymentStatus(e.target.value);
                 setPage(1);
               }}
-              className="h-10 px-3 text-xs rounded-xl border bg-background font-medium focus:ring-2 focus:ring-primary/20 outline-none"
+              className="h-10 w-full lg:w-auto px-3 text-xs rounded-xl border bg-background font-medium focus:ring-2 focus:ring-primary/20 outline-none"
             >
               <option value="all">Payment: All</option>
               <option value="paid">Paid</option>
@@ -327,7 +327,7 @@ export default function AdminOrdersClient() {
                 setSortBy(e.target.value);
                 setPage(1);
               }}
-              className="h-10 px-3 text-xs rounded-xl border bg-background font-medium focus:ring-2 focus:ring-primary/20 outline-none"
+              className="h-10 w-full lg:w-auto px-3 text-xs rounded-xl border bg-background font-medium focus:ring-2 focus:ring-primary/20 outline-none"
             >
               <option value="newest">Sort: Newest First</option>
               <option value="oldest">Sort: Oldest First</option>
@@ -353,7 +353,7 @@ export default function AdminOrdersClient() {
       )}
 
       {!isLoading && orders.length === 0 && (
-        <div className="text-center py-20 bg-card rounded-3xl border border-dashed space-y-4">
+        <div className="text-center py-16 sm:py-20 px-4 sm:px-8 bg-card rounded-3xl border border-dashed space-y-4">
           <div className="w-16 h-16 mx-auto rounded-2xl bg-muted flex items-center justify-center text-muted-foreground">
             <PackageCheck className="w-8 h-8" />
           </div>
@@ -394,7 +394,7 @@ export default function AdminOrdersClient() {
                 onClick={() => openOrderDetails(order._id)}
                 className="rounded-2xl border shadow-xs overflow-hidden transition-all hover:shadow-md hover:border-primary/40 cursor-pointer"
               >
-                <div className="bg-muted/30 border-b p-4 px-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div className="bg-muted/30 border-b p-4 sm:px-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5 flex-wrap">
                     <span className="font-mono font-black text-sm text-foreground hover:underline">
                       {order.order_number}
@@ -443,9 +443,9 @@ export default function AdminOrdersClient() {
                   </div>
                 </div>
 
-                <CardContent className="p-5">
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-                    <div className="lg:col-span-4 space-y-1">
+                <CardContent className="p-4 sm:p-5">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-center">
+                    <div className="lg:col-span-4 space-y-1 min-w-0">
                       <p className="text-xs font-bold text-foreground truncate">
                         👤 {order.shipping_address.recipient_name}
                       </p>
@@ -493,7 +493,7 @@ export default function AdminOrdersClient() {
                       </div>
                     </div>
 
-                    <div className="lg:col-span-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2 flex-wrap">
+                    <div className="lg:col-span-4 flex flex-wrap items-center justify-start lg:justify-end gap-2">
                       {hasAssignedRiderObject &&
                         typeof order.delivery_partner_id === "object" && (
                           <Button

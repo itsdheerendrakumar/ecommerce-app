@@ -56,36 +56,36 @@ export default function AdminOverviewClient() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto space-y-8 pb-16">
+    <div className="w-full max-w-7xl mx-auto space-y-6 sm:space-y-8 pb-16 min-w-0">
       {/* Page Header */}
       <div className="border-b pb-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <div>
+        <div className="min-w-0">
           <div className="flex items-center gap-2.5 flex-wrap">
-            <h1 className="text-3xl font-extrabold tracking-tight">Admin Overview</h1>
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">Admin Overview</h1>
             <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-primary/10 text-primary">
               Executive Console
             </span>
           </div>
-          <p className="text-sm text-muted-foreground mt-1">
+          <p className="text-xs sm:text-sm text-muted-foreground mt-1">
             Live revenue analytics, order fulfillment pipeline, inventory alerts, and fleet readiness.
             {overview?.generatedAt && (
-              <span className="ml-2 text-xs text-muted-foreground/80">
+              <span className="ml-2 text-xs text-muted-foreground/80 inline-block">
                 • Updated {format(new Date(overview.generatedAt), "hh:mm a")}
               </span>
             )}
           </p>
         </div>
 
-        <div className="flex items-center gap-3 flex-wrap">
+        <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap">
           {/* Timeframe Selector */}
-          <div className="flex p-1 bg-muted rounded-xl border border-border/60 w-fit">
+          <div className="flex p-1 bg-muted rounded-xl border border-border/60 w-fit max-w-full overflow-x-auto scrollbar-none">
             {RANGE_OPTIONS.map((opt) => (
               <button
                 key={opt.value}
                 type="button"
                 onClick={() => setRange(opt.value)}
                 className={cn(
-                  "px-3 py-1.5 rounded-lg text-xs font-semibold transition-all",
+                  "px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap",
                   range === opt.value
                     ? "bg-primary text-primary-foreground shadow-xs"
                     : "text-muted-foreground hover:text-foreground"

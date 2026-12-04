@@ -76,7 +76,7 @@ export function OverviewKpis({ data, isLoading }: OverviewKpisProps) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
       {/* 1. Net Revenue */}
-      <Card className="rounded-2xl border shadow-xs bg-gradient-to-br from-card to-muted/30">
+      <Card className="rounded-2xl border shadow-xs bg-gradient-to-br from-card to-muted/30 min-w-0">
         <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
           <CardTitle className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
             Net Revenue
@@ -100,7 +100,7 @@ export function OverviewKpis({ data, isLoading }: OverviewKpisProps) {
       </Card>
 
       {/* 2. Orders & AOV */}
-      <Card className="rounded-2xl border shadow-xs bg-gradient-to-br from-card to-muted/30">
+      <Card className="rounded-2xl border shadow-xs bg-gradient-to-br from-card to-muted/30 min-w-0">
         <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
           <CardTitle className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
             Total Orders
@@ -126,7 +126,7 @@ export function OverviewKpis({ data, isLoading }: OverviewKpisProps) {
       </Card>
 
       {/* 3. Live Fulfillment & Dispatch Queue */}
-      <Card className="rounded-2xl border shadow-xs bg-gradient-to-br from-card to-muted/30">
+      <Card className="rounded-2xl border shadow-xs bg-gradient-to-br from-card to-muted/30 min-w-0">
         <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
           <CardTitle className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
             Needs Fulfillment
@@ -159,7 +159,7 @@ export function OverviewKpis({ data, isLoading }: OverviewKpisProps) {
       </Card>
 
       {/* 4. Published Catalog & Fleet */}
-      <Card className="rounded-2xl border shadow-xs bg-gradient-to-br from-card to-muted/30">
+      <Card className="rounded-2xl border shadow-xs bg-gradient-to-br from-card to-muted/30 min-w-0">
         <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
           <CardTitle className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
             Active Products

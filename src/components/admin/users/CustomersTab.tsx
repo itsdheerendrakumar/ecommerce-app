@@ -96,7 +96,7 @@ export function CustomersTab() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
         <p className="text-xs text-muted-foreground flex items-center gap-2">
           <span>Showing registered customer accounts and order totals.</span>
           {isFetching && !isLoading && (
@@ -104,7 +104,7 @@ export function CustomersTab() {
           )}
         </p>
 
-        <div className="flex items-center gap-2 self-end sm:self-auto">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full md:w-auto">
           <div className="relative w-full sm:w-56">
             <Search className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted-foreground" />
             <input
@@ -131,12 +131,12 @@ export function CustomersTab() {
             )}
           </div>
 
-          <div className="flex items-center p-1 bg-muted rounded-xl border border-border/60">
+          <div className="flex items-center p-1 bg-muted rounded-xl border border-border/60 w-full sm:w-auto">
             <button
               type="button"
               onClick={() => setCustomerViewMode("card")}
               className={cn(
-                "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all",
+                "flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap",
                 customerViewMode === "card"
                   ? "bg-primary text-primary-foreground shadow-xs"
                   : "text-muted-foreground hover:text-foreground"
@@ -150,7 +150,7 @@ export function CustomersTab() {
               type="button"
               onClick={() => setCustomerViewMode("table")}
               className={cn(
-                "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all",
+                "flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap",
                 customerViewMode === "table"
                   ? "bg-primary text-primary-foreground shadow-xs"
                   : "text-muted-foreground hover:text-foreground"
@@ -232,7 +232,7 @@ export function CustomersTab() {
           </CardContent>
         </Card>
       ) : customerViewMode === "card" ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
           {customers.map((customer) => {
             const customerId = customer._id || customer.id || customer.email;
             const displayName = getCustomerDisplayName(customer);
@@ -298,7 +298,7 @@ export function CustomersTab() {
         </div>
       ) : (
         <Card className="rounded-2xl border border-border/80 shadow-xs overflow-hidden">
-          <Table>
+          <Table className="min-w-[700px]">
             <TableHeader className="bg-muted/40">
               <TableRow>
                 <TableHead className="w-[260px]">Customer</TableHead>
@@ -385,7 +385,7 @@ export function CustomersTab() {
             of <span className="font-semibold text-foreground">{meta.total}</span> customers
           </p>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center justify-center gap-1.5">
             <Button
               variant="outline"
               size="sm"

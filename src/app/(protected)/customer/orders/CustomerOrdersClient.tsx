@@ -79,11 +79,11 @@ export default function CustomerOrdersClient() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto space-y-8 pb-16">
+    <div className="w-full max-w-4xl mx-auto space-y-6 sm:space-y-8 pb-16 min-w-0">
       <div className="border-b pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight">My Orders</h1>
-          <p className="text-sm text-muted-foreground mt-1">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">My Orders</h1>
+          <p className="text-xs sm:text-sm text-muted-foreground mt-1">
             Track and manage your order, delivery, and refund history.
           </p>
         </div>
@@ -110,7 +110,7 @@ export default function CustomerOrdersClient() {
           ))}
         </div>
       ) : isError ? (
-        <div className="text-center py-16 bg-card rounded-3xl border border-destructive/20 space-y-3">
+        <div className="text-center py-14 sm:py-16 px-4 sm:px-8 bg-card rounded-3xl border border-destructive/20 space-y-3">
           <AlertCircle className="w-8 h-8 text-destructive mx-auto" />
           <h3 className="font-bold text-lg">Failed to load orders</h3>
           <p className="text-sm text-muted-foreground">
@@ -125,7 +125,7 @@ export default function CustomerOrdersClient() {
           </Button>
         </div>
       ) : orders.length === 0 ? (
-        <div className="text-center py-20 bg-card rounded-3xl border border-dashed space-y-4">
+        <div className="text-center py-16 sm:py-20 px-4 sm:px-8 bg-card rounded-3xl border border-dashed space-y-4">
           <div className="flex h-16 w-16 mx-auto items-center justify-center rounded-2xl bg-muted text-muted-foreground">
             <PackageCheck className="w-8 h-8" />
           </div>
@@ -169,7 +169,7 @@ export default function CustomerOrdersClient() {
                 key={order._id}
                 className="overflow-hidden rounded-2xl border shadow-xs"
               >
-                <CardHeader className="bg-muted/30 border-b p-5">
+                <CardHeader className="bg-muted/30 border-b p-4 sm:p-5">
                   <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
                     <div>
                       <div className="flex items-center gap-2 flex-wrap">
@@ -216,22 +216,22 @@ export default function CustomerOrdersClient() {
                   </div>
                 </CardHeader>
 
-                <CardContent className="p-5 space-y-4">
+                <CardContent className="p-4 sm:p-5 space-y-4">
                   {/* Items snapshot */}
                   <div className="divide-y divide-border/60">
                     {order.items.map((item, idx) => (
                       <div
                         key={idx}
-                        className="flex items-center gap-4 py-3 first:pt-0 last:pb-0"
+                        className="flex items-center gap-3 sm:gap-4 py-3 first:pt-0 last:pb-0"
                       >
                         {item.image ? (
                           <img
                             src={item.image}
                             alt={item.name}
-                            className="w-14 h-14 object-cover rounded-xl border bg-muted shrink-0"
+                            className="w-12 h-12 sm:w-14 sm:h-14 object-cover rounded-xl border bg-muted shrink-0"
                           />
                         ) : (
-                          <div className="w-14 h-14 rounded-xl border bg-muted flex items-center justify-center shrink-0">
+                          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl border bg-muted flex items-center justify-center shrink-0">
                             <Package className="w-6 h-6 text-muted-foreground" />
                           </div>
                         )}
@@ -243,7 +243,7 @@ export default function CustomerOrdersClient() {
                             Qty: {item.quantity}
                           </p>
                         </div>
-                        <p className="font-bold text-sm text-foreground">
+                        <p className="font-bold text-sm text-foreground shrink-0">
                           {formatInrAmount(item.total_price)}
                         </p>
                       </div>
@@ -336,7 +336,7 @@ export default function CustomerOrdersClient() {
                                     key={refund.stripe_refund_id}
                                     className="inline-flex items-center gap-1.5 rounded-lg border bg-background px-2.5 py-1 text-[11px] text-muted-foreground"
                                   >
-                                    <span className="font-mono text-foreground font-semibold">
+                                    <span className="font-mono text-foreground font-semibold break-all">
                                       {refund.stripe_refund_id}
                                     </span>
                                     <span>•</span>

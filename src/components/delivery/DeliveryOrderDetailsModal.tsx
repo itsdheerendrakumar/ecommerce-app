@@ -51,19 +51,19 @@ export function DeliveryOrderDetailsModal({
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="sm:max-w-2xl max-h-[90vh] overflow-y-auto p-0 rounded-3xl gap-0 border">
-        <DialogHeader className="p-6 pb-4 border-b bg-muted/20">
+      <DialogContent className="sm:max-w-2xl max-h-[90dvh] overflow-y-auto p-0 rounded-2xl sm:rounded-3xl gap-0 border">
+        <DialogHeader className="p-4 sm:p-6 pb-4 pr-10 border-b bg-muted/20">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <DialogTitle className="text-xl font-black font-mono">
+            <div className="min-w-0">
+              <DialogTitle className="text-lg sm:text-xl font-black font-mono">
                 {order.order_number}
               </DialogTitle>
               <DialogDescription className="text-xs text-muted-foreground mt-1 flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5" />
+                <Calendar className="w-3.5 h-3.5 shrink-0" />
                 Placed {format(new Date(order.createdAt), "dd MMM yyyy, hh:mm a")}
               </DialogDescription>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="text-[11px] uppercase font-extrabold px-3 py-1 rounded-full bg-primary/10 text-primary border border-primary/20">
                 {order.order_status.replace(/_/g, " ")}
               </span>
@@ -74,7 +74,7 @@ export function DeliveryOrderDetailsModal({
           </div>
         </DialogHeader>
 
-        <div className="p-6 space-y-5">
+        <div className="p-4 sm:p-6 space-y-5">
           <div className="p-4 rounded-2xl border bg-card space-y-3">
             <div className="flex items-start justify-between gap-3">
               <div className="space-y-1">

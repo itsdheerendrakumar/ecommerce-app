@@ -41,11 +41,11 @@ export default function DeliveryEarningsClient() {
   const recentOrders = stats?.recentCompletedOrders || [];
 
   return (
-    <div className="max-w-5xl mx-auto space-y-8 pb-16">
+    <div className="w-full max-w-5xl mx-auto space-y-6 sm:space-y-8 pb-16 min-w-0">
       <div className="border-b pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight">Earnings & Payouts</h1>
-          <p className="text-sm text-muted-foreground mt-1">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">Earnings & Payouts</h1>
+          <p className="text-xs sm:text-sm text-muted-foreground mt-1">
             Completed store deliveries and payout breakdown in INR.
           </p>
         </div>
@@ -74,7 +74,7 @@ export default function DeliveryEarningsClient() {
 
       {!isError && (
         <>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
             <Card className="rounded-2xl border shadow-xs">
               <CardHeader className="flex flex-row items-center justify-between pb-2">
                 <CardTitle className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
@@ -144,8 +144,8 @@ export default function DeliveryEarningsClient() {
             </Card>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <Card className="rounded-2xl border shadow-2xs p-4 flex items-center justify-between">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+            <Card className="rounded-2xl border shadow-2xs p-4 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <p className="text-xs text-muted-foreground font-medium">Today</p>
                 <div className="text-lg font-black text-foreground mt-0.5">
@@ -158,7 +158,7 @@ export default function DeliveryEarningsClient() {
               </span>
             </Card>
 
-            <Card className="rounded-2xl border shadow-2xs p-4 flex items-center justify-between">
+            <Card className="rounded-2xl border shadow-2xs p-4 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <p className="text-xs text-muted-foreground font-medium">Last 7 Days</p>
                 <div className="text-lg font-black text-foreground mt-0.5">
@@ -171,7 +171,7 @@ export default function DeliveryEarningsClient() {
               </span>
             </Card>
 
-            <Card className="rounded-2xl border shadow-2xs p-4 flex items-center justify-between">
+            <Card className="rounded-2xl border shadow-2xs p-4 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <p className="text-xs text-muted-foreground font-medium">This Month</p>
                 <div className="text-lg font-black text-foreground mt-0.5">
@@ -202,7 +202,7 @@ export default function DeliveryEarningsClient() {
               )}
 
               {!isLoading && recentOrders.length === 0 && (
-                <div className="py-14 text-center space-y-2">
+                <div className="py-14 px-4 text-center space-y-2">
                   <CheckCircle2 className="w-8 h-8 text-muted-foreground/50 mx-auto" />
                   <p className="text-sm font-semibold text-foreground">No completed drops yet</p>
                   <p className="text-xs text-muted-foreground">
@@ -212,45 +212,75 @@ export default function DeliveryEarningsClient() {
               )}
 
               {!isLoading && recentOrders.length > 0 && (
-                <Table>
-                  <TableHeader className="bg-muted/30">
-                    <TableRow>
-                      <TableHead>Order #</TableHead>
-                      <TableHead>Recipient & Area</TableHead>
-                      <TableHead className="text-center">Items</TableHead>
-                      <TableHead>Delivered On</TableHead>
-                      <TableHead className="text-right">Payout</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
+                <>
+                  <div className="sm:hidden divide-y">
                     {recentOrders.map((item) => (
-                      <TableRow key={item._id}>
-                        <TableCell className="font-mono font-bold text-xs">
-                          {item.order_number}
-                        </TableCell>
-                        <TableCell>
-                          <p className="text-xs font-semibold text-foreground">
-                            {item.recipient_name}
-                          </p>
-                          <p className="text-[11px] text-muted-foreground">
-                            {item.city} ({item.pin_code})
-                          </p>
-                        </TableCell>
-                        <TableCell className="text-center text-xs font-medium">
-                          {item.items_count}
-                        </TableCell>
-                        <TableCell className="text-xs text-muted-foreground">
-                          {item.delivered_at &&
-                            format(new Date(item.delivered_at), "dd MMM yyyy, hh:mm a")}
-                          {!item.delivered_at && "—"}
-                        </TableCell>
-                        <TableCell className="text-right font-black text-emerald-600 dark:text-emerald-400 text-xs">
-                          +₹{item.payout_amount}
-                        </TableCell>
-                      </TableRow>
+                      <div key={item._id} className="p-4 space-y-1.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-mono font-bold text-xs text-foreground">
+                            {item.order_number}
+                          </span>
+                          <span className="font-black text-emerald-600 dark:text-emerald-400 text-xs shrink-0">
+                            +₹{item.payout_amount}
+                          </span>
+                        </div>
+                        <p className="text-xs font-semibold text-foreground">
+                          {item.recipient_name} • {item.city} ({item.pin_code})
+                        </p>
+                        <div className="flex items-center justify-between gap-2 text-[11px] text-muted-foreground">
+                          <span>{item.items_count} item(s)</span>
+                          <span>
+                            {item.delivered_at
+                              ? format(new Date(item.delivered_at), "dd MMM yyyy, hh:mm a")
+                              : "—"}
+                          </span>
+                        </div>
+                      </div>
                     ))}
-                  </TableBody>
-                </Table>
+                  </div>
+
+                  <div className="hidden sm:block">
+                    <Table className="min-w-[560px]">
+                      <TableHeader className="bg-muted/30">
+                        <TableRow>
+                          <TableHead>Order #</TableHead>
+                          <TableHead>Recipient & Area</TableHead>
+                          <TableHead className="text-center">Items</TableHead>
+                          <TableHead>Delivered On</TableHead>
+                          <TableHead className="text-right">Payout</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {recentOrders.map((item) => (
+                          <TableRow key={item._id}>
+                            <TableCell className="font-mono font-bold text-xs whitespace-nowrap">
+                              {item.order_number}
+                            </TableCell>
+                            <TableCell>
+                              <p className="text-xs font-semibold text-foreground">
+                                {item.recipient_name}
+                              </p>
+                              <p className="text-[11px] text-muted-foreground">
+                                {item.city} ({item.pin_code})
+                              </p>
+                            </TableCell>
+                            <TableCell className="text-center text-xs font-medium">
+                              {item.items_count}
+                            </TableCell>
+                            <TableCell className="text-xs text-muted-foreground whitespace-nowrap">
+                              {item.delivered_at &&
+                                format(new Date(item.delivered_at), "dd MMM yyyy, hh:mm a")}
+                              {!item.delivered_at && "—"}
+                            </TableCell>
+                            <TableCell className="text-right font-black text-emerald-600 dark:text-emerald-400 text-xs whitespace-nowrap">
+                              +₹{item.payout_amount}
+                            </TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
+                  </div>
+                </>
               )}
             </CardContent>
           </Card>

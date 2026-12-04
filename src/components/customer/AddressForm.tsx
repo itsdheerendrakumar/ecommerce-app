@@ -226,14 +226,14 @@ export function AddressForm({
         </div>
       )}
 
-      <div className="flex items-center justify-end gap-2 pt-2">
+      <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2 pt-2">
         {onCancel && (
           <Button
             type="button"
             variant="outline"
             disabled={isSubmitting}
             onClick={onCancel}
-            className="rounded-xl"
+            className="rounded-xl w-full sm:w-auto"
           >
             Cancel
           </Button>
@@ -241,7 +241,7 @@ export function AddressForm({
         <Button
           type="submit"
           disabled={isSubmitting}
-          className={cn("rounded-xl font-bold", !onCancel && "w-full h-11")}
+          className={cn("rounded-xl font-bold w-full sm:w-auto", !onCancel && "sm:w-full h-11")}
         >
           {isSubmitting ? (
             <>

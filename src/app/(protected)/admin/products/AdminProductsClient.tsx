@@ -134,15 +134,15 @@ export default function AdminProductsClient() {
   });
 
   return (
-    <div className="max-w-6xl mx-auto space-y-8 pb-16">
+    <div className="w-full max-w-6xl mx-auto space-y-6 sm:space-y-8 pb-16 min-w-0">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b pb-4">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight">Product Catalog</h1>
-          <p className="text-sm text-muted-foreground mt-1">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">Product Catalog</h1>
+          <p className="text-xs sm:text-sm text-muted-foreground mt-1">
             Production workflow with drafts, direct Cloudinary uploads, and CDN distribution.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           <Button className="rounded-full" onClick={() => setIsAddModalOpen(true)}>
             <Plus className="w-4 h-4 mr-1.5" /> Add New Item
           </Button>
@@ -151,9 +151,9 @@ export default function AdminProductsClient() {
 
       {/* Search & Filter Controls */}
       <div className="flex flex-col gap-4">
-        <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+        <div className="flex flex-col lg:flex-row lg:items-center lg:flex-wrap gap-3">
           {/* Search Input */}
-          <div className="relative flex-1 max-w-md">
+          <div className="relative w-full lg:flex-1 lg:min-w-[220px] lg:max-w-md">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <input
               type="text"
@@ -173,67 +173,69 @@ export default function AdminProductsClient() {
             )}
           </div>
 
-          {/* Status Filter */}
-          <div className="flex items-center gap-1.5 bg-card border rounded-lg px-2.5 py-1.5 h-9">
-            <SlidersHorizontal className="w-3.5 h-3.5 text-muted-foreground" />
-            <select
-              value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value)}
-              className="bg-transparent text-xs font-semibold focus:outline-none cursor-pointer"
-            >
-              <option value="all">All Status</option>
-              <option value="draft">Draft</option>
-              <option value="published">Published</option>
-            </select>
-          </div>
-
-          {/* Category Filter */}
-          {categories.length > 1 && (
-            <div className="flex items-center gap-1.5 bg-card border rounded-lg px-2.5 py-1.5 h-9">
-              <SlidersHorizontal className="w-3.5 h-3.5 text-muted-foreground" />
+          <div className="grid grid-cols-1 sm:grid-cols-3 lg:flex lg:items-center gap-2.5 flex-wrap">
+            {/* Status Filter */}
+            <div className="flex items-center gap-1.5 bg-card border rounded-lg px-2.5 py-1.5 h-9 w-full lg:w-auto">
+              <SlidersHorizontal className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
               <select
-                value={categoryFilter}
-                onChange={(e) => setCategoryFilter(e.target.value)}
-                className="bg-transparent text-xs font-semibold focus:outline-none cursor-pointer"
+                value={statusFilter}
+                onChange={(e) => setStatusFilter(e.target.value)}
+                className="w-full lg:w-auto bg-transparent text-xs font-semibold focus:outline-none cursor-pointer"
               >
-                {categories.map((cat) => (
-                  <option key={cat} value={cat}>
-                    {cat === "All" ? "All Categories" : cat}
-                  </option>
-                ))}
+                <option value="all">All Status</option>
+                <option value="draft">Draft</option>
+                <option value="published">Published</option>
               </select>
             </div>
-          )}
 
-          {/* Sort Selector */}
-          <div className="flex items-center gap-1.5 bg-card border rounded-lg px-2.5 py-1.5 h-9">
-            <ArrowUpDown className="w-3.5 h-3.5 text-muted-foreground" />
-            <select
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value)}
-              className="bg-transparent text-xs font-semibold focus:outline-none cursor-pointer"
-            >
-              <option value="newest">Newest First</option>
-              <option value="price-low">Price: Low to High</option>
-              <option value="price-high">Price: High to Low</option>
-              <option value="name-asc">Name: A–Z</option>
-              <option value="name-desc">Name: Z–A</option>
-              <option value="stock-low">Stock: Low to High</option>
-              <option value="stock-high">Stock: High to Low</option>
-            </select>
+            {/* Category Filter */}
+            {categories.length > 1 && (
+              <div className="flex items-center gap-1.5 bg-card border rounded-lg px-2.5 py-1.5 h-9 w-full lg:w-auto">
+                <SlidersHorizontal className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
+                <select
+                  value={categoryFilter}
+                  onChange={(e) => setCategoryFilter(e.target.value)}
+                  className="w-full lg:w-auto bg-transparent text-xs font-semibold focus:outline-none cursor-pointer"
+                >
+                  {categories.map((cat) => (
+                    <option key={cat} value={cat}>
+                      {cat === "All" ? "All Categories" : cat}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+
+            {/* Sort Selector */}
+            <div className="flex items-center gap-1.5 bg-card border rounded-lg px-2.5 py-1.5 h-9 w-full lg:w-auto">
+              <ArrowUpDown className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
+              <select
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value)}
+                className="w-full lg:w-auto bg-transparent text-xs font-semibold focus:outline-none cursor-pointer"
+              >
+                <option value="newest">Newest First</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="name-asc">Name: A–Z</option>
+                <option value="name-desc">Name: Z–A</option>
+                <option value="stock-low">Stock: Low to High</option>
+                <option value="stock-high">Stock: High to Low</option>
+              </select>
+            </div>
+
+            {/* Clear Filters */}
+            {hasActiveFilters && (
+              <Button
+                variant="ghost"
+                size="sm"
+                className="rounded-full text-xs h-9 px-3 justify-self-start"
+                onClick={clearAllFilters}
+              >
+                <X className="w-3 h-3 mr-1" /> Clear
+              </Button>
+            )}
           </div>
-
-          {/* Clear Filters */}
-          {hasActiveFilters && (
-            <Button
-              variant="ghost"
-              size="sm"
-              className="rounded-full text-xs h-9 px-3"
-              onClick={clearAllFilters}
-            >
-              <X className="w-3 h-3 mr-1" /> Clear
-            </Button>
-          )}
         </div>
 
         {/* Result count + loading indicator */}
@@ -257,13 +259,13 @@ export default function AdminProductsClient() {
       />
 
       {isLoading ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">
           {[1, 2, 3, 4, 5, 6].map((i) => (
             <div key={i} className="h-64 bg-muted/40 rounded-2xl animate-pulse" />
           ))}
         </div>
       ) : hasDbProducts ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">
           {dbProducts.map((product) => {
             const primaryImg = product.images.find((img) => img.isPrimary) || product.images[0];
             const isDraft = product.status === "draft";
@@ -347,7 +349,7 @@ export default function AdminProductsClient() {
           })}
         </div>
       ) : (
-        <div className="text-center py-20 bg-card rounded-3xl border border-dashed space-y-4">
+        <div className="text-center py-16 sm:py-20 px-4 sm:px-8 bg-card rounded-3xl border border-dashed space-y-4">
           <div className="flex h-16 w-16 mx-auto items-center justify-center rounded-2xl bg-muted text-muted-foreground">
             {hasActiveFilters ? <SlidersHorizontal className="w-8 h-8" /> : <ImageIcon className="w-8 h-8" />}
           </div>

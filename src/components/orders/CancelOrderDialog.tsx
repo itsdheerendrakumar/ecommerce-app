@@ -59,8 +59,8 @@ export function CancelOrderDialog({
         }
       }}
     >
-      <DialogContent className="sm:max-w-lg p-0 rounded-3xl gap-0 border">
-        <DialogHeader className="p-6 pb-4 border-b bg-destructive/5">
+      <DialogContent className="sm:max-w-lg max-h-[90dvh] overflow-y-auto p-0 rounded-2xl sm:rounded-3xl gap-0 border">
+        <DialogHeader className="p-4 sm:p-6 pb-4 pr-10 border-b bg-destructive/5">
           <DialogTitle className="text-lg font-bold flex items-center gap-2 text-destructive">
             <Ban className="w-5 h-5" /> Cancel Order
           </DialogTitle>
@@ -72,7 +72,7 @@ export function CancelOrderDialog({
           </DialogDescription>
         </DialogHeader>
 
-        <form onSubmit={handleSubmit} className="p-6 space-y-5">
+        <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-5">
           <div className="p-3.5 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 flex items-start gap-2.5 text-xs text-amber-800 dark:text-amber-300">
             <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
             <div className="space-y-1">
@@ -131,7 +131,7 @@ export function CancelOrderDialog({
             />
           </div>
 
-          <div className="pt-2 border-t flex justify-end gap-2.5">
+          <div className="pt-2 border-t flex flex-col-reverse sm:flex-row justify-end gap-2.5">
             <Button
               type="button"
               variant="outline"

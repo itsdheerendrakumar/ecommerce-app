@@ -195,25 +195,25 @@ export function OrderDetailsModal({
   return (
     <>
       <Dialog open={isOpen} onOpenChange={(open) => !open && handleClose()}>
-      <DialogContent className="sm:max-w-4xl lg:max-w-5xl max-h-[90vh] overflow-y-auto p-0 rounded-3xl gap-0 border">
-        <DialogHeader className="p-6 pb-4 border-b bg-muted/20">
+      <DialogContent className="sm:max-w-4xl lg:max-w-5xl max-h-[90dvh] overflow-y-auto p-0 rounded-2xl sm:rounded-3xl gap-0 border">
+        <DialogHeader className="p-4 sm:p-6 pb-4 pr-10 border-b bg-muted/20">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <DialogTitle className="text-xl font-black font-mono flex items-center gap-2">
+            <div className="min-w-0">
+              <DialogTitle className="text-lg sm:text-xl font-black font-mono flex items-center gap-2">
                 {order && order.order_number}
                 {!order && (
                   <span className="inline-block h-6 w-36 animate-pulse rounded-md bg-muted" />
                 )}
               </DialogTitle>
               <DialogDescription className="text-xs text-muted-foreground mt-1 flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5" />
+                <Calendar className="w-3.5 h-3.5 shrink-0" />
                 {order?.createdAt &&
                   `Placed on ${format(new Date(order.createdAt), "dd MMM yyyy 'at' hh:mm a")}`}
                 {!order?.createdAt && "Loading details..."}
               </DialogDescription>
             </div>
             {order && (
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="text-xs uppercase font-extrabold px-3 py-1 rounded-full bg-primary/10 text-primary border border-primary/20">
                   {order.order_status.replace(/_/g, " ")}
                 </span>
@@ -238,7 +238,7 @@ export function OrderDetailsModal({
         )}
 
         {!isLoading && order && (
-          <div className="p-6 space-y-6">
+          <div className="p-4 sm:p-6 space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="p-4 rounded-2xl border bg-card space-y-2">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
@@ -303,7 +303,7 @@ export function OrderDetailsModal({
             </div>
 
             {order.delivery_partner_id && typeof order.delivery_partner_id === "object" && (
-              <div className="p-4 rounded-2xl border bg-muted/30 flex items-center justify-between">
+              <div className="p-4 rounded-2xl border bg-muted/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300 flex items-center justify-center font-bold">
                     <Truck className="w-5 h-5" />
@@ -536,7 +536,7 @@ export function OrderDetailsModal({
                   )}
                 </div>
 
-                <div className="grid grid-cols-3 gap-2 pt-1 text-center">
+                <div className="grid grid-cols-1 min-[420px]:grid-cols-3 gap-2 pt-1 text-center">
                   <div className="rounded-xl bg-muted/40 p-2.5 border">
                     <p className="text-[10px] uppercase font-bold text-muted-foreground">Paid</p>
                     <p className="text-sm font-black text-foreground">
@@ -574,7 +574,7 @@ export function OrderDetailsModal({
                     onSubmit={handleRefundSubmit}
                     className="p-3.5 rounded-xl border bg-muted/30 space-y-3"
                   >
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <button
                         type="button"
                         onClick={() => setRefundMode("full")}
@@ -689,7 +689,7 @@ export function OrderDetailsModal({
                         >
                           <div className="space-y-0.5">
                             <div className="flex items-center gap-2 flex-wrap">
-                              <span className="font-mono font-semibold text-foreground">
+                              <span className="font-mono font-semibold text-foreground break-all">
                                 {r.stripe_refund_id}
                               </span>
                               <button
@@ -789,7 +789,7 @@ export function OrderDetailsModal({
           if (!open) setPreviewGallery(null);
         }}
       >
-        <DialogContent className="sm:max-w-3xl max-h-[92vh] p-4 sm:p-6 rounded-3xl border bg-background">
+        <DialogContent className="sm:max-w-3xl max-h-[90dvh] p-4 sm:p-6 rounded-2xl sm:rounded-3xl border bg-background">
           <DialogHeader className="pb-3 border-b">
             <DialogTitle className="text-base font-bold pr-8 truncate">
               {previewGallery.productName}
@@ -799,7 +799,7 @@ export function OrderDetailsModal({
             </DialogDescription>
           </DialogHeader>
 
-          <div className="relative flex items-center justify-center bg-muted/40 rounded-2xl border overflow-hidden min-h-[300px] sm:min-h-[420px]">
+          <div className="relative flex items-center justify-center bg-muted/40 rounded-2xl border overflow-hidden min-h-[240px] sm:min-h-[420px]">
             <img
               src={previewGallery.images[previewGallery.activeIndex]?.url}
               alt={previewGallery.productName}

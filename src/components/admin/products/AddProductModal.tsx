@@ -465,14 +465,14 @@ export function AddProductModal({ open, onOpenChange, onSuccess }: AddProductMod
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
-      <DialogContent className="sm:max-w-3xl max-h-[92vh] overflow-y-auto p-6 rounded-2xl">
-        <DialogHeader className="space-y-1">
+      <DialogContent className="sm:max-w-3xl max-h-[90dvh] overflow-y-auto p-4 sm:p-6 rounded-2xl">
+        <DialogHeader className="space-y-1 pr-8">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center font-bold">
+            <div className="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center font-bold shrink-0">
               <Package className="w-4 h-4" />
             </div>
-            <div>
-              <DialogTitle className="text-xl font-bold tracking-tight">
+            <div className="min-w-0">
+              <DialogTitle className="text-lg sm:text-xl font-bold tracking-tight">
                 Create Product & Direct Cloudinary Upload
               </DialogTitle>
               <DialogDescription className="text-xs text-muted-foreground mt-0.5">
@@ -499,19 +499,19 @@ export function AddProductModal({ open, onOpenChange, onSuccess }: AddProductMod
             </div>
 
             <div className="p-4 rounded-xl bg-muted/40 border text-left max-w-md mx-auto space-y-2 text-xs">
-              <div className="flex justify-between">
+              <div className="flex flex-wrap justify-between gap-1">
                 <span className="text-muted-foreground">Product ID:</span>
-                <span className="font-mono font-medium text-foreground">{currentProductId}</span>
+                <span className="font-mono font-medium text-foreground break-all">{currentProductId}</span>
               </div>
-              <div className="flex justify-between">
+              <div className="flex flex-wrap justify-between gap-1">
                 <span className="text-muted-foreground">Upload Session:</span>
                 <span className="font-mono text-muted-foreground truncate max-w-[200px]">{currentSessionId}</span>
               </div>
-              <div className="flex justify-between">
+              <div className="flex justify-between gap-2">
                 <span className="text-muted-foreground">Verified Images:</span>
                 <span className="font-semibold text-foreground">{images.length} uploaded</span>
               </div>
-              <div className="flex justify-between">
+              <div className="flex justify-between gap-2">
                 <span className="text-muted-foreground">Status:</span>
                 <span className={`font-bold capitalize ${isPublished ? "text-emerald-600" : "text-amber-600"}`}>
                   {isPublished ? "Published" : "Draft"}
@@ -519,7 +519,7 @@ export function AddProductModal({ open, onOpenChange, onSuccess }: AddProductMod
               </div>
             </div>
 
-            <div className="flex justify-center gap-3 pt-2">
+            <div className="flex flex-wrap justify-center gap-3 pt-2">
               {!isPublished && (
                 <Button
                   type="button"
@@ -567,7 +567,7 @@ export function AddProductModal({ open, onOpenChange, onSuccess }: AddProductMod
                       className="w-10 h-10 rounded-lg object-cover border shrink-0"
                     />
                     <div className="min-w-0">
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                         <p className="font-medium truncate max-w-[200px]">{img.file.name}</p>
                         {img.isPrimary && (
                           <span className="text-[9px] bg-primary/10 text-primary px-1.5 py-0.5 rounded font-bold">
@@ -758,7 +758,7 @@ export function AddProductModal({ open, onOpenChange, onSuccess }: AddProductMod
                 Features{" "}
                 <span className="text-muted-foreground font-normal">(optional, max 10)</span>
               </Label>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                 <div className="relative flex-1">
                   <ListPlus className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
                   <input
@@ -807,7 +807,7 @@ export function AddProductModal({ open, onOpenChange, onSuccess }: AddProductMod
 
             {/* Product Images with Ordering, Drag-Drop, and Primary Selection */}
             <div className="space-y-3 pt-2 border-t">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <Label className="text-sm font-bold">
                     Product Images ({images.length}/5) *
@@ -915,7 +915,7 @@ export function AddProductModal({ open, onOpenChange, onSuccess }: AddProductMod
                       </div>
 
                       {/* Bottom reorder arrows */}
-                      <div className="absolute bottom-1.5 inset-x-1.5 flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div className="absolute bottom-1.5 inset-x-1.5 flex justify-between items-center opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
                         <button
                           type="button"
                           disabled={i === 0}

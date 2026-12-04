@@ -196,7 +196,7 @@ export function NotificationBell() {
         <NotificationPanelPrimitive.Popup
           aria-label="Notifications"
           className={cn(
-            "fixed top-16 right-4 z-50 w-[calc(100vw-2rem)] sm:w-96 overflow-hidden rounded-2xl border bg-popover text-popover-foreground shadow-xl ring-1 ring-foreground/10 outline-none",
+            "fixed top-15 sm:top-16 right-2 sm:right-4 z-50 w-[calc(100vw-1rem)] sm:w-96 overflow-hidden rounded-2xl border bg-popover text-popover-foreground shadow-xl ring-1 ring-foreground/10 outline-none",
             "origin-top-right transition-[opacity,translate,scale] duration-200 ease-out",
             "data-starting-style:opacity-0 data-starting-style:translate-x-4 data-starting-style:-translate-y-2 data-starting-style:scale-95",
             "data-ending-style:opacity-0 data-ending-style:translate-x-4 data-ending-style:-translate-y-2 data-ending-style:scale-95"

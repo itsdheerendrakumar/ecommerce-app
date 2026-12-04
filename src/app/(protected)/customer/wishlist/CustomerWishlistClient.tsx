@@ -22,13 +22,13 @@ export default function CustomerWishlistClient() {
   const wishlistProducts = products.filter((p) => wishlist.includes(p.id));
 
   return (
-    <div className="max-w-5xl mx-auto space-y-8 pb-16">
-      <div className="flex items-center justify-between border-b pb-4">
+    <div className="w-full max-w-5xl mx-auto space-y-6 sm:space-y-8 pb-16 min-w-0">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-4">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight">Saved Wishlist</h1>
-          <p className="text-sm text-muted-foreground mt-1">Keep track of items you wish to purchase later.</p>
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">Saved Wishlist</h1>
+          <p className="text-xs sm:text-sm text-muted-foreground mt-1">Keep track of items you wish to purchase later.</p>
         </div>
-        <span className="text-sm font-semibold bg-muted px-3 py-1 rounded-full">
+        <span className="text-xs sm:text-sm font-semibold bg-muted px-3 py-1 rounded-full shrink-0">
           {wishlistProducts.length} saved
         </span>
       </div>
@@ -38,12 +38,12 @@ export default function CustomerWishlistClient() {
           <Loader2 className="w-8 h-8 animate-spin text-primary" />
         </div>
       ) : wishlistProducts.length === 0 ? (
-        <div className="text-center py-20 bg-card rounded-3xl border border-dashed space-y-4">
+        <div className="text-center py-16 sm:py-20 px-4 sm:px-8 bg-card rounded-3xl border border-dashed space-y-4">
           <div className="flex h-16 w-16 mx-auto items-center justify-center rounded-2xl bg-rose-50 text-rose-500 dark:bg-rose-950/30">
             <Heart className="w-8 h-8" />
           </div>
-          <h2 className="text-2xl font-bold">Your wishlist is empty</h2>
-          <p className="text-muted-foreground text-sm max-w-sm mx-auto">
+          <h2 className="text-xl sm:text-2xl font-bold">Your wishlist is empty</h2>
+          <p className="text-muted-foreground text-xs sm:text-sm max-w-sm mx-auto">
             Explore our curated collections and click the heart icon on any product to save it here.
           </p>
           <div className="pt-2">
@@ -53,7 +53,7 @@ export default function CustomerWishlistClient() {
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">
           {wishlistProducts.map((product, index) => {
             const primaryImg = product.images?.[0] || "";
             return (

@@ -162,6 +162,38 @@ export function OverviewCharts({ data, isLoading }: OverviewChartsProps) {
         position: "top",
         horizontalAlign: "right",
       },
+      responsive: [
+        {
+          breakpoint: 640,
+          options: {
+            xaxis: {
+              tickAmount: 4,
+              labels: { style: { fontSize: "10px" } },
+            },
+            yaxis: [
+              {
+                title: { text: undefined },
+                labels: {
+                  style: { fontSize: "10px" },
+                  formatter: (val: number) => formatCompactCurrency(val ?? 0),
+                },
+              },
+              {
+                opposite: true,
+                title: { text: undefined },
+                labels: {
+                  style: { fontSize: "10px" },
+                  formatter: (val: number) => `${Math.round(val ?? 0)}`,
+                },
+              },
+            ],
+            legend: {
+              position: "bottom",
+              horizontalAlign: "center",
+            },
+          },
+        },
+      ],
     };
   }, [data]);
 
@@ -281,6 +313,22 @@ export function OverviewCharts({ data, isLoading }: OverviewChartsProps) {
           style: { fontSize: "12px", fontWeight: 600 },
         },
       },
+      responsive: [
+        {
+          breakpoint: 640,
+          options: {
+            yaxis: {
+              labels: {
+                maxWidth: 95,
+                style: { fontSize: "10px", fontWeight: 600 },
+              },
+            },
+            dataLabels: {
+              style: { fontSize: "10px", fontWeight: 700 },
+            },
+          },
+        },
+      ],
       tooltip: {
         y: {
           formatter: (val, opts) => {
@@ -349,6 +397,22 @@ export function OverviewCharts({ data, isLoading }: OverviewChartsProps) {
           style: { fontSize: "12px", fontWeight: 600 },
         },
       },
+      responsive: [
+        {
+          breakpoint: 640,
+          options: {
+            yaxis: {
+              labels: {
+                maxWidth: 95,
+                style: { fontSize: "10px", fontWeight: 600 },
+              },
+            },
+            dataLabels: {
+              style: { fontSize: "10px", fontWeight: 700 },
+            },
+          },
+        },
+      ],
       tooltip: {
         y: {
           formatter: (val, opts) => {
@@ -365,11 +429,11 @@ export function OverviewCharts({ data, isLoading }: OverviewChartsProps) {
 
   if (isLoading || !data) {
     return (
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <ChartSkeletonCard className="lg:col-span-8" height={310} />
-        <ChartSkeletonCard className="lg:col-span-4" height={310} />
-        <ChartSkeletonCard className="lg:col-span-7" height={290} />
-        <ChartSkeletonCard className="lg:col-span-5" height={290} />
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
+        <ChartSkeletonCard className="xl:col-span-8" height={310} />
+        <ChartSkeletonCard className="xl:col-span-4" height={310} />
+        <ChartSkeletonCard className="xl:col-span-7" height={290} />
+        <ChartSkeletonCard className="xl:col-span-5" height={290} />
       </div>
     );
   }
@@ -380,41 +444,41 @@ export function OverviewCharts({ data, isLoading }: OverviewChartsProps) {
     data.charts.revenueTrend.orders.some((v) => v > 0);
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
       {/* Chart 1: Revenue & Order Volume Over Time */}
-      <Card className="lg:col-span-8 rounded-2xl border shadow-xs">
-        <CardHeader className="pb-2 flex flex-row items-start justify-between gap-4">
-          <div>
+      <Card className="xl:col-span-8 rounded-2xl border shadow-xs min-w-0 overflow-hidden">
+        <CardHeader className="pb-2 flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-4">
+          <div className="min-w-0">
             <CardTitle className="text-base font-bold flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-primary" /> Revenue & Order Volume
+              <TrendingUp className="w-4 h-4 text-primary shrink-0" /> Revenue & Order Volume
             </CardTitle>
             <CardDescription className="text-xs mt-0.5">
               Settled Stripe & paid order revenue vs total placed orders
             </CardDescription>
           </div>
           {!hasTrendActivity && (
-            <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-muted text-muted-foreground">
+            <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-muted text-muted-foreground w-fit shrink-0">
               No orders in range
             </span>
           )}
         </CardHeader>
         <CardContent className="pt-2">
-          <div className="h-[310px] w-full">
+          <div className="h-[260px] sm:h-[310px] w-full min-w-0">
             <AdminApexChart
               type="line"
               series={revenueSeries}
               options={revenueOptions}
-              height={310}
+              height="100%"
             />
           </div>
         </CardContent>
       </Card>
 
       {/* Chart 2: Payment Mix & Stripe Health */}
-      <Card className="lg:col-span-4 rounded-2xl border shadow-xs flex flex-col">
+      <Card className="xl:col-span-4 rounded-2xl border shadow-xs flex flex-col min-w-0 overflow-hidden">
         <CardHeader className="pb-2">
           <CardTitle className="text-base font-bold flex items-center gap-2">
-            <CreditCard className="w-4 h-4 text-primary" /> Payment Mix & Checkout
+            <CreditCard className="w-4 h-4 text-primary shrink-0" /> Payment Mix & Checkout
           </CardTitle>
           <CardDescription className="text-xs mt-0.5">
             Online Stripe vs Cash on Delivery split
@@ -422,12 +486,12 @@ export function OverviewCharts({ data, isLoading }: OverviewChartsProps) {
         </CardHeader>
         <CardContent className="flex-1 flex flex-col justify-between gap-4 pt-2">
           {totalMethodOrders > 0 ? (
-            <div className="h-[230px] w-full">
+            <div className="h-[230px] w-full min-w-0">
               <AdminApexChart
                 type="donut"
                 series={paymentDonutSeries}
                 options={paymentDonutOptions}
-                height={230}
+                height="100%"
               />
             </div>
           ) : (
@@ -441,20 +505,20 @@ export function OverviewCharts({ data, isLoading }: OverviewChartsProps) {
           )}
 
           <div className="grid grid-cols-3 gap-2 pt-2 border-t text-center">
-            <div className="rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 p-2 border border-emerald-200/60 dark:border-emerald-800/40">
-              <p className="text-[10px] font-bold uppercase text-emerald-700 dark:text-emerald-400">
+            <div className="rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 p-2 border border-emerald-200/60 dark:border-emerald-800/40 min-w-0">
+              <p className="text-[10px] font-bold uppercase text-emerald-700 dark:text-emerald-400 truncate">
                 Succeeded
               </p>
               <p className="text-sm font-black text-foreground">{tx.succeeded}</p>
             </div>
-            <div className="rounded-xl bg-amber-50/70 dark:bg-amber-950/30 p-2 border border-amber-200/60 dark:border-amber-800/40">
-              <p className="text-[10px] font-bold uppercase text-amber-700 dark:text-amber-400">
+            <div className="rounded-xl bg-amber-50/70 dark:bg-amber-950/30 p-2 border border-amber-200/60 dark:border-amber-800/40 min-w-0">
+              <p className="text-[10px] font-bold uppercase text-amber-700 dark:text-amber-400 truncate">
                 Pending
               </p>
               <p className="text-sm font-black text-foreground">{tx.pending}</p>
             </div>
-            <div className="rounded-xl bg-red-50/70 dark:bg-red-950/30 p-2 border border-red-200/60 dark:border-red-800/40">
-              <p className="text-[10px] font-bold uppercase text-red-700 dark:text-red-400">
+            <div className="rounded-xl bg-red-50/70 dark:bg-red-950/30 p-2 border border-red-200/60 dark:border-red-800/40 min-w-0">
+              <p className="text-[10px] font-bold uppercase text-red-700 dark:text-red-400 truncate">
                 Failed
               </p>
               <p className="text-sm font-black text-foreground">{tx.failed}</p>
@@ -464,37 +528,37 @@ export function OverviewCharts({ data, isLoading }: OverviewChartsProps) {
       </Card>
 
       {/* Chart 3: Order Fulfillment Funnel */}
-      <Card className="lg:col-span-7 rounded-2xl border shadow-xs">
-        <CardHeader className="pb-2 flex flex-row items-start justify-between gap-2">
-          <div>
+      <Card className="xl:col-span-7 rounded-2xl border shadow-xs min-w-0 overflow-hidden">
+        <CardHeader className="pb-2 flex flex-wrap items-start justify-between gap-2">
+          <div className="min-w-0">
             <CardTitle className="text-base font-bold flex items-center gap-2">
-              <BarChart3 className="w-4 h-4 text-primary" /> Order Fulfillment Pipeline
+              <BarChart3 className="w-4 h-4 text-primary shrink-0" /> Order Fulfillment Pipeline
             </CardTitle>
             <CardDescription className="text-xs mt-0.5">
               Click any status bar to filter orders in the pipeline
             </CardDescription>
           </div>
-          <span className="text-[11px] font-semibold text-muted-foreground">
+          <span className="text-[11px] font-semibold text-muted-foreground shrink-0">
             {totalStatusOrders} total
           </span>
         </CardHeader>
         <CardContent className="pt-2">
-          <div className="h-[290px] w-full">
+          <div className="h-[260px] sm:h-[290px] w-full min-w-0">
             <AdminApexChart
               type="bar"
               series={statusSeries}
               options={statusOptions}
-              height={290}
+              height="100%"
             />
           </div>
         </CardContent>
       </Card>
 
       {/* Chart 4: Revenue by Category */}
-      <Card className="lg:col-span-5 rounded-2xl border shadow-xs">
+      <Card className="xl:col-span-5 rounded-2xl border shadow-xs min-w-0 overflow-hidden">
         <CardHeader className="pb-2">
           <CardTitle className="text-base font-bold flex items-center gap-2">
-            <Layers className="w-4 h-4 text-primary" /> Top Categories by Revenue
+            <Layers className="w-4 h-4 text-primary shrink-0" /> Top Categories by Revenue
           </CardTitle>
           <CardDescription className="text-xs mt-0.5">
             Active sales excluding cancelled and returned orders
@@ -502,16 +566,16 @@ export function OverviewCharts({ data, isLoading }: OverviewChartsProps) {
         </CardHeader>
         <CardContent className="pt-2">
           {categoryItems.length > 0 ? (
-            <div className="h-[290px] w-full">
+            <div className="h-[260px] sm:h-[290px] w-full min-w-0">
               <AdminApexChart
                 type="bar"
                 series={categorySeries}
                 options={categoryOptions}
-                height={290}
+                height="100%"
               />
             </div>
           ) : (
-            <div className="h-[290px] rounded-2xl border border-dashed bg-muted/20 flex flex-col items-center justify-center text-center p-6">
+            <div className="h-[260px] sm:h-[290px] rounded-2xl border border-dashed bg-muted/20 flex flex-col items-center justify-center text-center p-6">
               <Layers className="w-8 h-8 text-muted-foreground/50 mb-2" />
               <p className="text-sm font-semibold text-foreground">No category sales yet</p>
               <p className="text-xs text-muted-foreground mt-1 max-w-xs">

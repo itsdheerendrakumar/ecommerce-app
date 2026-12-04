@@ -52,7 +52,7 @@ export function PasswordStrengthMeter({ password }: PasswordStrengthMeterProps) 
       </div>
 
       {/* Criteria Checklist */}
-      <div className="grid grid-cols-2 gap-1.5 pt-1">
+      <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-1.5 pt-1">
         {requirements.map((req, idx) => (
           <div
             key={idx}

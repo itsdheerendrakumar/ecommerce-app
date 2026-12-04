@@ -157,7 +157,7 @@ export function DeliveryPartnersTab() {
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
         <Card className="rounded-xl border shadow-2xs">
           <CardContent className="p-3.5 flex items-center gap-3">
             <div className="w-9 h-9 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
@@ -238,31 +238,33 @@ export function DeliveryPartnersTab() {
             )}
           </div>
 
-          <div className="flex items-center gap-1.5 text-muted-foreground font-medium pl-1">
-            <Calendar className="w-3.5 h-3.5 text-primary shrink-0" />
-            <span>Joined:</span>
-          </div>
+          <div className="flex flex-wrap items-center gap-1.5 w-full sm:w-auto">
+            <div className="flex items-center gap-1.5 text-muted-foreground font-medium">
+              <Calendar className="w-3.5 h-3.5 text-primary shrink-0" />
+              <span>Joined:</span>
+            </div>
 
-          <div className="flex items-center gap-1.5">
-            <input
-              type="date"
-              aria-label="Start date"
-              value={startDate}
-              onChange={(e) =>
-                updateParams({ startDate: e.target.value || null, page: 1 })
-              }
-              className="h-8 px-2 rounded-lg border border-border bg-background text-xs text-foreground outline-none focus:border-primary focus:ring-1 focus:ring-primary/20"
-            />
-            <span className="text-muted-foreground">to</span>
-            <input
-              type="date"
-              aria-label="End date"
-              value={endDate}
-              onChange={(e) =>
-                updateParams({ endDate: e.target.value || null, page: 1 })
-              }
-              className="h-8 px-2 rounded-lg border border-border bg-background text-xs text-foreground outline-none focus:border-primary focus:ring-1 focus:ring-primary/20"
-            />
+            <div className="flex flex-wrap items-center gap-1.5 flex-1 sm:flex-initial">
+              <input
+                type="date"
+                aria-label="Start date"
+                value={startDate}
+                onChange={(e) =>
+                  updateParams({ startDate: e.target.value || null, page: 1 })
+                }
+                className="h-8 flex-1 sm:flex-initial px-2 rounded-lg border border-border bg-background text-xs text-foreground outline-none focus:border-primary focus:ring-1 focus:ring-primary/20"
+              />
+              <span className="text-muted-foreground">to</span>
+              <input
+                type="date"
+                aria-label="End date"
+                value={endDate}
+                onChange={(e) =>
+                  updateParams({ endDate: e.target.value || null, page: 1 })
+                }
+                className="h-8 flex-1 sm:flex-initial px-2 rounded-lg border border-border bg-background text-xs text-foreground outline-none focus:border-primary focus:ring-1 focus:ring-primary/20"
+              />
+            </div>
           </div>
 
           {hasActiveFilters && (
@@ -282,13 +284,13 @@ export function DeliveryPartnersTab() {
           )}
         </div>
 
-        <div className="flex items-center gap-2 self-end xl:self-auto shrink-0">
-          <div className="flex items-center p-1 bg-muted rounded-xl border border-border/60">
+        <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2 w-full xl:w-auto shrink-0">
+          <div className="flex items-center p-1 bg-muted rounded-xl border border-border/60 flex-1 sm:flex-initial">
             <button
               type="button"
               onClick={() => setPartnerViewMode("card")}
               className={cn(
-                "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all",
+                "flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap",
                 partnerViewMode === "card"
                   ? "bg-primary text-primary-foreground shadow-xs"
                   : "text-muted-foreground hover:text-foreground"
@@ -302,7 +304,7 @@ export function DeliveryPartnersTab() {
               type="button"
               onClick={() => setPartnerViewMode("table")}
               className={cn(
-                "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all",
+                "flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap",
                 partnerViewMode === "table"
                   ? "bg-primary text-primary-foreground shadow-xs"
                   : "text-muted-foreground hover:text-foreground"
@@ -317,7 +319,7 @@ export function DeliveryPartnersTab() {
           <Button
             size="sm"
             onClick={() => setIsModalOpen(true)}
-            className="gap-1.5 rounded-xl text-xs h-8 shadow-xs"
+            className="gap-1.5 rounded-xl text-xs h-9 shadow-xs shrink-0"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add Partner</span>
@@ -413,18 +415,18 @@ export function DeliveryPartnersTab() {
               >
                 <CardContent className="p-5 space-y-4 flex-1">
                   <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3 min-w-0 flex-1">
                       <div className="w-11 h-11 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-bold text-sm shrink-0 shadow-xs">
                         {getInitials(displayName)}
                       </div>
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-2">
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-2 flex-wrap">
                           <p className="font-bold text-base text-foreground truncate">
                             {displayName}
                           </p>
                           <span
                             className={cn(
-                              "inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full border",
+                              "inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full border shrink-0",
                               dutyCfg.badgeClass
                             )}
                           >
@@ -455,7 +457,7 @@ export function DeliveryPartnersTab() {
                     </p>
                   </div>
 
-                  <div className="bg-muted/40 rounded-xl p-3 flex items-center justify-between text-xs">
+                  <div className="bg-muted/40 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
                     <div>
                       <p className="text-[11px] text-muted-foreground">Vehicle</p>
                       <div className="flex items-center gap-1.5 mt-0.5">
@@ -500,7 +502,7 @@ export function DeliveryPartnersTab() {
         </div>
       ) : (
         <Card className="rounded-2xl border border-border/80 shadow-xs overflow-hidden">
-          <Table>
+          <Table className="min-w-[720px]">
             <TableHeader className="bg-muted/40">
               <TableRow>
                 <TableHead className="w-[240px]">Courier</TableHead>
@@ -614,7 +616,7 @@ export function DeliveryPartnersTab() {
             of <span className="font-semibold text-foreground">{meta.total}</span> partners
           </p>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center justify-center gap-1.5">
             <Button
               variant="outline"
               size="sm"

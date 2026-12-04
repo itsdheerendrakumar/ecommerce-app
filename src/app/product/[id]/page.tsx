@@ -3,7 +3,7 @@ import ProductDetails from "@/app/components/ProductDetails";
 
 export default function Page() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-background" />}>
+    <Suspense fallback={<div className="min-h-dvh bg-background" />}>
       <ProductDetails />
     </Suspense>
   );

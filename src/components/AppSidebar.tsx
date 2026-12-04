@@ -24,6 +24,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarRail,
+  useSidebar,
 } from "@/components/ui/sidebar";
 import { Button } from "./ui/button";
 import { LogOut, LogIn } from "lucide-react";
@@ -39,11 +40,24 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const queryClient = useQueryClient();
   const router = useRouter();
   const { profileQuery } = useMe();
+  const { isMobile, setOpenMobile } = useSidebar();
 
   const [mounted, setMounted] = React.useState(false);
   React.useEffect(() => {
     setMounted(true);
   }, []);
+
+  React.useEffect(() => {
+    if (isMobile) {
+      setOpenMobile(false);
+    }
+  }, [pathname, isMobile, setOpenMobile]);
+
+  const closeMobileSidebar = React.useCallback(() => {
+    if (isMobile) {
+      setOpenMobile(false);
+    }
+  }, [isMobile, setOpenMobile]);
 
   const rawUser = storeUser ?? profileQuery.data?.user ?? null;
   const user = mounted ? rawUser : null;
@@ -110,7 +124,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <SidebarMenuButton
           isActive={isActive}
           tooltip={tooltipText}
-          render={<Link href={item.path} />}
+          render={<Link href={item.path} onClick={closeMobileSidebar} />}
           className={cn(
             "transition-all duration-150",
             isActive &&
@@ -179,6 +193,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       <SidebarHeader className="border-b border-sidebar-border p-2">
         <Link
           href={headerHref}
+          onClick={closeMobileSidebar}
           className="flex items-center gap-2.5 px-2 py-2 rounded-lg hover:bg-sidebar-accent/50 transition-colors group"
           title={`${activeConfig.headerTitle} - Home`}
         >
@@ -236,6 +251,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                     ? "/delivery/profile"
                     : "/customer/profile"
               }
+              onClick={closeMobileSidebar}
               className="flex items-center gap-2.5 px-2 py-1.5 rounded-lg hover:bg-sidebar-accent/50 transition-colors group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:justify-center"
               title={user.name || user.email}
             >
@@ -277,7 +293,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           </div>
         ) : (
           /* Unauthenticated Guest Sign In Button */
-          <Link href="/login" className="w-full">
+          <Link href="/login" onClick={closeMobileSidebar} className="w-full">
             <Button
               size="sm"
               className="w-full h-8 justify-start text-xs font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0"

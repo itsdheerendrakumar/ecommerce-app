@@ -62,14 +62,14 @@ export function OverviewQueues({
   if (isLoading || !data) {
     return (
       <div className="space-y-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <Card className="lg:col-span-7 rounded-2xl border p-6 space-y-4">
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
+          <Card className="xl:col-span-7 rounded-2xl border p-6 space-y-4">
             <Skeleton className="h-6 w-52" />
             {[1, 2, 3].map((i) => (
               <Skeleton key={i} className="h-16 w-full rounded-xl" />
             ))}
           </Card>
-          <Card className="lg:col-span-5 rounded-2xl border p-6 space-y-4">
+          <Card className="xl:col-span-5 rounded-2xl border p-6 space-y-4">
             <Skeleton className="h-6 w-44" />
             {[1, 2, 3].map((i) => (
               <Skeleton key={i} className="h-14 w-full rounded-xl" />
@@ -92,19 +92,19 @@ export function OverviewQueues({
   return (
     <div className="space-y-6">
       {/* Row 1: Actionable Dispatch Queue + Inventory / Top Sellers */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
         {/* Live Orders Queue */}
-        <Card className="lg:col-span-7 rounded-2xl border shadow-xs flex flex-col">
-          <CardHeader className="pb-3 flex flex-row items-center justify-between gap-4 border-b">
-            <div>
+        <Card className="xl:col-span-7 rounded-2xl border shadow-xs flex flex-col min-w-0">
+          <CardHeader className="pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b">
+            <div className="min-w-0">
               <CardTitle className="text-base font-bold flex items-center gap-2">
-                <Truck className="w-4 h-4 text-primary" /> Orders Needing Attention
+                <Truck className="w-4 h-4 text-primary shrink-0" /> Orders Needing Attention
               </CardTitle>
               <CardDescription className="text-xs mt-0.5">
                 Active queue prioritized by dispatch and rider assignment readiness
               </CardDescription>
             </div>
-            <Link href="/admin/orders">
+            <Link href="/admin/orders" className="self-start sm:self-auto shrink-0">
               <Button variant="ghost" size="sm" className="h-8 text-xs font-semibold rounded-xl">
                 View All <ArrowRight className="w-3.5 h-3.5 ml-1" />
               </Button>
@@ -206,14 +206,14 @@ export function OverviewQueues({
         </Card>
 
         {/* Inventory Alerts & Top Sellers */}
-        <Card className="lg:col-span-5 rounded-2xl border shadow-xs flex flex-col">
+        <Card className="xl:col-span-5 rounded-2xl border shadow-xs flex flex-col min-w-0">
           <CardHeader className="pb-3 border-b space-y-3">
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <CardTitle className="text-base font-bold flex items-center gap-2">
                 {catalogTab === "low-stock" ? (
-                  <AlertTriangle className="w-4 h-4 text-amber-500" />
+                  <AlertTriangle className="w-4 h-4 text-amber-500 shrink-0" />
                 ) : (
-                  <Flame className="w-4 h-4 text-primary" />
+                  <Flame className="w-4 h-4 text-primary shrink-0" />
                 )}
                 {catalogTab === "low-stock" ? "Inventory Alerts" : "Top Selling Products"}
               </CardTitle>
@@ -231,12 +231,12 @@ export function OverviewQueues({
               </Link>
             </div>
 
-            <div className="flex p-1 bg-muted rounded-xl border border-border/60 w-fit">
+            <div className="flex p-1 bg-muted rounded-xl border border-border/60 w-full sm:w-fit overflow-x-auto scrollbar-none">
               <button
                 type="button"
                 onClick={() => setCatalogTab("low-stock")}
                 className={cn(
-                  "px-3 py-1.5 rounded-lg text-xs font-semibold transition-all",
+                  "flex-1 sm:flex-initial whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold transition-all",
                   catalogTab === "low-stock"
                     ? "bg-primary text-primary-foreground shadow-xs"
                     : "text-muted-foreground hover:text-foreground"
@@ -248,7 +248,7 @@ export function OverviewQueues({
                 type="button"
                 onClick={() => setCatalogTab("top-sellers")}
                 className={cn(
-                  "px-3 py-1.5 rounded-lg text-xs font-semibold transition-all",
+                  "flex-1 sm:flex-initial whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold transition-all",
                   catalogTab === "top-sellers"
                     ? "bg-primary text-primary-foreground shadow-xs"
                     : "text-muted-foreground hover:text-foreground"
@@ -357,9 +357,9 @@ export function OverviewQueues({
       </div>
 
       {/* Row 2: Delivery Fleet Readiness, Customers & Platform Health */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
         {/* Delivery Fleet Readiness */}
-        <Card className="rounded-2xl border shadow-xs">
+        <Card className="rounded-2xl border shadow-xs min-w-0">
           <CardHeader className="pb-3 flex flex-row items-center justify-between border-b">
             <CardTitle className="text-sm font-bold flex items-center gap-2">
               <Truck className="w-4 h-4 text-primary" /> Delivery Fleet
@@ -424,7 +424,7 @@ export function OverviewQueues({
         </Card>
 
         {/* Customer Growth */}
-        <Card className="rounded-2xl border shadow-xs">
+        <Card className="rounded-2xl border shadow-xs min-w-0">
           <CardHeader className="pb-3 flex flex-row items-center justify-between border-b">
             <CardTitle className="text-sm font-bold flex items-center gap-2">
               <Users className="w-4 h-4 text-primary" /> Customer & Store Pulse
@@ -479,7 +479,7 @@ export function OverviewQueues({
         </Card>
 
         {/* System & Webhook Health */}
-        <Card className="rounded-2xl border shadow-xs">
+        <Card className="rounded-2xl border shadow-xs min-w-0 md:col-span-2 xl:col-span-1">
           <CardHeader className="pb-3 flex flex-row items-center justify-between border-b">
             <CardTitle className="text-sm font-bold flex items-center gap-2">
               <Webhook className="w-4 h-4 text-primary" /> Platform Health

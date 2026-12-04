@@ -103,8 +103,8 @@ export function AddDeliveryPartnerModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-2xl max-h-[92vh] overflow-y-auto p-6 rounded-2xl">
-        <DialogHeader className="space-y-1">
+      <DialogContent className="sm:max-w-2xl max-h-[90dvh] overflow-y-auto p-4 sm:p-6 rounded-2xl">
+        <DialogHeader className="space-y-1 pr-8">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center font-bold">
               <Truck className="w-4 h-4" />

@@ -84,17 +84,17 @@ export function AssignPartnerModal({
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="sm:max-w-lg p-0 rounded-3xl gap-0 border">
-        <DialogHeader className="p-6 pb-4 border-b bg-muted/20">
+      <DialogContent className="sm:max-w-lg max-h-[90dvh] flex flex-col p-0 rounded-2xl sm:rounded-3xl gap-0 border">
+        <DialogHeader className="p-4 sm:p-6 pb-4 pr-10 border-b bg-muted/20 shrink-0">
           <DialogTitle className="text-lg font-bold flex items-center gap-2">
-            <Truck className="w-5 h-5 text-primary" /> Assign Delivery Partner
+            <Truck className="w-5 h-5 text-primary shrink-0" /> Assign Delivery Partner
           </DialogTitle>
           <DialogDescription className="text-xs text-muted-foreground mt-1">
             Assign a rider for Order <span className="font-mono font-bold text-foreground">#{orderNumber}</span>
           </DialogDescription>
         </DialogHeader>
 
-        <div className="p-6 space-y-4 max-h-[60vh] overflow-y-auto">
+        <div className="p-4 sm:p-6 space-y-4 flex-1 min-h-0 overflow-y-auto">
           {isLoading && (
             <div className="py-12 flex flex-col items-center justify-center space-y-2 text-muted-foreground">
               <Loader2 className="w-6 h-6 animate-spin text-primary" />
@@ -174,7 +174,7 @@ export function AssignPartnerModal({
           )}
         </div>
 
-        <div className="p-4 border-t bg-muted/10 flex justify-end gap-2.5">
+        <div className="p-4 border-t bg-muted/10 flex flex-col-reverse sm:flex-row justify-end gap-2.5 shrink-0">
           <Button variant="outline" className="rounded-xl h-10 px-4 text-xs font-semibold" onClick={onClose}>
             Cancel
           </Button>

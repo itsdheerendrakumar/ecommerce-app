@@ -89,11 +89,11 @@ export default function DeliveryHistoryClient() {
   const meta = response?.meta;
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6 pb-16">
+    <div className="w-full max-w-5xl mx-auto space-y-6 pb-16 min-w-0">
       <div className="border-b pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight">Delivery History</h1>
-          <p className="text-sm text-muted-foreground mt-1">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">Delivery History</h1>
+          <p className="text-xs sm:text-sm text-muted-foreground mt-1">
             Completed drops, timestamps, and past assigned order records.
           </p>
         </div>
@@ -178,7 +178,7 @@ export default function DeliveryHistoryClient() {
       )}
 
       {!isLoading && !isError && orders.length === 0 && (
-        <div className="text-center py-20 bg-card rounded-3xl border border-dashed space-y-3">
+        <div className="text-center py-16 sm:py-20 px-4 sm:px-8 bg-card rounded-3xl border border-dashed space-y-3">
           <div className="flex h-14 w-14 mx-auto items-center justify-center rounded-2xl bg-muted text-muted-foreground">
             <History className="w-7 h-7" />
           </div>
@@ -202,7 +202,7 @@ export default function DeliveryHistoryClient() {
                 onClick={() => setSelectedOrder(order)}
                 className="rounded-2xl border shadow-xs hover:border-primary/40 transition-all cursor-pointer"
               >
-                <CardContent className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <CardContent className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="space-y-1.5 min-w-0">
                     <div className="flex items-center gap-2.5 flex-wrap">
                       <span className="font-mono font-black text-sm text-foreground">
@@ -272,7 +272,7 @@ export default function DeliveryHistoryClient() {
       )}
 
       {meta && meta.totalPages > 1 && (
-        <div className="flex items-center justify-between gap-3 pt-4 border-t">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t">
           <p className="text-xs text-muted-foreground">
             Showing page <span className="font-semibold text-foreground">{page}</span> of{" "}
             <span className="font-semibold text-foreground">{meta.totalPages}</span> ({meta.total}{" "}

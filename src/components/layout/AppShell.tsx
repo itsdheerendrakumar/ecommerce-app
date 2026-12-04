@@ -24,7 +24,7 @@ function AppShellInner({ children }: { children: ReactNode }) {
           <AppSidebar />
           <SidebarInset>
             <ProtectedHeader />
-            <main className="flex flex-1 flex-col gap-4 p-4 md:p-6">
+            <main className="flex flex-1 flex-col gap-4 p-3.5 sm:p-5 md:p-6 w-full min-w-0">
               {children}
             </main>
           </SidebarInset>
@@ -41,7 +41,7 @@ function AppShellInner({ children }: { children: ReactNode }) {
           <AppSidebar />
           <SidebarInset>
             <ProtectedHeader />
-            <main className="flex flex-1 flex-col gap-4 p-4 md:p-6">
+            <main className="flex flex-1 flex-col gap-4 p-3.5 sm:p-5 md:p-6 w-full min-w-0">
               {children}
             </main>
           </SidebarInset>
@@ -58,7 +58,7 @@ function AppShellInner({ children }: { children: ReactNode }) {
           <AppSidebar />
           <SidebarInset>
             <StoreHeader />
-            <main className="flex flex-1 flex-col gap-4 p-4 md:p-6">
+            <main className="flex flex-1 flex-col gap-4 p-3.5 sm:p-5 md:p-6 w-full min-w-0">
               {children}
             </main>
           </SidebarInset>
@@ -74,7 +74,7 @@ function AppShellInner({ children }: { children: ReactNode }) {
       <AppSidebar />
       <SidebarInset>
         <StoreHeader />
-        <main className="flex flex-1 flex-col min-h-[calc(100vh-3.5rem)]">
+        <main className="flex flex-1 flex-col min-h-[calc(100dvh-3.5rem)] w-full min-w-0">
           {children}
         </main>
       </SidebarInset>

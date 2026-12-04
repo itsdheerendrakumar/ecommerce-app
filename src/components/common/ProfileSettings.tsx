@@ -525,7 +525,7 @@ export function ChangePasswordCard() {
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
-          <div className="flex items-start justify-between p-3.5 border rounded-xl bg-muted/20">
+          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 p-3.5 border rounded-xl bg-muted/20">
             <div>
               <p className="font-semibold text-sm">Authenticator App (TOTP)</p>
               <p className="text-xs text-muted-foreground mt-0.5">
@@ -580,24 +580,24 @@ export function ProfileSettings({ defaultTab = "personal", role: forcedRole }: P
     : "Customer";
 
   return (
-    <div className="max-w-5xl mx-auto space-y-8 pb-16">
+    <div className="w-full max-w-5xl mx-auto space-y-6 sm:space-y-8 pb-16 min-w-0">
       <div className="border-b pb-4">
-        <div className="flex items-center gap-2.5">
-          <h1 className="text-3xl font-extrabold tracking-tight">{headerTitle}</h1>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">{headerTitle}</h1>
           <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-primary/10 text-primary">
             {badgeText}
           </span>
         </div>
-        <p className="text-sm text-muted-foreground mt-1">{headerSubtitle}</p>
+        <p className="text-xs sm:text-sm text-muted-foreground mt-1">{headerSubtitle}</p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-        {/* Navigation Sidebar */}
-        <div className="space-y-1.5">
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 lg:gap-8">
+        {/* Navigation Sidebar / Responsive Tabs */}
+        <div className="flex flex-row lg:flex-col gap-1.5 overflow-x-auto scrollbar-none pb-1 lg:pb-0">
           <Button
             variant={activeTab === "personal" ? "default" : "ghost"}
             className={cn(
-              "w-full justify-start rounded-xl font-semibold text-sm transition-all",
+              "shrink-0 lg:w-full justify-start rounded-xl font-semibold text-xs sm:text-sm transition-all whitespace-nowrap",
               activeTab === "personal"
                 ? "bg-primary text-primary-foreground shadow-sm hover:bg-primary/90"
                 : "text-muted-foreground hover:text-foreground hover:bg-muted"
@@ -611,7 +611,7 @@ export function ProfileSettings({ defaultTab = "personal", role: forcedRole }: P
             <Button
               variant={activeTab === "addresses" ? "default" : "ghost"}
               className={cn(
-                "w-full justify-start rounded-xl font-semibold text-sm transition-all",
+                "shrink-0 lg:w-full justify-start rounded-xl font-semibold text-xs sm:text-sm transition-all whitespace-nowrap",
                 activeTab === "addresses"
                   ? "bg-primary text-primary-foreground shadow-sm hover:bg-primary/90"
                   : "text-muted-foreground hover:text-foreground hover:bg-muted"
@@ -626,7 +626,7 @@ export function ProfileSettings({ defaultTab = "personal", role: forcedRole }: P
             <Button
               variant={activeTab === "courier" ? "default" : "ghost"}
               className={cn(
-                "w-full justify-start rounded-xl font-semibold text-sm transition-all",
+                "shrink-0 lg:w-full justify-start rounded-xl font-semibold text-xs sm:text-sm transition-all whitespace-nowrap",
                 activeTab === "courier"
                   ? "bg-primary text-primary-foreground shadow-sm hover:bg-primary/90"
                   : "text-muted-foreground hover:text-foreground hover:bg-muted"
@@ -640,7 +640,7 @@ export function ProfileSettings({ defaultTab = "personal", role: forcedRole }: P
           <Button
             variant={activeTab === "security" ? "default" : "ghost"}
             className={cn(
-              "w-full justify-start rounded-xl font-semibold text-sm transition-all",
+              "shrink-0 lg:w-full justify-start rounded-xl font-semibold text-xs sm:text-sm transition-all whitespace-nowrap",
               activeTab === "security"
                 ? "bg-primary text-primary-foreground shadow-sm hover:bg-primary/90"
                 : "text-muted-foreground hover:text-foreground hover:bg-muted"
@@ -652,7 +652,7 @@ export function ProfileSettings({ defaultTab = "personal", role: forcedRole }: P
         </div>
 
         {/* Tab Panels */}
-        <div className="md:col-span-3 space-y-6">
+        <div className="lg:col-span-3 space-y-6 min-w-0">
           {/* Personal Info Tab: COMMON COMPONENT */}
           {activeTab === "personal" && <ProfilePictureCard />}
 

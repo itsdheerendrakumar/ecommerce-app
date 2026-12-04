@@ -111,7 +111,7 @@ export function ProductDetailsModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-3xl lg:max-w-4xl max-h-[90vh] overflow-y-auto p-6 sm:p-8 rounded-2xl">
+      <DialogContent className="sm:max-w-3xl lg:max-w-4xl max-h-[90dvh] overflow-y-auto p-4 sm:p-6 lg:p-8 rounded-2xl">
         <DialogHeader className="space-y-2 border-b pb-4">
           <div className="flex flex-wrap items-center justify-between gap-3 pr-6">
             <div className="flex items-center gap-2">
@@ -344,7 +344,7 @@ export function ProductDetailsModal({
         </div>
 
         {/* Modal Footer with Actions */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 border-t pt-5 mt-6">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 border-t pt-5 mt-6">
           <div className="text-xs text-muted-foreground">
             {isDraft ? (
               <span className="text-amber-600 dark:text-amber-400 font-medium flex items-center gap-1.5">

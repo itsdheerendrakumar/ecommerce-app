@@ -70,8 +70,8 @@ export function DeliveryPartnerDetailModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-4xl lg:max-w-5xl max-h-[92vh] overflow-y-auto p-6 sm:p-8 rounded-2xl">
-        <DialogHeader className="space-y-1">
+      <DialogContent className="sm:max-w-4xl lg:max-w-5xl max-h-[90dvh] overflow-y-auto p-4 sm:p-6 lg:p-8 rounded-2xl">
+        <DialogHeader className="space-y-1 pr-8">
           <div className="flex items-center gap-2.5">
             <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold shrink-0">
               <ShieldCheck className="w-5 h-5" />

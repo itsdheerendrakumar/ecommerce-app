@@ -93,23 +93,23 @@ export default function Shop() {
   );
 
   return (
-    <div className="flex flex-col bg-background text-foreground">
-      <main className="container mx-auto px-4 md:px-8 py-8 flex-1 space-y-8 max-w-7xl">
+    <div className="flex flex-col bg-background text-foreground w-full min-w-0">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1 space-y-6 sm:space-y-8 min-w-0">
         {/* Banner */}
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-zinc-900 via-zinc-800 to-zinc-950 p-8 md:p-12 text-white shadow-xl">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-primary/20 rounded-full blur-3xl pointer-events-none" />
-          <div className="relative z-10 max-w-2xl space-y-3">
-            <h1 className="text-3xl md:text-5xl font-black tracking-tight">The Curated Collection</h1>
-            <p className="text-zinc-400 text-sm md:text-base leading-relaxed">
+        <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-r from-zinc-900 via-zinc-800 to-zinc-950 p-6 sm:p-8 md:p-12 text-white shadow-xl">
+          <div className="absolute top-0 right-0 w-72 sm:w-96 h-72 sm:h-96 bg-primary/20 rounded-full blur-3xl pointer-events-none" />
+          <div className="relative z-10 max-w-2xl space-y-2.5 sm:space-y-3">
+            <h1 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight">The Curated Collection</h1>
+            <p className="text-zinc-400 text-xs sm:text-sm md:text-base leading-relaxed">
               Discover precision-engineered electronics, timeless wearables, and ergonomic essentials designed for peak modern performance.
             </p>
           </div>
         </div>
 
         {/* Filter Controls Bar */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
           {/* Horizontal Category Filter Pills */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0 scrollbar-none">
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0 scrollbar-none w-full lg:w-auto min-w-0">
             {categories.map((cat) => {
               const count =
                 cat === "All"
@@ -122,7 +122,7 @@ export default function Shop() {
                   key={cat}
                   type="button"
                   onClick={() => setActiveCategory(cat)}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 transition-all ${
                     isActive
                       ? "bg-primary text-primary-foreground shadow-sm"
                       : "bg-muted/60 text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -144,9 +144,9 @@ export default function Shop() {
           </div>
 
           {/* Search & Sort Controls */}
-          <div className="flex items-center gap-3 shrink-0 text-xs">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 shrink-0 w-full lg:w-auto text-xs">
             {/* Search Input */}
-            <div className="relative w-48 sm:w-64">
+            <div className="relative w-full sm:w-64">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
               <input
                 type="text"
@@ -167,12 +167,12 @@ export default function Shop() {
             </div>
 
             {/* Sort Selector */}
-            <div className="flex items-center gap-1.5 bg-card border rounded-lg px-2.5 py-1.5 h-9">
-              <ArrowUpDown className="w-3.5 h-3.5 text-muted-foreground" />
+            <div className="flex items-center gap-1.5 bg-card border rounded-lg px-2.5 py-1.5 h-9 w-full sm:w-auto">
+              <ArrowUpDown className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="bg-transparent text-xs font-semibold focus:outline-none cursor-pointer"
+                className="w-full sm:w-auto bg-transparent text-xs font-semibold focus:outline-none cursor-pointer"
               >
                 <option value="featured">Featured</option>
                 <option value="price-low">Price: Low to High</option>
@@ -185,13 +185,13 @@ export default function Shop() {
 
         {/* Product Grid Area */}
         {isLoading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
             {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
               <div key={i} className="h-80 rounded-2xl bg-muted/40 animate-pulse border" />
             ))}
           </div>
         ) : filteredProducts.length === 0 ? (
-          <div className="text-center py-20 rounded-2xl border border-dashed bg-card space-y-3">
+          <div className="text-center py-16 sm:py-20 px-4 sm:px-8 rounded-2xl border border-dashed bg-card space-y-3">
             <SlidersHorizontal className="w-8 h-8 mx-auto text-muted-foreground" />
             <h3 className="font-bold text-base text-foreground">No matching products found</h3>
             <p className="text-xs text-muted-foreground max-w-sm mx-auto">
@@ -211,7 +211,7 @@ export default function Shop() {
             </Button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
             {filteredProducts.map((product, index) => {
               const isWished = wishlist.includes(product.id);
               const primaryImg = product.images?.[0] || "";
@@ -310,7 +310,7 @@ export default function Shop() {
             })}
           </div>
         )}
-      </main>
+      </div>
     </div>
   );
 }

@@ -58,8 +58,8 @@ export default function ProductDetails() {
   };
 
   return (
-    <div className="flex flex-col bg-background text-foreground">
-      <main className="container mx-auto px-4 md:px-8 py-8 flex-1 space-y-8">
+    <div className="flex flex-col bg-background text-foreground w-full min-w-0">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1 space-y-6 sm:space-y-8 min-w-0">
         <Button
           variant="ghost"
           size="sm"
@@ -69,13 +69,13 @@ export default function ProductDetails() {
           <ArrowLeft className="w-4 h-4 mr-2" /> Back to Collection
         </Button>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 xl:gap-14">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 xl:gap-14">
           {/* Images Gallery */}
           <div className="space-y-4">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className="aspect-square bg-muted rounded-3xl overflow-hidden border relative group shadow-sm"
+              className="aspect-square bg-muted rounded-2xl sm:rounded-3xl overflow-hidden border relative group shadow-sm"
             >
               <img
                 src={mainImage}
@@ -96,7 +96,7 @@ export default function ProductDetails() {
             </motion.div>
 
             {product.images && product.images.length > 1 && (
-              <div className="grid grid-cols-5 gap-3">
+              <div className="grid grid-cols-4 sm:grid-cols-5 gap-2.5 sm:gap-3">
                 {product.images.map((img, i) => (
                   <div
                     key={i}
@@ -115,9 +115,9 @@ export default function ProductDetails() {
           </div>
 
           {/* Product Details Info */}
-          <div className="flex flex-col space-y-6">
+          <div className="flex flex-col space-y-5 sm:space-y-6 min-w-0">
             <div className="space-y-2">
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                 <span className="text-xs font-bold tracking-wider uppercase text-primary bg-primary/10 px-3 py-1 rounded-full">
                   {product.category}
                 </span>
@@ -126,27 +126,27 @@ export default function ProductDetails() {
                   {product.rating ?? 0} ({product.reviews?.length || 0} reviews)
                 </div>
               </div>
-              <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-foreground">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-foreground">
                 {product.name}
               </h1>
-              <p className="text-muted-foreground text-base leading-relaxed">
+              <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
                 {product.shortDescription}
               </p>
             </div>
 
-            <div className="flex items-baseline gap-3">
-              <span className="text-4xl font-black text-foreground">
+            <div className="flex flex-wrap items-baseline gap-3">
+              <span className="text-3xl sm:text-4xl font-black text-foreground">
                 ₹{product.price.toLocaleString("en-IN")}
               </span>
               {product.originalPrice && (
-                <span className="text-xl text-muted-foreground line-through">
+                <span className="text-lg sm:text-xl text-muted-foreground line-through">
                   ₹{product.originalPrice.toLocaleString("en-IN")}
                 </span>
               )}
             </div>
 
             {/* Value Props */}
-            <div className="grid grid-cols-2 gap-4 py-6 border-y text-sm">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-5 sm:py-6 border-y text-sm">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
                   <Truck className="w-5 h-5" />
@@ -168,8 +168,8 @@ export default function ProductDetails() {
             </div>
 
             {/* Action Row */}
-            <div className="flex flex-col sm:flex-row items-center gap-4 pt-2">
-              <div className="flex items-center border rounded-full h-12 px-2 bg-card">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
+              <div className="flex items-center self-start sm:self-auto border rounded-full h-12 px-2 bg-card">
                 <button
                   type="button"
                   className="w-8 h-8 rounded-full flex items-center justify-center text-lg font-bold hover:bg-muted"
@@ -206,7 +206,7 @@ export default function ProductDetails() {
             </div>
 
             {/* Extended Description */}
-            <div className="pt-8 space-y-4">
+            <div className="pt-6 sm:pt-8 space-y-4">
               <h3 className="font-bold text-lg text-foreground">Overview & Features</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 {product.description}
@@ -224,7 +224,7 @@ export default function ProductDetails() {
             </div>
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

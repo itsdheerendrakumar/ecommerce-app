@@ -124,7 +124,7 @@ export function LoginForm() {
       </div>
 
       <div className="rounded-xl border border-border/80 bg-muted/30 p-3.5 space-y-3">
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-xs font-semibold text-foreground">
             Demo Credentials
           </span>
@@ -188,7 +188,7 @@ export function LoginForm() {
         </div>
 
         <div className="space-y-1.5">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-1">
             <Label htmlFor="login-password">Password</Label>
             <Link
               href="/forgot-password"

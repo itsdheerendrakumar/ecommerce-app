@@ -39,8 +39,8 @@ export function ConfirmDeliveryModal({
         }
       }}
     >
-      <DialogContent className="sm:max-w-md p-0 rounded-3xl gap-0 border">
-        <DialogHeader className="p-6 pb-4 border-b bg-emerald-50/50 dark:bg-emerald-950/20">
+      <DialogContent className="sm:max-w-md max-h-[90dvh] overflow-y-auto p-0 rounded-2xl sm:rounded-3xl gap-0 border">
+        <DialogHeader className="p-4 sm:p-6 pb-4 pr-10 border-b bg-emerald-50/50 dark:bg-emerald-950/20">
           <DialogTitle className="text-lg font-bold flex items-center gap-2 text-emerald-700 dark:text-emerald-400">
             <CheckCircle2 className="w-5 h-5" /> Confirm Parcel Delivery
           </DialogTitle>
@@ -50,7 +50,7 @@ export function ConfirmDeliveryModal({
           </DialogDescription>
         </DialogHeader>
 
-        <div className="p-6 space-y-4">
+        <div className="p-4 sm:p-6 space-y-4">
           <div className="p-4 rounded-2xl border bg-muted/30 space-y-2.5 text-xs">
             <div className="flex items-center gap-2 text-foreground font-semibold">
               <User className="w-4 h-4 text-primary shrink-0" />
@@ -69,7 +69,7 @@ export function ConfirmDeliveryModal({
             </div>
           </div>
 
-          <div className="flex justify-end gap-2.5 pt-2">
+          <div className="flex flex-col-reverse sm:flex-row justify-end gap-2.5 pt-2">
             <Button
               type="button"
               variant="outline"

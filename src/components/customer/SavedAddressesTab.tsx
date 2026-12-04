@@ -143,7 +143,7 @@ export function SavedAddressesTab() {
 
   return (
     <Card className="rounded-2xl border shadow-xs">
-      <CardHeader className="border-b pb-4 flex flex-row items-center justify-between gap-3">
+      <CardHeader className="border-b p-4 sm:p-6 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <CardTitle className="text-lg">Saved Addresses</CardTitle>
           <p className="text-xs text-muted-foreground mt-0.5">
@@ -154,13 +154,13 @@ export function SavedAddressesTab() {
           type="button"
           size="sm"
           onClick={handleOpenAdd}
-          className="rounded-xl font-semibold gap-1.5"
+          className="rounded-xl font-semibold gap-1.5 self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" /> Add Address
         </Button>
       </CardHeader>
 
-      <CardContent className="p-5">
+      <CardContent className="p-4 sm:p-5">
         {isLoading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {[1, 2].map((i) => (
@@ -213,7 +213,7 @@ export function SavedAddressesTab() {
                 <div
                   key={addr._id}
                   className={cn(
-                    "rounded-2xl border p-4 flex flex-col justify-between gap-4 transition-all",
+                    "rounded-2xl border p-4 flex flex-col justify-between gap-4 transition-all min-w-0",
                     addr.is_default
                       ? "border-primary/40 bg-primary/[0.02] ring-1 ring-primary/15"
                       : "bg-card"
@@ -318,8 +318,8 @@ export function SavedAddressesTab() {
           if (!open) setEditingAddress(null);
         }}
       >
-        <DialogContent className="sm:max-w-lg max-h-[92vh] overflow-y-auto p-6 rounded-2xl">
-          <DialogHeader>
+        <DialogContent className="sm:max-w-lg max-h-[90dvh] overflow-y-auto p-4 sm:p-6 rounded-2xl">
+          <DialogHeader className="pr-8">
             <DialogTitle className="text-lg font-bold">
               {editingAddress ? "Edit Address" : "Add New Address"}
             </DialogTitle>
