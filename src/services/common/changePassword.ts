@@ -4,7 +4,7 @@ import User from "@/models/user.model";
 import ApiError from "@/lib/api-error";
 import { comparePassword, hashPassword } from "@/lib/bycrypt";
 
-const LOGIN_PAGE_TEST_USER_EMAILS = new Set([
+export const LOGIN_PAGE_TEST_USER_EMAILS = new Set([
   "testadmin1@yopmail.com",
   "testcustomer1@yopmail.com",
   "testdeliverpartner@yopmail.com",

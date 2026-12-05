@@ -2,6 +2,7 @@ import {
   signupSchema,
   loginSchema,
   googleCompleteSignupSchema,
+  forgotPasswordSchema,
 } from "@/lib/validations/auth";
 import type { z } from "zod";
 import type { IDeliveryPartnerProfile } from "../admin/types";
@@ -9,6 +10,13 @@ import type { IDeliveryPartnerProfile } from "../admin/types";
 export type SignupPayload = z.infer<typeof signupSchema>;
 export type LoginPayload = z.infer<typeof loginSchema>;
 export type GoogleCompleteSignupPayload = z.infer<typeof googleCompleteSignupSchema>;
+export type ForgotPasswordPayload = z.infer<typeof forgotPasswordSchema>;
+
+export interface ResetPasswordPayload {
+  token: string;
+  newPassword: string;
+  confirmPassword?: string;
+}
 
 export type UserRole = "admin" | "customer" | "delivery-partner";
 

@@ -11,8 +11,13 @@ import { ProtectedRouteProvider } from "@/components/providers/ProtectedRoutePro
 function AppShellInner({ children }: { children: ReactNode }) {
   const pathname = usePathname();
 
-  // Auth pages: /login, /signup have their own dedicated AuthLayout
-  if (pathname === "/login" || pathname === "/signup") {
+  // Auth pages: /login, /signup, /forgot-password, /reset-password have their own dedicated AuthLayout
+  if (
+    pathname === "/login" ||
+    pathname === "/signup" ||
+    pathname === "/forgot-password" ||
+    pathname === "/reset-password"
+  ) {
     return <>{children}</>;
   }
 

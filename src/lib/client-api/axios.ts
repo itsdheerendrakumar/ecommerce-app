@@ -48,6 +48,8 @@ const EXCLUDED_REFRESH_ENDPOINTS = [
     "/signup",
     "/logout",
     "/google",
+    "/forgot-password",
+    "/reset-password",
 ];
 
 const isAuthEndpoint = (url?: string): boolean => {

@@ -8,6 +8,8 @@ import type {
   GoogleAuthCodePayload,
   GoogleAuthResponse,
   GoogleCompleteSignupPayload,
+  ForgotPasswordPayload,
+  ResetPasswordPayload,
 } from "./types";
 
 export async function signup(payload: SignupPayload): Promise<SignupResponse> {
@@ -52,6 +54,20 @@ export async function getProfile(): Promise<ProfileResponse> {
 
 export async function logout() {
   const response = await instance.post("/logout", {});
+  return response.data;
+}
+
+export async function forgotPassword(
+  payload: ForgotPasswordPayload
+): Promise<{ message: string }> {
+  const response = await instance.post<{ message: string }>("/forgot-password", payload);
+  return response.data;
+}
+
+export async function resetPassword(
+  payload: ResetPasswordPayload
+): Promise<{ message: string }> {
+  const response = await instance.post<{ message: string }>("/reset-password", payload);
   return response.data;
 }
 

@@ -41,6 +41,16 @@ const userSchema = new Schema(
             unique: true,
             sparse: true,
         },
+        resetPasswordTokenHash: {
+            type: String,
+            select: false,
+            index: true,
+            sparse: true,
+        },
+        resetPasswordExpiresAt: {
+            type: Date,
+            select: false,
+        },
     },
     {
         timestamps: true,

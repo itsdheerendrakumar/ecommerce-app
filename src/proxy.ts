@@ -81,7 +81,10 @@ export function proxy(request: NextRequest) {
   }
 
   // 3. Auth routes: If already logged in, redirect away to their respective portal
-  const isAuthRoute = pathname === "/login" || pathname === "/signup";
+  const isAuthRoute =
+    pathname === "/login" ||
+    pathname === "/signup" ||
+    pathname === "/forgot-password";
   if (isAuthRoute && payload) {
     if (role === "admin") {
       return NextResponse.redirect(new URL("/admin/dashboard", request.url));
