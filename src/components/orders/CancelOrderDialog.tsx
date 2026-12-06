@@ -73,8 +73,8 @@ export function CancelOrderDialog({
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-5">
-          <div className="p-3.5 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 flex items-start gap-2.5 text-xs text-amber-800 dark:text-amber-300">
-            <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
+          <div className="p-3.5 rounded-2xl bg-warning-soft border border-warning-border flex items-start gap-2.5 text-xs text-warning">
+            <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-warning" />
             <div className="space-y-1">
               <p className="font-semibold">{noticeTitle}</p>
               <p className="text-[11px] opacity-90 leading-relaxed">

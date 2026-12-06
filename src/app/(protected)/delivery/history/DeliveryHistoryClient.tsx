@@ -35,21 +35,18 @@ function getHistoryBadgeConfig(status: string) {
   if (status === "delivered") {
     return {
       label: "Delivered",
-      className:
-        "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-400 dark:border-emerald-800/60",
+      className: "bg-success-soft text-success border-success-border",
     };
   }
   if (status === "returned") {
     return {
       label: "Returned",
-      className:
-        "bg-orange-50 text-orange-700 border-orange-200 dark:bg-orange-950/40 dark:text-orange-400 dark:border-orange-800/60",
+      className: "bg-warning-soft text-warning border-warning-border",
     };
   }
   return {
     label: "Cancelled",
-    className:
-      "bg-red-50 text-red-700 border-red-200 dark:bg-red-950/40 dark:text-red-400 dark:border-red-800/60",
+    className: "bg-destructive-soft text-destructive border-destructive-border",
   };
 }
 
@@ -90,10 +87,10 @@ export default function DeliveryHistoryClient() {
 
   return (
     <div className="w-full max-w-5xl mx-auto space-y-6 pb-16 min-w-0">
-      <div className="border-b pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="border-b border-surface-outline pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">Delivery History</h1>
-          <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-primary">Delivery History</h1>
+          <p className="text-xs sm:text-sm text-medium mt-1">
             Completed drops, timestamps, and past assigned order records.
           </p>
         </div>
@@ -205,7 +202,7 @@ export default function DeliveryHistoryClient() {
                 <CardContent className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="space-y-1.5 min-w-0">
                     <div className="flex items-center gap-2.5 flex-wrap">
-                      <span className="font-mono font-black text-sm text-foreground">
+                      <span className="font-mono font-bold text-sm text-foreground">
                         {order.order_number}
                       </span>
                       <span
@@ -246,7 +243,7 @@ export default function DeliveryHistoryClient() {
                     {order.order_status === "delivered" && (
                       <div className="text-right">
                         <p className="text-[11px] text-muted-foreground">Drop Payout</p>
-                        <p className="text-sm font-black text-emerald-600 dark:text-emerald-400">
+                        <p className="text-sm font-bold text-savings">
                           +₹{DELIVERY_PAYOUT_PER_ORDER_INR}
                         </p>
                       </div>

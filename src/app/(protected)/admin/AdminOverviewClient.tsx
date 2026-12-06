@@ -58,15 +58,15 @@ export default function AdminOverviewClient() {
   return (
     <div className="w-full max-w-7xl mx-auto space-y-6 sm:space-y-8 pb-16 min-w-0">
       {/* Page Header */}
-      <div className="border-b pb-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div className="border-b border-surface-outline pb-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div className="min-w-0">
           <div className="flex items-center gap-2.5 flex-wrap">
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">Admin Overview</h1>
-            <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-primary/10 text-primary">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-primary">Admin Overview</h1>
+            <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-treatment-panel text-primary">
               Executive Console
             </span>
           </div>
-          <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+          <p className="text-xs sm:text-sm text-medium mt-1">
             Live revenue analytics, order fulfillment pipeline, inventory alerts, and fleet readiness.
             {overview?.generatedAt && (
               <span className="ml-2 text-xs text-muted-foreground/80 inline-block">

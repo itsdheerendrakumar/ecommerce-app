@@ -93,14 +93,14 @@ export default function Shop() {
   );
 
   return (
-    <div className="flex flex-col bg-background text-foreground w-full min-w-0">
+    <div className="flex flex-col bg-surface-base text-high w-full min-w-0">
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1 space-y-6 sm:space-y-8 min-w-0">
         {/* Banner */}
-        <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-r from-zinc-900 via-zinc-800 to-zinc-950 p-6 sm:p-8 md:p-12 text-white shadow-xl">
-          <div className="absolute top-0 right-0 w-72 sm:w-96 h-72 sm:h-96 bg-primary/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-br from-hero-surface to-hero-surface-deep p-6 sm:p-8 md:p-12 text-white shadow-[0_20px_50px_rgba(11,56,62,0.18)] border border-white/10">
+          <div className="hidden" />
           <div className="relative z-10 max-w-2xl space-y-2.5 sm:space-y-3">
-            <h1 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight">The Curated Collection</h1>
-            <p className="text-zinc-400 text-xs sm:text-sm md:text-base leading-relaxed">
+            <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-[-0.025em]">The Curated Collection</h1>
+            <p className="text-white/80 text-xs sm:text-sm md:text-base font-normal leading-relaxed">
               Discover precision-engineered electronics, timeless wearables, and ergonomic essentials designed for peak modern performance.
             </p>
           </div>
@@ -122,10 +122,10 @@ export default function Shop() {
                   key={cat}
                   type="button"
                   onClick={() => setActiveCategory(cat)}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 transition-all ${
+                  className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-all border ${
                     isActive
-                      ? "bg-primary text-primary-foreground shadow-sm"
-                      : "bg-muted/60 text-muted-foreground hover:bg-muted hover:text-foreground"
+                      ? "bg-primary text-primary-foreground border-primary shadow-xs"
+                      : "bg-surface-base text-high border-surface-outline hover:bg-surface-dim"
                   }`}
                 >
                   <span>{cat}</span>
@@ -222,7 +222,7 @@ export default function Shop() {
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.25, delay: (index % 8) * 0.04 }}
-                  className="group bg-card rounded-2xl overflow-hidden border border-border/80 hover:border-foreground/30 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col"
+                  className="group bg-surface-base rounded-2xl overflow-hidden border border-surface-outline hover:border-mint shadow-[0_2px_10px_rgba(11,56,62,0.04)] hover:shadow-[0_22px_48px_rgba(11,56,62,0.12)] transition-all duration-300 flex flex-col"
                 >
                   {/* Thumbnail */}
                   <div
@@ -236,11 +236,11 @@ export default function Shop() {
                     />
 
                     {product.status === "draft" ? (
-                      <span className="absolute top-3 left-3 bg-amber-500 text-white text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md shadow-xs">
+                      <span className="absolute top-3 left-3 bg-warning text-warning-foreground text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-xs">
                         Draft
                       </span>
                     ) : product.originalPrice ? (
-                      <span className="absolute top-3 left-3 bg-rose-600 text-white text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md shadow-xs">
+                      <span className="absolute top-3 left-3 bg-wishlist text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-xs">
                         Sale
                       </span>
                     ) : null}
@@ -253,8 +253,8 @@ export default function Shop() {
                       }}
                       className={`absolute top-3 right-3 p-2 rounded-full backdrop-blur-md transition-all shadow-xs ${
                         isWished
-                          ? "bg-rose-500 text-white"
-                          : "bg-background/80 text-muted-foreground hover:bg-background hover:text-foreground"
+                          ? "bg-wishlist text-white"
+                          : "bg-surface-base/90 text-medium hover:bg-surface-base hover:text-high"
                       }`}
                       title={isWished ? "Remove from wishlist" : "Add to wishlist"}
                     >
@@ -264,25 +264,25 @@ export default function Shop() {
 
                   {/* Body */}
                   <div className="p-4 flex flex-col flex-1">
-                    <span className="text-[10px] font-bold text-primary uppercase tracking-wider mb-1">
+                    <span className="text-[11px] font-semibold text-primary-hover uppercase tracking-wider mb-1">
                       {product.category}
                     </span>
 
                     <h3
-                      className="font-bold text-sm line-clamp-1 cursor-pointer hover:text-primary transition-colors mb-1"
+                      className="font-bold text-base text-high line-clamp-1 cursor-pointer hover:text-primary transition-colors mb-1"
                       onClick={() => router.push(`/product/${product.id}`)}
                     >
                       {product.name}
                     </h3>
 
-                    <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed mb-4">
+                    <p className="text-xs text-medium line-clamp-2 leading-relaxed mb-4">
                       {product.shortDescription}
                     </p>
 
                     {/* Price & Action */}
-                    <div className="flex items-baseline justify-between mt-auto pt-3 border-t">
+                    <div className="flex items-baseline justify-between mt-auto pt-3 border-t border-surface-outline/70">
                       <div className="flex items-baseline gap-1.5">
-                        <span className="font-extrabold text-base text-foreground">
+                        <span className="font-bold text-base text-primary">
                           ₹{product.price.toLocaleString("en-IN")}
                         </span>
                         {product.originalPrice && (

@@ -51,14 +51,14 @@ function CustomerStatusBadge({ isActive }: { isActive: boolean }) {
       className={cn(
         "inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full",
         isActive
-          ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+          ? "bg-success-soft text-success border border-success-border/60"
           : "bg-muted text-muted-foreground"
       )}
     >
       <span
         className={cn(
           "w-1.5 h-1.5 rounded-full",
-          isActive ? "bg-emerald-500" : "bg-muted-foreground/60"
+          isActive ? "bg-success" : "bg-disabled"
         )}
       />
       {isActive ? "Active" : "Inactive"}
@@ -241,7 +241,7 @@ export function CustomersTab() {
             return (
               <Card
                 key={customerId}
-                className="rounded-2xl border border-border/80 shadow-xs hover:border-zinc-300 dark:hover:border-zinc-700 transition-all overflow-hidden"
+                className="rounded-2xl border border-surface-outline shadow-xs hover:border-mint transition-all overflow-hidden"
               >
                 <CardContent className="p-5 space-y-4">
                   <div className="flex items-start justify-between gap-3">

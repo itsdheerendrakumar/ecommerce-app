@@ -58,7 +58,7 @@ export default function ProductDetails() {
   };
 
   return (
-    <div className="flex flex-col bg-background text-foreground w-full min-w-0">
+    <div className="flex flex-col bg-surface-base text-high w-full min-w-0">
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1 space-y-6 sm:space-y-8 min-w-0">
         <Button
           variant="ghost"
@@ -87,8 +87,8 @@ export default function ProductDetails() {
                 onClick={() => toggleWishlist(product.id)}
                 className={`absolute top-4 right-4 p-3 rounded-full backdrop-blur-md transition-all shadow-sm ${
                   isWished
-                    ? "bg-rose-500 text-white"
-                    : "bg-background/80 text-muted-foreground hover:bg-background hover:text-foreground"
+                    ? "bg-wishlist text-white"
+                    : "bg-surface-base/90 text-medium hover:bg-surface-base hover:text-high"
                 }`}
               >
                 <Heart className={`w-5 h-5 ${isWished ? "fill-current" : ""}`} />
@@ -118,24 +118,24 @@ export default function ProductDetails() {
           <div className="flex flex-col space-y-5 sm:space-y-6 min-w-0">
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                <span className="text-xs font-bold tracking-wider uppercase text-primary bg-primary/10 px-3 py-1 rounded-full">
+                <span className="text-xs font-semibold tracking-wider uppercase text-primary bg-treatment-panel px-3 py-1 rounded-full">
                   {product.category}
                 </span>
-                <div className="flex items-center text-amber-500 text-xs font-semibold">
+                <div className="flex items-center text-trust-green text-xs font-semibold">
                   <Star className="w-3.5 h-3.5 fill-current mr-1" />
                   {product.rating ?? 0} ({product.reviews?.length || 0} reviews)
                 </div>
               </div>
-              <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-foreground">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-[-0.02em] text-primary">
                 {product.name}
               </h1>
-              <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
+              <p className="text-medium text-sm sm:text-base leading-relaxed">
                 {product.shortDescription}
               </p>
             </div>
 
             <div className="flex flex-wrap items-baseline gap-3">
-              <span className="text-3xl sm:text-4xl font-black text-foreground">
+              <span className="text-3xl sm:text-4xl font-bold tracking-tight text-primary">
                 ₹{product.price.toLocaleString("en-IN")}
               </span>
               {product.originalPrice && (
@@ -146,23 +146,23 @@ export default function ProductDetails() {
             </div>
 
             {/* Value Props */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-5 sm:py-6 border-y text-sm">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-5 sm:py-6 border-y border-surface-outline text-sm">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-treatment-panel text-primary flex items-center justify-center shrink-0">
                   <Truck className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="font-semibold text-foreground">Free Shipping</p>
-                  <p className="text-xs text-muted-foreground">3-5 business days</p>
+                  <p className="font-semibold text-high">Free Shipping</p>
+                  <p className="text-xs text-medium">3-5 business days</p>
                 </div>
               </div>
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-treatment-panel text-primary flex items-center justify-center shrink-0">
                   <Shield className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="font-semibold text-foreground">Official Warranty</p>
-                  <p className="text-xs text-muted-foreground">2-Year full coverage</p>
+                  <p className="font-semibold text-high">Official Warranty</p>
+                  <p className="text-xs text-medium">2-Year full coverage</p>
                 </div>
               </div>
             </div>
@@ -189,7 +189,7 @@ export default function ProductDetails() {
 
               <Button
                 size="lg"
-                className="w-full sm:flex-1 h-12 rounded-full font-bold shadow-md shadow-primary/20"
+                className="w-full sm:flex-1 h-12 rounded-full font-semibold shadow-sm"
                 onClick={handleAddToCart}
               >
                 {added ? (

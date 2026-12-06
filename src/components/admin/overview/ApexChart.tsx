@@ -62,13 +62,13 @@ export function AdminApexChart({
   const isDark = useIsDarkMode();
 
   const mergedOptions: ApexOptions = useMemo(() => {
-    const labelColor = isDark ? "#a1a1aa" : "#71717a";
-    const gridColor = isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.06)";
+    const labelColor = isDark ? "#b6c4c3" : "#404948";
+    const gridColor = isDark ? "rgba(255,255,255,0.08)" : "rgba(11,56,62,0.07)";
 
     return {
       ...options,
       chart: {
-        fontFamily: "var(--font-sans), Poppins, sans-serif",
+        fontFamily: "var(--font-sans), Mulish, sans-serif",
         background: "transparent",
         foreColor: labelColor,
         toolbar: { show: false },
@@ -91,13 +91,13 @@ export function AdminApexChart({
       tooltip: {
         theme: isDark ? "dark" : "light",
         style: {
-          fontFamily: "var(--font-sans), Poppins, sans-serif",
+          fontFamily: "var(--font-sans), Mulish, sans-serif",
           fontSize: "12px",
         },
         ...options.tooltip,
       },
       legend: {
-        fontFamily: "var(--font-sans), Poppins, sans-serif",
+        fontFamily: "var(--font-sans), Mulish, sans-serif",
         fontSize: "12px",
         fontWeight: 600,
         labels: {

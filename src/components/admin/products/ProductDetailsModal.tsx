@@ -115,15 +115,15 @@ export function ProductDetailsModal({
         <DialogHeader className="space-y-2 border-b pb-4">
           <div className="flex flex-wrap items-center justify-between gap-3 pr-6">
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-bold text-primary uppercase tracking-wider bg-primary/10 px-2.5 py-1 rounded-full flex items-center gap-1">
+              <span className="text-[11px] font-semibold text-primary uppercase tracking-wider bg-treatment-panel px-2.5 py-1 rounded-full flex items-center gap-1">
                 <Tag className="w-3 h-3" />
                 {product.category}
               </span>
               <span
-                className={`text-[11px] font-bold px-2.5 py-1 rounded-full capitalize shadow-xs flex items-center gap-1 ${
+                className={`text-[11px] font-bold px-2.5 py-1 rounded-full capitalize shadow-xs flex items-center gap-1 border ${
                   isDraft
-                    ? "bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30"
-                    : "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30"
+                    ? "bg-warning-soft text-warning border-warning-border"
+                    : "bg-success-soft text-success border-success-border"
                 }`}
               >
                 {isDraft ? (
@@ -143,14 +143,14 @@ export function ProductDetailsModal({
             >
               <span>ID: {product._id.slice(-8)}</span>
               {copiedId ? (
-                <Check className="w-3 h-3 text-emerald-600" />
+                <Check className="w-3 h-3 text-success" />
               ) : (
                 <Copy className="w-3 h-3" />
               )}
             </button>
           </div>
 
-          <DialogTitle className="text-xl sm:text-2xl font-extrabold tracking-tight">
+          <DialogTitle className="text-xl sm:text-2xl font-bold tracking-tight text-primary">
             {product.name}
           </DialogTitle>
           {product.shortDescription && (
@@ -223,7 +223,7 @@ export function ProductDetailsModal({
                     Price
                   </span>
                   <div className="flex items-baseline gap-2.5">
-                    <span className="text-3xl font-black text-foreground">
+                    <span className="text-3xl font-bold text-primary">
                       ₹{product.price.toLocaleString("en-IN")}
                     </span>
                     {hasDiscount && (
@@ -231,7 +231,7 @@ export function ProductDetailsModal({
                         <span className="text-base text-muted-foreground line-through">
                           ₹{product.originalPrice!.toLocaleString("en-IN")}
                         </span>
-                        <span className="bg-rose-600/10 text-rose-600 dark:text-rose-400 text-xs font-bold px-2 py-0.5 rounded-full">
+                        <span className="bg-wishlist-soft text-wishlist text-xs font-bold px-2 py-0.5 rounded-full">
                           {discountPercent}% OFF
                         </span>
                       </>
@@ -255,10 +255,10 @@ export function ProductDetailsModal({
                     <span
                       className={`inline-block text-[10px] font-semibold mt-1 px-1.5 py-0.5 rounded ${
                         product.stock > 10
-                          ? "bg-emerald-500/15 text-emerald-600"
+                          ? "bg-success-soft text-success"
                           : product.stock > 0
-                          ? "bg-amber-500/15 text-amber-600"
-                          : "bg-rose-500/15 text-rose-600"
+                          ? "bg-warning-soft text-warning"
+                          : "bg-destructive-soft text-destructive"
                       }`}
                     >
                       {product.stock > 10
@@ -347,12 +347,12 @@ export function ProductDetailsModal({
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 border-t pt-5 mt-6">
           <div className="text-xs text-muted-foreground">
             {isDraft ? (
-              <span className="text-amber-600 dark:text-amber-400 font-medium flex items-center gap-1.5">
+              <span className="text-warning font-medium flex items-center gap-1.5">
                 <AlertCircle className="w-3.5 h-3.5" />
                 This product is currently in draft mode and not visible to public customers.
               </span>
             ) : (
-              <span className="text-emerald-600 dark:text-emerald-400 font-medium flex items-center gap-1.5">
+              <span className="text-success font-medium flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 This product is published and live on the storefront.
               </span>

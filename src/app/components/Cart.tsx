@@ -14,14 +14,14 @@ export default function Cart() {
   const total = cart.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
 
   return (
-    <div className="flex flex-col bg-background text-foreground w-full min-w-0">
+    <div className="flex flex-col bg-surface-base text-high w-full min-w-0">
       <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1 space-y-6 sm:space-y-8 min-w-0">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-surface-outline pb-4">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">Shopping Cart</h1>
-            <p className="text-xs sm:text-sm text-muted-foreground mt-1">Review your selected items and proceed to checkout.</p>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-primary">Shopping Cart</h1>
+            <p className="text-xs sm:text-sm text-medium mt-1">Review your selected items and proceed to checkout.</p>
           </div>
-          <span className="text-xs sm:text-sm font-semibold bg-muted px-3 py-1 rounded-full shrink-0">
+          <span className="text-xs sm:text-sm font-semibold bg-treatment-panel text-primary px-3 py-1 rounded-full shrink-0">
             {cart.length} {cart.length === 1 ? "item" : "items"}
           </span>
         </div>
@@ -89,7 +89,7 @@ export default function Cart() {
                       </div>
 
                       <div className="flex flex-row sm:flex-col items-center sm:items-end justify-between border-t sm:border-t-0 pt-3 sm:pt-0 sm:self-stretch gap-2">
-                        <p className="font-extrabold text-base sm:text-lg text-foreground">
+                        <p className="font-bold text-base sm:text-lg text-primary">
                           ₹{(item.product.price * item.quantity).toLocaleString("en-IN")}
                         </p>
                         <Button
@@ -117,18 +117,18 @@ export default function Cart() {
                     <span>Subtotal</span>
                     <span className="font-semibold text-foreground">₹{total.toLocaleString("en-IN")}</span>
                   </div>
-                  <div className="flex justify-between text-muted-foreground">
+                  <div className="flex justify-between text-medium">
                     <span>Estimated Shipping</span>
-                    <span className="font-semibold text-emerald-600">Free</span>
+                    <span className="font-semibold text-savings">Free</span>
                   </div>
-                  <div className="border-t pt-3.5 flex justify-between font-black text-xl">
+                  <div className="border-t border-surface-outline pt-3.5 flex justify-between font-bold text-xl">
                     <span>Total</span>
                     <span className="text-primary">₹{total.toLocaleString("en-IN")}</span>
                   </div>
                 </CardContent>
                 <CardFooter>
                   <Button
-                    className="w-full h-12 rounded-full font-bold shadow-md shadow-primary/20 text-base"
+                    className="w-full h-12 rounded-full font-semibold shadow-sm text-base"
                     onClick={() => router.push("/customer/checkout")}
                   >
                     Proceed to Checkout <ArrowRight className="w-4 h-4 ml-2" />

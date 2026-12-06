@@ -36,15 +36,15 @@ export function StoreHeader() {
         : "/customer/profile";
 
   return (
-    <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between gap-2 border-b bg-background/95 px-3 sm:px-4 backdrop-blur-md">
+    <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between gap-2 border-b border-surface-outline bg-surface-base/95 px-3 sm:px-4 backdrop-blur-md">
       <div className="flex items-center gap-2 sm:gap-3 min-w-0 shrink-0">
         <SidebarTrigger className="-ml-1" />
         <Link href="/" className="flex items-center gap-2 group">
-          <div className="w-7 h-7 rounded-lg bg-primary text-primary-foreground flex items-center justify-center font-extrabold text-sm shadow-xs group-hover:scale-105 transition-transform">
+          <div className="w-7 h-7 rounded-lg bg-primary text-primary-foreground flex items-center justify-center font-bold text-sm shadow-xs group-hover:scale-105 transition-transform">
             E
           </div>
-          <span className="font-extrabold text-base tracking-tight hidden sm:inline">
-            Ecommerce<span className="text-primary">.</span>
+          <span className="font-bold text-base tracking-[-0.02em] text-primary hidden sm:inline">
+            Ecommerce<span className="text-secondary-hover">.</span>
           </span>
         </Link>
       </div>
@@ -57,7 +57,7 @@ export function StoreHeader() {
               size="sm"
               variant="outline"
               title="Admin Portal"
-              className="h-8 rounded-full px-2.5 sm:px-3 text-xs font-semibold border-purple-300 text-purple-700 dark:text-purple-400 hover:bg-purple-50 dark:hover:bg-purple-950/40"
+              className="h-8 rounded-full px-2.5 sm:px-3 text-xs font-semibold border-mint text-primary bg-treatment-panel/60 hover:bg-treatment-panel"
             >
               <LayoutDashboard className="w-3.5 h-3.5 sm:mr-1" />
               <span className="hidden sm:inline">Admin</span>
@@ -72,7 +72,7 @@ export function StoreHeader() {
               size="sm"
               variant="outline"
               title="Courier Hub"
-              className="h-8 rounded-full px-2.5 sm:px-3 text-xs font-semibold border-emerald-300 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40"
+              className="h-8 rounded-full px-2.5 sm:px-3 text-xs font-semibold border-success-border text-success bg-success-soft/70 hover:bg-success-soft"
             >
               <Truck className="w-3.5 h-3.5 sm:mr-1" />
               <span className="hidden sm:inline">Courier Hub</span>
@@ -97,7 +97,7 @@ export function StoreHeader() {
               <span
                 className={cn(
                   "ml-1 rounded-full text-[10px] font-bold h-4 min-w-4 px-1 flex items-center justify-center",
-                  isWishlistActive ? "bg-white text-rose-600" : "bg-rose-500 text-white"
+                  isWishlistActive ? "bg-surface-base text-wishlist" : "bg-wishlist text-white"
                 )}
               >
                 {wishlistCount}
@@ -171,7 +171,7 @@ export function StoreHeader() {
             <Link href="/signup">
               <Button
                 size="sm"
-                className="rounded-full h-8 px-2.5 sm:px-3.5 text-[11px] sm:text-xs font-bold shadow-xs cursor-pointer"
+                className="rounded-full h-8 px-2.5 sm:px-3.5 text-[11px] sm:text-xs font-semibold shadow-xs cursor-pointer"
               >
                 <UserPlus className="w-3.5 h-3.5 hidden min-[400px]:inline sm:mr-1.5" />
                 <span>Sign Up</span>

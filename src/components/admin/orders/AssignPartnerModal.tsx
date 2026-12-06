@@ -104,7 +104,7 @@ export function AssignPartnerModal({
 
           {!isLoading && partners.length === 0 && (
             <div className="py-10 text-center space-y-2 text-muted-foreground border border-dashed rounded-2xl">
-              <AlertCircle className="w-6 h-6 mx-auto text-amber-500" />
+              <AlertCircle className="w-6 h-6 mx-auto text-warning" />
               <p className="text-xs font-semibold">No registered delivery partners found</p>
               <p className="text-[11px]">Add delivery partners under Admin ➔ Users section.</p>
             </div>
@@ -130,7 +130,7 @@ export function AssignPartnerModal({
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-9 h-9 rounded-xl bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300 font-bold flex items-center justify-center text-sm shrink-0">
+                      <div className="w-9 h-9 rounded-xl bg-dispatch-soft text-dispatch border border-dispatch-border font-bold flex items-center justify-center text-sm shrink-0">
                         {p.name?.slice(0, 1)?.toUpperCase() || "R"}
                       </div>
                       <div className="min-w-0 space-y-0.5">
@@ -179,7 +179,7 @@ export function AssignPartnerModal({
             Cancel
           </Button>
           <Button
-            className="rounded-xl h-10 px-5 text-xs font-bold shadow-md shadow-primary/20"
+            className="rounded-full h-10 px-5 text-xs font-semibold shadow-sm"
             disabled={!selectedPartnerId || assignMutation.isPending}
             onClick={handleAssign}
           >

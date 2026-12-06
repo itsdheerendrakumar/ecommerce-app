@@ -78,18 +78,18 @@ export function SignupForm() {
   };
 
   const getInputClasses = (hasError?: boolean, isPassword?: boolean) =>
-    `w-full h-11.5 pl-10 ${isPassword ? "pr-11" : "pr-3.5"} rounded-xl border bg-background text-sm text-foreground transition-all placeholder:text-muted-foreground/50 outline-none disabled:opacity-50 ${hasError
+    `w-full h-11.5 pl-10 ${isPassword ? "pr-11" : "pr-3.5"} rounded-xl border bg-surface-base text-sm text-high transition-all placeholder:text-low outline-none disabled:opacity-50 ${hasError
       ? "border-destructive focus:border-transparent focus:ring-2 focus:ring-destructive/60"
-      : "border-border/80 hover:border-zinc-400 dark:hover:border-zinc-600 focus:border-transparent focus:ring-2 focus:ring-primary/70"
+      : "border-border hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-secondary/40"
     }`;
 
   return (
     <div className="w-full space-y-5">
       <div className="space-y-1.5 text-left">
-        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-primary">
           Create an account
         </h1>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm text-medium">
           Enter your personal details to get started with Ecommerce
         </p>
       </div>
@@ -200,7 +200,7 @@ export function SignupForm() {
                   className={`h-11.5 px-3.5 gap-2.5 rounded-xl text-sm transition-all ${
                     errors.dob
                       ? "border-destructive focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-destructive/60"
-                      : "border-border/80 hover:border-zinc-400 dark:hover:border-zinc-600 focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-primary/70"
+                      : "border-border hover:border-primary/40 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-secondary/40"
                   }`}
                 />
               )}
@@ -300,7 +300,7 @@ export function SignupForm() {
           disabled={signupMutation.isPending}
           whileHover={{ scale: 1.01 }}
           whileTap={{ scale: 0.99 }}
-          className="w-full h-12 mt-2 rounded-xl bg-primary text-primary-foreground font-semibold text-sm shadow-lg shadow-primary/25 hover:bg-primary/90 hover:shadow-primary/35 transition-all flex items-center justify-center gap-2 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+          className="w-full h-12 mt-2 rounded-full bg-primary text-primary-foreground font-semibold text-sm shadow-sm hover:bg-primary-hover active:bg-primary-pressed transition-all flex items-center justify-center gap-2 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
         >
           {signupMutation.isPending ? (
             <>

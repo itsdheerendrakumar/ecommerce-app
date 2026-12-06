@@ -22,12 +22,12 @@ export function ProtectedHeader() {
   const portalHref = isAdminRoute ? "/admin" : isDeliveryRoute ? "/delivery" : "/";
 
   return (
-    <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between gap-2 border-b bg-background/95 px-3 sm:px-4 backdrop-blur-md">
+    <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between gap-2 border-b border-surface-outline bg-surface-base/95 px-3 sm:px-4 backdrop-blur-md">
       <div className="flex items-center gap-2.5 min-w-0">
         <SidebarTrigger className="-ml-1 shrink-0" />
         <Link
           href={portalHref}
-          className="text-xs sm:text-sm font-bold tracking-tight text-foreground truncate"
+          className="text-xs sm:text-sm font-bold tracking-tight text-primary truncate"
         >
           {portalLabel}
         </Link>

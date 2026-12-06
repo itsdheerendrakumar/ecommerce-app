@@ -180,8 +180,8 @@ export function ProfilePictureCard() {
               <h3 className="font-bold text-base truncate">
                 {user?.name || "User"}
               </h3>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-600 shrink-0">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-success-soft text-success border border-success-border/60 shrink-0">
+                <span className="w-1.5 h-1.5 rounded-full bg-success" />
                 Active
               </span>
             </div>
@@ -532,7 +532,7 @@ export function ChangePasswordCard() {
                 Use apps like Google Authenticator or 1Password for an added layer of login security.
               </p>
             </div>
-            <span className="px-2.5 py-1 text-[11px] font-bold rounded-full bg-emerald-500/10 text-emerald-600 shrink-0">
+            <span className="px-2.5 py-1 text-[11px] font-bold rounded-full bg-success-soft text-success border border-success-border/60 shrink-0">
               Enabled
             </span>
           </div>
@@ -581,14 +581,14 @@ export function ProfileSettings({ defaultTab = "personal", role: forcedRole }: P
 
   return (
     <div className="w-full max-w-5xl mx-auto space-y-6 sm:space-y-8 pb-16 min-w-0">
-      <div className="border-b pb-4">
+      <div className="border-b border-surface-outline pb-4">
         <div className="flex flex-wrap items-center gap-2.5">
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">{headerTitle}</h1>
-          <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-primary/10 text-primary">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-primary">{headerTitle}</h1>
+          <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-treatment-panel text-primary">
             {badgeText}
           </span>
         </div>
-        <p className="text-xs sm:text-sm text-muted-foreground mt-1">{headerSubtitle}</p>
+        <p className="text-xs sm:text-sm text-medium mt-1">{headerSubtitle}</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 lg:gap-8">
@@ -753,7 +753,7 @@ export function ProfileSettings({ defaultTab = "personal", role: forcedRole }: P
 
                   <div className="p-3.5 rounded-xl border bg-muted/20">
                     <p className="text-xs text-muted-foreground">Partner Verification</p>
-                    <p className="font-semibold text-emerald-600 mt-0.5 flex items-center gap-1.5">
+                    <p className="font-semibold text-success mt-0.5 flex items-center gap-1.5">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       {user?.deliveryPartner ? "Verified by Store Admin" : "Pending Onboarding"}
                     </p>

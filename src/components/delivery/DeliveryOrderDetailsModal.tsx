@@ -55,7 +55,7 @@ export function DeliveryOrderDetailsModal({
         <DialogHeader className="p-4 sm:p-6 pb-4 pr-10 border-b bg-muted/20">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="min-w-0">
-              <DialogTitle className="text-lg sm:text-xl font-black font-mono">
+              <DialogTitle className="text-lg sm:text-xl font-bold font-mono">
                 {order.order_number}
               </DialogTitle>
               <DialogDescription className="text-xs text-muted-foreground mt-1 flex items-center gap-1.5">
@@ -64,10 +64,10 @@ export function DeliveryOrderDetailsModal({
               </DialogDescription>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[11px] uppercase font-extrabold px-3 py-1 rounded-full bg-primary/10 text-primary border border-primary/20">
+              <span className="text-[11px] uppercase font-bold px-3 py-1 rounded-full bg-treatment-panel text-primary border border-mint">
                 {order.order_status.replace(/_/g, " ")}
               </span>
-              <span className="text-[11px] uppercase font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-400 inline-flex items-center gap-1">
+              <span className="text-[11px] uppercase font-bold px-3 py-1 rounded-full bg-success-soft text-success border border-success-border/60 inline-flex items-center gap-1">
                 <ShieldCheck className="w-3 h-3" /> Paid Online
               </span>
             </div>
@@ -92,7 +92,7 @@ export function DeliveryOrderDetailsModal({
               {customerPhone && (
                 <a
                   href={`tel:${customerPhone}`}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-400 dark:border-emerald-800/60 text-xs font-semibold hover:bg-emerald-100 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-success-soft text-success border border-success-border text-xs font-semibold hover:opacity-90 transition-colors"
                 >
                   <Phone className="w-3.5 h-3.5" /> Call {customerPhone}
                 </a>
@@ -101,7 +101,7 @@ export function DeliveryOrderDetailsModal({
                 href={mapsUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary/10 text-primary border border-primary/20 text-xs font-semibold hover:bg-primary/15 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-treatment-panel text-primary border border-mint text-xs font-semibold hover:opacity-90 transition-colors"
               >
                 <Navigation className="w-3.5 h-3.5" /> Open Directions
               </a>
@@ -109,11 +109,11 @@ export function DeliveryOrderDetailsModal({
           </div>
 
           {order.notes && (
-            <div className="p-3.5 rounded-2xl border border-amber-200 dark:border-amber-800/60 bg-amber-50/70 dark:bg-amber-950/30 flex items-start gap-2.5 text-xs">
-              <StickyNote className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+            <div className="p-3.5 rounded-2xl border border-warning-border bg-warning-soft flex items-start gap-2.5 text-xs">
+              <StickyNote className="w-4 h-4 text-warning shrink-0 mt-0.5" />
               <div>
-                <p className="font-bold text-amber-900 dark:text-amber-300">Delivery Instructions</p>
-                <p className="text-amber-800 dark:text-amber-200 mt-0.5">{order.notes}</p>
+                <p className="font-bold text-warning">Delivery Instructions</p>
+                <p className="text-warning/90 mt-0.5">{order.notes}</p>
               </div>
             </div>
           )}
@@ -160,10 +160,10 @@ export function DeliveryOrderDetailsModal({
 
           <div className="p-4 rounded-2xl bg-muted/40 border flex items-center justify-between text-sm">
             <div className="flex items-center gap-2 text-muted-foreground">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+              <CheckCircle2 className="w-4 h-4 text-success" />
               <span className="font-medium">Order Value (Prepaid)</span>
             </div>
-            <span className="font-black text-foreground">
+            <span className="font-bold text-primary">
               ₹{order.pricing.total_amount.toLocaleString("en-IN")}
             </span>
           </div>

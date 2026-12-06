@@ -88,10 +88,10 @@ export function GoogleCompleteProfileForm({
   };
 
   const getInputClasses = (hasError?: boolean) =>
-    `w-full h-11.5 pl-10 pr-3.5 rounded-xl border bg-background text-sm text-foreground transition-all placeholder:text-muted-foreground/50 outline-none disabled:opacity-50 ${
+    `w-full h-11.5 pl-10 pr-3.5 rounded-xl border bg-surface-base text-sm text-high transition-all placeholder:text-low outline-none disabled:opacity-50 ${
       hasError
         ? "border-destructive focus:border-transparent focus:ring-2 focus:ring-destructive/60"
-        : "border-border/80 hover:border-zinc-400 dark:hover:border-zinc-600 focus:border-transparent focus:ring-2 focus:ring-primary/70"
+        : "border-border hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-secondary/40"
     }`;
 
   const initials = getInitials(pending.profile.name || pending.profile.email);
@@ -113,17 +113,17 @@ export function GoogleCompleteProfileForm({
           <ArrowLeft className="size-3.5" />
           Back / Use a different account
         </button>
-        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-primary">
           Complete your profile
         </h1>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm text-medium">
           Your Google account is verified. Add your mobile number and date of
           birth to finish creating your Ecommerce account.
         </p>
       </div>
 
-      <div className="flex items-center gap-3.5 p-3.5 rounded-xl border border-emerald-500/25 bg-emerald-500/5">
-        <div className="relative size-11 rounded-full overflow-hidden bg-primary/10 text-primary flex items-center justify-center font-bold text-sm shrink-0 ring-2 ring-emerald-500/20">
+      <div className="flex items-center gap-3.5 p-3.5 rounded-2xl border border-success-border bg-success-soft/60">
+        <div className="relative size-11 rounded-full overflow-hidden bg-treatment-panel text-primary flex items-center justify-center font-bold text-sm shrink-0 ring-2 ring-success-border">
           {pending.profile.picture ? (
             <img
               src={pending.profile.picture}
@@ -139,7 +139,7 @@ export function GoogleCompleteProfileForm({
             <p className="text-sm font-semibold text-foreground truncate">
               {pending.profile.name || "Google Account"}
             </p>
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 shrink-0">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-success-soft text-success border border-success-border/60 shrink-0">
               <CheckCircle2 className="size-3" />
               Verified
             </span>
@@ -183,7 +183,7 @@ export function GoogleCompleteProfileForm({
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
             <Label htmlFor="google-signup-email">Email Address</Label>
-            <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
+            <span className="text-[11px] font-medium text-success">
               Google Verified
             </span>
           </div>
@@ -246,7 +246,7 @@ export function GoogleCompleteProfileForm({
                   className={`h-11.5 px-3.5 gap-2.5 rounded-xl text-sm transition-all ${
                     errors.dob
                       ? "border-destructive focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-destructive/60"
-                      : "border-border/80 hover:border-zinc-400 dark:hover:border-zinc-600 focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-primary/70"
+                      : "border-border hover:border-primary/40 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-secondary/40"
                   }`}
                 />
               )}
@@ -265,7 +265,7 @@ export function GoogleCompleteProfileForm({
           disabled={completeMutation.isPending}
           whileHover={{ scale: 1.01 }}
           whileTap={{ scale: 0.99 }}
-          className="w-full h-12 mt-2 rounded-xl bg-primary text-primary-foreground font-semibold text-sm shadow-lg shadow-primary/25 hover:bg-primary/90 hover:shadow-primary/35 transition-all flex items-center justify-center gap-2 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+          className="w-full h-12 mt-2 rounded-full bg-primary text-primary-foreground font-semibold text-sm shadow-sm hover:bg-primary-hover active:bg-primary-pressed transition-all flex items-center justify-center gap-2 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
         >
           {completeMutation.isPending ? (
             <>

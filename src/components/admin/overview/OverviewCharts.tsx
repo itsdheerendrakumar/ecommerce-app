@@ -20,12 +20,12 @@ interface OverviewChartsProps {
 }
 
 const CATEGORY_COLORS = [
-  "#4f46e5",
-  "#10b981",
-  "#0ea5e9",
-  "#8b5cf6",
-  "#f59e0b",
-  "#f43f5e",
+  "#0b383e",
+  "#008329",
+  "#0069a4",
+  "#72c2dc",
+  "#095458",
+  "#b45309",
 ];
 
 function ChartSkeletonCard({
@@ -89,7 +89,7 @@ export function OverviewCharts({ data, isLoading }: OverviewChartsProps) {
         type: "line",
         stacked: false,
       },
-      colors: ["#4f46e5", "#10b981"],
+      colors: ["#0b383e", "#008329"],
       stroke: {
         width: [3, 0],
         curve: "smooth",
@@ -212,7 +212,7 @@ export function OverviewCharts({ data, isLoading }: OverviewChartsProps) {
         type: "donut",
       },
       labels,
-      colors: ["#4f46e5", "#f59e0b"],
+      colors: ["#0b383e", "#72c2dc"],
       stroke: { width: 2 },
       dataLabels: {
         enabled: true,
@@ -286,7 +286,7 @@ export function OverviewCharts({ data, isLoading }: OverviewChartsProps) {
         },
       },
       colors: statusItems.map(
-        (s) => ORDER_STATUS_STYLE_MAP[s.status]?.chartColor || "#6366f1"
+        (s) => ORDER_STATUS_STYLE_MAP[s.status]?.chartColor || "#0b383e"
       ),
       plotOptions: {
         bar: {
@@ -505,23 +505,23 @@ export function OverviewCharts({ data, isLoading }: OverviewChartsProps) {
           )}
 
           <div className="grid grid-cols-3 gap-2 pt-2 border-t text-center">
-            <div className="rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 p-2 border border-emerald-200/60 dark:border-emerald-800/40 min-w-0">
-              <p className="text-[10px] font-bold uppercase text-emerald-700 dark:text-emerald-400 truncate">
+            <div className="rounded-xl bg-success-soft p-2 border border-success-border min-w-0">
+              <p className="text-[10px] font-bold uppercase text-success truncate">
                 Succeeded
               </p>
-              <p className="text-sm font-black text-foreground">{tx.succeeded}</p>
+              <p className="text-sm font-bold text-foreground">{tx.succeeded}</p>
             </div>
-            <div className="rounded-xl bg-amber-50/70 dark:bg-amber-950/30 p-2 border border-amber-200/60 dark:border-amber-800/40 min-w-0">
-              <p className="text-[10px] font-bold uppercase text-amber-700 dark:text-amber-400 truncate">
+            <div className="rounded-xl bg-warning-soft p-2 border border-warning-border min-w-0">
+              <p className="text-[10px] font-bold uppercase text-warning truncate">
                 Pending
               </p>
-              <p className="text-sm font-black text-foreground">{tx.pending}</p>
+              <p className="text-sm font-bold text-foreground">{tx.pending}</p>
             </div>
-            <div className="rounded-xl bg-red-50/70 dark:bg-red-950/30 p-2 border border-red-200/60 dark:border-red-800/40 min-w-0">
-              <p className="text-[10px] font-bold uppercase text-red-700 dark:text-red-400 truncate">
+            <div className="rounded-xl bg-destructive-soft p-2 border border-destructive-border min-w-0">
+              <p className="text-[10px] font-bold uppercase text-destructive truncate">
                 Failed
               </p>
-              <p className="text-sm font-black text-foreground">{tx.failed}</p>
+              <p className="text-sm font-bold text-foreground">{tx.failed}</p>
             </div>
           </div>
         </CardContent>

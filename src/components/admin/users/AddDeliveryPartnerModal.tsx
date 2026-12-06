@@ -133,7 +133,7 @@ export function AddDeliveryPartnerModal({
                 className={`w-full h-10 pl-9 pr-3 rounded-lg border bg-background text-sm text-foreground transition-all placeholder:text-muted-foreground/60 outline-none ${
                   errors.name
                     ? "border-destructive focus:ring-2 focus:ring-destructive/30"
-                    : "border-border hover:border-zinc-400 focus:border-primary focus:ring-2 focus:ring-primary/20"
+                    : "border-border hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-secondary/40"
                 }`}
               />
             </div>
@@ -158,7 +158,7 @@ export function AddDeliveryPartnerModal({
                   className={`w-full h-10 pl-9 pr-3 rounded-lg border bg-background text-sm text-foreground transition-all placeholder:text-muted-foreground/60 outline-none ${
                     errors.email
                       ? "border-destructive focus:ring-2 focus:ring-destructive/30"
-                      : "border-border hover:border-zinc-400 focus:border-primary focus:ring-2 focus:ring-primary/20"
+                      : "border-border hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-secondary/40"
                   }`}
                 />
               </div>
@@ -182,7 +182,7 @@ export function AddDeliveryPartnerModal({
                   className={`w-full h-10 pl-9 pr-3 rounded-lg border bg-background text-sm text-foreground transition-all placeholder:text-muted-foreground/60 outline-none ${
                     errors.phone
                       ? "border-destructive focus:ring-2 focus:ring-destructive/30"
-                      : "border-border hover:border-zinc-400 focus:border-primary focus:ring-2 focus:ring-primary/20"
+                      : "border-border hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-secondary/40"
                   }`}
                 />
               </div>
@@ -214,7 +214,7 @@ export function AddDeliveryPartnerModal({
                     className={`h-10 px-3 gap-2 rounded-lg text-sm transition-all ${
                       errors.dob
                         ? "border-destructive focus-visible:ring-2 focus-visible:ring-destructive/30"
-                        : "border-border hover:border-zinc-400 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20"
+                        : "border-border hover:border-primary/40 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-secondary/40"
                     }`}
                   />
                 )}
@@ -241,7 +241,7 @@ export function AddDeliveryPartnerModal({
                   className={`w-full h-10 pl-9 pr-3 rounded-lg border bg-background text-sm text-foreground transition-all placeholder:text-muted-foreground/60 outline-none ${
                     errors.address
                       ? "border-destructive focus:ring-2 focus:ring-destructive/30"
-                      : "border-border hover:border-zinc-400 focus:border-primary focus:ring-2 focus:ring-primary/20"
+                      : "border-border hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-secondary/40"
                   }`}
                 />
               </div>
@@ -266,7 +266,7 @@ export function AddDeliveryPartnerModal({
                     className={`w-full h-10 pl-9 pr-3 rounded-lg border bg-background text-sm text-foreground transition-all placeholder:text-muted-foreground/60 outline-none ${
                       errors.city
                         ? "border-destructive focus:ring-2 focus:ring-destructive/30"
-                        : "border-border hover:border-zinc-400 focus:border-primary focus:ring-2 focus:ring-primary/20"
+                        : "border-border hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-secondary/40"
                     }`}
                   />
                 </div>
@@ -290,7 +290,7 @@ export function AddDeliveryPartnerModal({
                     className={`w-full h-10 px-3 rounded-lg border bg-background text-sm text-foreground transition-all placeholder:text-muted-foreground/60 outline-none ${
                       errors.pin_code
                         ? "border-destructive focus:ring-2 focus:ring-destructive/30"
-                        : "border-border hover:border-zinc-400 focus:border-primary focus:ring-2 focus:ring-primary/20"
+                        : "border-border hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-secondary/40"
                     }`}
                   />
                 </div>
@@ -317,7 +317,7 @@ export function AddDeliveryPartnerModal({
                   className={`w-full h-10 pl-9 pr-3 rounded-lg border bg-background text-sm text-foreground transition-all placeholder:text-muted-foreground/60 outline-none ${
                     errors.vehicle_name
                       ? "border-destructive focus:ring-2 focus:ring-destructive/30"
-                      : "border-border hover:border-zinc-400 focus:border-primary focus:ring-2 focus:ring-primary/20"
+                      : "border-border hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-secondary/40"
                   }`}
                 />
               </div>
@@ -340,7 +340,7 @@ export function AddDeliveryPartnerModal({
                   className={`w-full h-10 px-3 rounded-lg border bg-background text-sm text-foreground transition-all placeholder:text-muted-foreground/60 outline-none ${
                     errors.vehicle_number
                       ? "border-destructive focus:ring-2 focus:ring-destructive/30"
-                      : "border-border hover:border-zinc-400 focus:border-primary focus:ring-2 focus:ring-primary/20"
+                      : "border-border hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-secondary/40"
                   }`}
                 />
               </div>
@@ -367,7 +367,7 @@ export function AddDeliveryPartnerModal({
                   className={`w-full h-10 pl-9 pr-3 rounded-lg border bg-background text-sm text-foreground transition-all placeholder:text-muted-foreground/60 outline-none ${
                     errors.aadhar_number
                       ? "border-destructive focus:ring-2 focus:ring-destructive/30"
-                      : "border-border hover:border-zinc-400 focus:border-primary focus:ring-2 focus:ring-primary/20"
+                      : "border-border hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-secondary/40"
                   }`}
                 />
               </div>
@@ -391,7 +391,7 @@ export function AddDeliveryPartnerModal({
                   className={`w-full h-10 pl-9 pr-3 rounded-lg border bg-background text-sm text-foreground transition-all placeholder:text-muted-foreground/60 outline-none ${
                     errors.license_number
                       ? "border-destructive focus:ring-2 focus:ring-destructive/30"
-                      : "border-border hover:border-zinc-400 focus:border-primary focus:ring-2 focus:ring-primary/20"
+                      : "border-border hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-secondary/40"
                   }`}
                 />
               </div>
@@ -417,7 +417,7 @@ export function AddDeliveryPartnerModal({
                   className={`w-full h-10 pl-9 pr-3 rounded-lg border bg-background text-sm text-foreground transition-all placeholder:text-muted-foreground/60 outline-none ${
                     errors.bank_name
                       ? "border-destructive focus:ring-2 focus:ring-destructive/30"
-                      : "border-border hover:border-zinc-400 focus:border-primary focus:ring-2 focus:ring-primary/20"
+                      : "border-border hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-secondary/40"
                   }`}
                 />
               </div>
@@ -442,7 +442,7 @@ export function AddDeliveryPartnerModal({
                   className={`w-full h-10 pl-9 pr-3 rounded-lg border bg-background text-sm uppercase text-foreground transition-all placeholder:text-muted-foreground/60 outline-none ${
                     errors.ifsc_code
                       ? "border-destructive focus:ring-2 focus:ring-destructive/30"
-                      : "border-border hover:border-zinc-400 focus:border-primary focus:ring-2 focus:ring-primary/20"
+                      : "border-border hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-secondary/40"
                   }`}
                 />
               </div>
@@ -468,7 +468,7 @@ export function AddDeliveryPartnerModal({
                 className={`w-full h-10 pl-9 pr-3 rounded-lg border bg-background text-sm text-foreground transition-all placeholder:text-muted-foreground/60 outline-none ${
                   errors.account_number
                     ? "border-destructive focus:ring-2 focus:ring-destructive/30"
-                    : "border-border hover:border-zinc-400 focus:border-primary focus:ring-2 focus:ring-primary/20"
+                    : "border-border hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-secondary/40"
                 }`}
               />
             </div>
@@ -482,7 +482,7 @@ export function AddDeliveryPartnerModal({
 
           <div className="p-3.5 rounded-xl border border-dashed border-border/80 bg-muted/20 space-y-3">
             <div className="flex items-center gap-2">
-              <HeartPulse className="w-4 h-4 text-rose-500" />
+              <HeartPulse className="w-4 h-4 text-wishlist" />
               <span className="text-xs font-bold text-foreground">
                 Emergency Contact (On-Road Safety)
               </span>
@@ -499,7 +499,7 @@ export function AddDeliveryPartnerModal({
                   className={`w-full h-9 px-3 rounded-lg border bg-background text-xs text-foreground transition-all placeholder:text-muted-foreground/60 outline-none ${
                     errors.emergency_contact_name
                       ? "border-destructive focus:ring-2 focus:ring-destructive/30"
-                      : "border-border hover:border-zinc-400 focus:border-primary focus:ring-2 focus:ring-primary/20"
+                      : "border-border hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-secondary/40"
                   }`}
                 />
                 {errors.emergency_contact_name && (
@@ -520,7 +520,7 @@ export function AddDeliveryPartnerModal({
                   className={`w-full h-9 px-3 rounded-lg border bg-background text-xs text-foreground transition-all placeholder:text-muted-foreground/60 outline-none ${
                     errors.emergency_contact_phone
                       ? "border-destructive focus:ring-2 focus:ring-destructive/30"
-                      : "border-border hover:border-zinc-400 focus:border-primary focus:ring-2 focus:ring-primary/20"
+                      : "border-border hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-secondary/40"
                   }`}
                 />
                 {errors.emergency_contact_phone && (

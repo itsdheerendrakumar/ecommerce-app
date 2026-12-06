@@ -28,11 +28,11 @@ export function PasswordStrengthMeter({ password }: PasswordStrengthMeterProps) 
         <span
           className={`font-semibold ${
             strength.score <= 1
-              ? "text-red-500"
+              ? "text-destructive"
               : strength.score === 2
-              ? "text-amber-500"
+              ? "text-warning"
               : strength.score === 3
-              ? "text-emerald-500"
+              ? "text-success"
               : "text-primary"
           }`}
         >
@@ -57,14 +57,14 @@ export function PasswordStrengthMeter({ password }: PasswordStrengthMeterProps) 
           <div
             key={idx}
             className={`flex items-center gap-1.5 text-[11px] transition-colors ${
-              req.met ? "text-emerald-600 dark:text-emerald-400 font-medium" : "text-muted-foreground/80"
+              req.met ? "text-success font-medium" : "text-low"
             }`}
           >
             <div
               className={`size-3.5 rounded-full flex items-center justify-center shrink-0 ${
                 req.met
-                  ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
-                  : "bg-muted text-muted-foreground/60"
+                  ? "bg-success-soft text-success"
+                  : "bg-muted text-low"
               }`}
             >
               {req.met ? <Check className="size-2.5 stroke-[3]" /> : <X className="size-2.5" />}

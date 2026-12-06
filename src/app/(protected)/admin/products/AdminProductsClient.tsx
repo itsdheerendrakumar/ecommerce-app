@@ -135,10 +135,10 @@ export default function AdminProductsClient() {
 
   return (
     <div className="w-full max-w-6xl mx-auto space-y-6 sm:space-y-8 pb-16 min-w-0">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-surface-outline pb-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">Product Catalog</h1>
-          <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-primary">Product Catalog</h1>
+          <p className="text-xs sm:text-sm text-medium mt-1">
             Production workflow with drafts, direct Cloudinary uploads, and CDN distribution.
           </p>
         </div>
@@ -294,10 +294,10 @@ export default function AdminProductsClient() {
                     )}
                     <div className="absolute top-2.5 right-2.5">
                       <span
-                        className={`text-[10px] font-bold px-2 py-0.5 rounded-full capitalize shadow-xs ${
+                        className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full capitalize shadow-xs ${
                           isDraft
-                            ? "bg-amber-500/90 text-white backdrop-blur-xs"
-                            : "bg-emerald-500/90 text-white backdrop-blur-xs"
+                            ? "bg-warning text-warning-foreground backdrop-blur-xs"
+                            : "bg-success text-success-foreground backdrop-blur-xs"
                         }`}
                       >
                         {product.status}
@@ -305,12 +305,12 @@ export default function AdminProductsClient() {
                     </div>
                   </div>
                   <CardContent className="p-5 space-y-2">
-                    <span className="text-[10px] font-bold text-primary uppercase">{product.category}</span>
-                    <h3 className="font-bold text-base truncate" title={product.name}>
+                    <span className="text-[11px] font-semibold text-primary-hover uppercase tracking-wider">{product.category}</span>
+                    <h3 className="font-bold text-base text-high truncate" title={product.name}>
                       {product.name}
                     </h3>
                     <div className="flex items-baseline gap-2">
-                      <p className="text-lg font-black text-foreground">₹{product.price.toLocaleString("en-IN")}</p>
+                      <p className="text-lg font-bold text-primary">₹{product.price.toLocaleString("en-IN")}</p>
                       {product.originalPrice && (
                         <p className="text-xs text-muted-foreground line-through">
                           ₹{product.originalPrice.toLocaleString("en-IN")}
@@ -326,7 +326,7 @@ export default function AdminProductsClient() {
 
                 {isDraft && (
                   <div className="p-3 bg-muted/30 border-t flex items-center justify-between">
-                    <span className="text-[11px] text-amber-600 font-medium flex items-center gap-1">
+                    <span className="text-[11px] text-warning font-medium flex items-center gap-1">
                       <Sparkles className="w-3.5 h-3.5" /> Ready to publish
                     </span>
                     <Button

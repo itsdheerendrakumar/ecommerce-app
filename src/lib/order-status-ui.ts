@@ -4,37 +4,32 @@ export const PAYMENT_STATUS_BADGE_MAP: Record<
 > = {
   paid: {
     label: "PAID",
-    badgeClass:
-      "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-400",
+    badgeClass: "bg-success-soft text-success border border-success-border/60",
   },
   pending: {
     label: "PENDING",
-    badgeClass:
-      "bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-400",
+    badgeClass: "bg-warning-soft text-warning border border-warning-border/60",
   },
   failed: {
     label: "FAILED",
-    badgeClass: "bg-red-100 text-red-800 dark:bg-red-950/60 dark:text-red-400",
+    badgeClass:
+      "bg-destructive-soft text-destructive border border-destructive-border/60",
   },
   refund_pending: {
     label: "REFUND PENDING",
-    badgeClass:
-      "bg-sky-100 text-sky-800 dark:bg-sky-950/60 dark:text-sky-400",
+    badgeClass: "bg-info-soft text-info border border-info-border/60",
   },
   refunded: {
     label: "REFUNDED",
-    badgeClass:
-      "bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-400",
+    badgeClass: "bg-treatment-panel text-primary border border-mint",
   },
   partially_refunded: {
     label: "PARTIALLY REFUNDED",
-    badgeClass:
-      "bg-indigo-100 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-400",
+    badgeClass: "bg-dispatch-soft text-dispatch border border-dispatch-border",
   },
   cancelled: {
     label: "VOIDED",
-    badgeClass:
-      "bg-muted text-muted-foreground border border-border",
+    badgeClass: "bg-muted text-muted-foreground border border-border",
   },
 };
 
@@ -48,18 +43,16 @@ export const REFUND_STATUS_BADGE_MAP: Record<
   },
   pending: {
     label: "Refund Processing",
-    badgeClass:
-      "bg-sky-100 text-sky-800 dark:bg-sky-950/60 dark:text-sky-400 border border-sky-200 dark:border-sky-800/60",
+    badgeClass: "bg-info-soft text-info border border-info-border",
   },
   succeeded: {
     label: "Refund Completed",
-    badgeClass:
-      "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60",
+    badgeClass: "bg-success-soft text-success border border-success-border",
   },
   failed: {
     label: "Refund Failed",
     badgeClass:
-      "bg-red-100 text-red-800 dark:bg-red-950/60 dark:text-red-400 border border-red-200 dark:border-red-800/60",
+      "bg-destructive-soft text-destructive border border-destructive-border",
   },
 };
 

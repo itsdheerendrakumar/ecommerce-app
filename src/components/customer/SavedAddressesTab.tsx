@@ -226,7 +226,7 @@ export function SavedAddressesTab() {
                         {typeMeta.label}
                       </span>
                       {addr.is_default && (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-success-soft text-success border border-success-border/60">
                           <CheckCircle2 className="w-3 h-3" /> Default
                         </span>
                       )}

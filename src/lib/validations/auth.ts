@@ -44,16 +44,16 @@ export function evaluatePasswordStrength(password: string): PasswordStrengthResu
   }
 
   const levels: Record<number, { label: PasswordStrengthResult["label"]; color: string }> = {
-    1: { label: "Weak", color: "bg-red-500" },
-    2: { label: "Medium", color: "bg-amber-500" },
-    3: { label: "Strong", color: "bg-emerald-500" },
+    1: { label: "Weak", color: "bg-destructive" },
+    2: { label: "Medium", color: "bg-warning" },
+    3: { label: "Strong", color: "bg-success" },
     4: { label: "Very Strong", color: "bg-primary" },
   };
 
   return {
     score,
     label: levels[score]?.label || "Weak",
-    color: levels[score]?.color || "bg-red-500",
+    color: levels[score]?.color || "bg-destructive",
     checks,
   };
 }

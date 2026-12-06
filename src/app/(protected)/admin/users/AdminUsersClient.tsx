@@ -11,14 +11,14 @@ function AdminUsersContent() {
 
   return (
     <div className="w-full max-w-6xl mx-auto space-y-6 pb-20 min-w-0">
-      <div className="border-b pb-5">
+      <div className="border-b border-surface-outline pb-5">
         <div className="flex flex-wrap items-center gap-2">
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">User Directory</h1>
-          <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-primary/10 text-primary">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-primary">User Directory</h1>
+          <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-treatment-panel text-primary">
             Management
           </span>
         </div>
-        <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+        <p className="text-xs sm:text-sm text-medium mt-1">
           Manage your registered customer accounts and on-demand delivery fleet.
         </p>
       </div>

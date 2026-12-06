@@ -199,7 +199,7 @@ export function OrderDetailsModal({
         <DialogHeader className="p-4 sm:p-6 pb-4 pr-10 border-b bg-muted/20">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="min-w-0">
-              <DialogTitle className="text-lg sm:text-xl font-black font-mono flex items-center gap-2">
+              <DialogTitle className="text-lg sm:text-xl font-bold font-mono flex items-center gap-2">
                 {order && order.order_number}
                 {!order && (
                   <span className="inline-block h-6 w-36 animate-pulse rounded-md bg-muted" />
@@ -214,11 +214,11 @@ export function OrderDetailsModal({
             </div>
             {order && (
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs uppercase font-extrabold px-3 py-1 rounded-full bg-primary/10 text-primary border border-primary/20">
+                <span className="text-xs uppercase font-bold px-3 py-1 rounded-full bg-treatment-panel text-primary border border-mint">
                   {order.order_status.replace(/_/g, " ")}
                 </span>
                 <span
-                  className={`text-xs uppercase font-extrabold px-3 py-1 rounded-full ${
+                  className={`text-xs uppercase font-bold px-3 py-1 rounded-full ${
                     getPaymentBadgeConfig(order.payment_status).badgeClass
                   }`}
                 >
@@ -258,7 +258,7 @@ export function OrderDetailsModal({
 
               <div className="p-4 rounded-2xl border bg-card space-y-2">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                  <CreditCard className="w-3.5 h-3.5 text-emerald-600" /> Payment & Billing
+                  <CreditCard className="w-3.5 h-3.5 text-success" /> Payment & Billing
                 </h4>
                 <p className="text-xs text-muted-foreground">
                   Customer Email: <span className="font-semibold text-foreground">{order.customer_email}</span>
@@ -284,7 +284,7 @@ export function OrderDetailsModal({
                       onClick={() => copyToClipboard(order.stripe_payment_intent_id!, "pi")}
                       className="p-1 hover:bg-muted rounded text-muted-foreground"
                     >
-                      {copiedKey === "pi" && <Check className="w-3.5 h-3.5 text-emerald-600" />}
+                      {copiedKey === "pi" && <Check className="w-3.5 h-3.5 text-success" />}
                       {copiedKey !== "pi" && <Copy className="w-3.5 h-3.5" />}
                     </button>
                     {order.payment?.receipt_url && (
@@ -305,7 +305,7 @@ export function OrderDetailsModal({
             {order.delivery_partner_id && typeof order.delivery_partner_id === "object" && (
               <div className="p-4 rounded-2xl border bg-muted/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300 flex items-center justify-center font-bold">
+                  <div className="w-10 h-10 rounded-xl bg-dispatch-soft text-dispatch border border-dispatch-border flex items-center justify-center font-bold">
                     <Truck className="w-5 h-5" />
                   </div>
                   <div>
@@ -338,7 +338,7 @@ export function OrderDetailsModal({
             {(!order.delivery_partner_id || typeof order.delivery_partner_id !== "object") && (
               <div className="p-3.5 rounded-2xl border border-dashed text-xs text-muted-foreground flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-muted/10">
                 <div className="flex items-center gap-2">
-                  <AlertTriangle className="w-4 h-4 text-amber-500 shrink-0" />
+                  <AlertTriangle className="w-4 h-4 text-warning shrink-0" />
                   <span>No delivery partner assigned to this order yet.</span>
                 </div>
                 {!["out_for_delivery", "delivered", "cancelled", "returned"].includes(
@@ -348,10 +348,10 @@ export function OrderDetailsModal({
                     <Button
                       size="sm"
                       variant="outline"
-                      className="rounded-xl h-8 text-xs font-semibold text-amber-700 border-amber-300 dark:text-amber-300 dark:border-amber-800"
+                      className="rounded-xl h-8 text-xs font-semibold text-warning border-warning-border bg-warning-soft/50"
                       onClick={() => onAssignPartner(order)}
                     >
-                      <Truck className="w-3.5 h-3.5 mr-1 text-amber-600" /> Assign Rider
+                      <Truck className="w-3.5 h-3.5 mr-1 text-warning" /> Assign Rider
                     </Button>
                   )}
               </div>
@@ -387,7 +387,7 @@ export function OrderDetailsModal({
                             {item.quantity <= 1 && "unit"}
                           </p>
                         </div>
-                        <p className="font-black text-base sm:text-lg text-foreground shrink-0">
+                        <p className="font-bold text-base sm:text-lg text-foreground shrink-0">
                           ₹{item.total_price.toLocaleString("en-IN")}
                         </p>
                       </div>
@@ -457,12 +457,12 @@ export function OrderDetailsModal({
                 </span>
               </div>
               {order.pricing.discount > 0 && (
-                <div className="flex justify-between text-emerald-600 font-medium">
+                <div className="flex justify-between text-savings font-medium">
                   <span>Discounts Applied</span>
                   <span>-₹{order.pricing.discount.toLocaleString("en-IN")}</span>
                 </div>
               )}
-              <div className="border-t pt-2 flex justify-between text-base font-black text-foreground">
+              <div className="border-t pt-2 flex justify-between text-base font-bold text-foreground">
                 <span>Grand Total</span>
                 <span className="text-primary">₹{order.pricing.total_amount.toLocaleString("en-IN")}</span>
               </div>
@@ -493,7 +493,7 @@ export function OrderDetailsModal({
                       Stripe Refunds & Adjustments
                     </h4>
                     <span
-                      className={`text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full ${
+                      className={`text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full ${
                         getRefundBadgeConfig(order.refund_status).badgeClass
                       }`}
                     >
@@ -539,13 +539,13 @@ export function OrderDetailsModal({
                 <div className="grid grid-cols-1 min-[420px]:grid-cols-3 gap-2 pt-1 text-center">
                   <div className="rounded-xl bg-muted/40 p-2.5 border">
                     <p className="text-[10px] uppercase font-bold text-muted-foreground">Paid</p>
-                    <p className="text-sm font-black text-foreground">
+                    <p className="text-sm font-bold text-foreground">
                       {formatInrAmount(totalPaid)}
                     </p>
                   </div>
                   <div className="rounded-xl bg-muted/40 p-2.5 border">
                     <p className="text-[10px] uppercase font-bold text-muted-foreground">Refunded</p>
-                    <p className="text-sm font-black text-blue-600 dark:text-blue-400">
+                    <p className="text-sm font-bold text-info">
                       {formatInrAmount(effectiveRefunded)}
                     </p>
                   </div>
@@ -553,7 +553,7 @@ export function OrderDetailsModal({
                     <p className="text-[10px] uppercase font-bold text-muted-foreground">
                       Refundable
                     </p>
-                    <p className="text-sm font-black text-foreground">
+                    <p className="text-sm font-bold text-foreground">
                       {formatInrAmount(remainingRefundable)}
                     </p>
                   </div>
@@ -698,7 +698,7 @@ export function OrderDetailsModal({
                                 className="p-0.5 hover:bg-muted rounded text-muted-foreground"
                               >
                                 {copiedKey === r.stripe_refund_id ? (
-                                  <Check className="w-3 h-3 text-emerald-600" />
+                                  <Check className="w-3 h-3 text-success" />
                                 ) : (
                                   <Copy className="w-3 h-3" />
                                 )}
@@ -724,7 +724,7 @@ export function OrderDetailsModal({
                             )}
                           </div>
                           <div className="sm:text-right shrink-0">
-                            <p className="font-black text-sm text-foreground">
+                            <p className="font-bold text-sm text-foreground">
                               {formatInrAmount(r.amount)}
                             </p>
                             <p className="text-[10px] text-muted-foreground">

@@ -25,51 +25,43 @@ export const ORDER_STATUS_STYLE_MAP: Record<
 > = {
   pending: {
     label: "Pending",
-    badgeClass:
-      "bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-400 border-amber-200 dark:border-amber-800/60",
-    chartColor: "#f59e0b",
+    badgeClass: "bg-warning-soft text-warning border-warning-border",
+    chartColor: "#b45309",
   },
   confirmed: {
     label: "Confirmed",
-    badgeClass:
-      "bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-400 border-blue-200 dark:border-blue-800/60",
-    chartColor: "#3b82f6",
+    badgeClass: "bg-info-soft text-info border-info-border",
+    chartColor: "#0069a4",
   },
   processing: {
     label: "Processing",
-    badgeClass:
-      "bg-indigo-100 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-400 border-indigo-200 dark:border-indigo-800/60",
-    chartColor: "#6366f1",
+    badgeClass: "bg-treatment-panel text-primary border-mint",
+    chartColor: "#095458",
   },
   shipped: {
     label: "Shipped",
-    badgeClass:
-      "bg-purple-100 text-purple-800 dark:bg-purple-950/60 dark:text-purple-400 border-purple-200 dark:border-purple-800/60",
-    chartColor: "#8b5cf6",
+    badgeClass: "bg-dispatch-soft text-dispatch border-dispatch-border",
+    chartColor: "#0b383e",
   },
   out_for_delivery: {
     label: "Out for Delivery",
-    badgeClass:
-      "bg-sky-100 text-sky-800 dark:bg-sky-950/60 dark:text-sky-400 border-sky-200 dark:border-sky-800/60",
-    chartColor: "#0ea5e9",
+    badgeClass: "bg-info-soft text-info border-info-border",
+    chartColor: "#72c2dc",
   },
   delivered: {
     label: "Delivered",
-    badgeClass:
-      "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800/60",
-    chartColor: "#10b981",
+    badgeClass: "bg-success-soft text-success border-success-border",
+    chartColor: "#008329",
   },
   cancelled: {
     label: "Cancelled",
-    badgeClass:
-      "bg-red-100 text-red-800 dark:bg-red-950/60 dark:text-red-400 border-red-200 dark:border-red-800/60",
-    chartColor: "#ef4444",
+    badgeClass: "bg-destructive-soft text-destructive border-destructive-border",
+    chartColor: "#d92d20",
   },
   returned: {
     label: "Returned",
-    badgeClass:
-      "bg-orange-100 text-orange-800 dark:bg-orange-950/60 dark:text-orange-400 border-orange-200 dark:border-orange-800/60",
-    chartColor: "#f97316",
+    badgeClass: "bg-warning-soft text-warning border-warning-border",
+    chartColor: "#d97706",
   },
 };
 

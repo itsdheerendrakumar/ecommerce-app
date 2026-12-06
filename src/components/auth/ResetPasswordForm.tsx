@@ -122,15 +122,15 @@ export function ResetPasswordForm({
       >
         <div className="space-y-3 text-left">
           <div className="flex items-center gap-3">
-            <div className="size-12 rounded-2xl bg-emerald-500/12 text-emerald-600 dark:text-emerald-400 ring-1 ring-emerald-500/25 flex items-center justify-center shadow-xs">
+            <div className="size-12 rounded-2xl bg-success-soft text-success ring-1 ring-success-border flex items-center justify-center shadow-xs">
               <ShieldCheck className="size-6" />
             </div>
-            <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
+            <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-success-soft text-success border border-success-border">
               Password updated
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-primary">
             All set to sign in
           </h1>
           <p className="text-sm text-muted-foreground leading-relaxed">
@@ -146,7 +146,7 @@ export function ResetPasswordForm({
 
         <Link
           href="/login"
-          className="w-full h-12 rounded-xl bg-primary text-primary-foreground font-semibold text-sm shadow-lg shadow-primary/25 hover:bg-primary/90 hover:shadow-primary/35 transition-all flex items-center justify-center gap-2"
+          className="w-full h-12 rounded-full bg-primary text-primary-foreground font-semibold text-sm shadow-sm hover:bg-primary-hover transition-all flex items-center justify-center gap-2"
         >
           <span>Continue to Sign In</span>
           <ArrowRight className="size-4" />
@@ -162,10 +162,10 @@ export function ResetPasswordForm({
           <div className="size-11 rounded-2xl bg-destructive/10 text-destructive flex items-center justify-center mb-3">
             <AlertCircle className="size-6" />
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-primary">
             Reset link expired
           </h1>
-          <p className="text-sm text-muted-foreground leading-relaxed">
+          <p className="text-sm text-medium leading-relaxed">
             This password reset link is invalid, has already been used, or has
             expired. Please request a new link to continue.
           </p>
@@ -174,7 +174,7 @@ export function ResetPasswordForm({
         <div className="space-y-3">
           <Link
             href="/forgot-password"
-            className="w-full h-12 rounded-xl bg-primary text-primary-foreground font-semibold text-sm shadow-lg shadow-primary/25 hover:bg-primary/90 transition-all flex items-center justify-center gap-2"
+            className="w-full h-12 rounded-full bg-primary text-primary-foreground font-semibold text-sm shadow-sm hover:bg-primary-hover transition-all flex items-center justify-center gap-2"
           >
             <span>Request New Reset Link</span>
             <ArrowRight className="size-4" />
@@ -195,10 +195,10 @@ export function ResetPasswordForm({
   return (
     <div className="w-full space-y-5">
       <div className="space-y-1.5 text-left">
-        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-primary">
           Set new password
         </h1>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm text-medium">
           Choose a strong password for your Ecommerce account.
         </p>
       </div>
@@ -270,7 +270,7 @@ export function ResetPasswordForm({
           disabled={resetMutation.isPending}
           whileHover={{ scale: 1.01 }}
           whileTap={{ scale: 0.99 }}
-          className="w-full h-12 mt-2 rounded-xl bg-primary text-primary-foreground font-semibold text-sm shadow-lg shadow-primary/25 hover:bg-primary/90 hover:shadow-primary/35 transition-all flex items-center justify-center gap-2 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+          className="w-full h-12 mt-2 rounded-full bg-primary text-primary-foreground font-semibold text-sm shadow-sm hover:bg-primary-hover active:bg-primary-pressed transition-all flex items-center justify-center gap-2 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
         >
           {resetMutation.isPending ? (
             <>

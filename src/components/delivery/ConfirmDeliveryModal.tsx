@@ -40,8 +40,8 @@ export function ConfirmDeliveryModal({
       }}
     >
       <DialogContent className="sm:max-w-md max-h-[90dvh] overflow-y-auto p-0 rounded-2xl sm:rounded-3xl gap-0 border">
-        <DialogHeader className="p-4 sm:p-6 pb-4 pr-10 border-b bg-emerald-50/50 dark:bg-emerald-950/20">
-          <DialogTitle className="text-lg font-bold flex items-center gap-2 text-emerald-700 dark:text-emerald-400">
+        <DialogHeader className="p-4 sm:p-6 pb-4 pr-10 border-b bg-success-soft/60">
+          <DialogTitle className="text-lg font-bold flex items-center gap-2 text-success">
             <CheckCircle2 className="w-5 h-5" /> Confirm Parcel Delivery
           </DialogTitle>
           <DialogDescription className="text-xs text-muted-foreground mt-1">
@@ -63,7 +63,7 @@ export function ConfirmDeliveryModal({
                 {order.shipping_address.pin_code}
               </span>
             </div>
-            <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-semibold pt-1 border-t">
+            <div className="flex items-center gap-2 text-success font-semibold pt-1 border-t">
               <ShieldCheck className="w-4 h-4 shrink-0" />
               <span>Prepaid order settled online — no payment collection needed.</span>
             </div>
@@ -81,7 +81,7 @@ export function ConfirmDeliveryModal({
             </Button>
             <Button
               type="button"
-              className="rounded-xl h-10 px-5 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm"
+              className="rounded-xl h-10 px-5 text-xs font-bold bg-success hover:bg-success/90 text-success-foreground shadow-sm"
               disabled={isPending}
               onClick={() => onConfirm(order._id)}
             >

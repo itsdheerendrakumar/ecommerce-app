@@ -140,7 +140,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               </span>
             )}
             {isCustomerOrGuest && item.badge === "wishlist" && wishlistCount > 0 && (
-              <span className="hidden group-data-[collapsible=icon]:flex absolute -top-1.5 -right-2 h-3.5 min-w-3.5 px-0.5 rounded-full bg-rose-500 text-white text-[8px] font-bold items-center justify-center ring-2 ring-sidebar">
+              <span className="hidden group-data-[collapsible=icon]:flex absolute -top-1.5 -right-2 h-3.5 min-w-3.5 px-0.5 rounded-full bg-wishlist text-white text-[8px] font-bold items-center justify-center ring-2 ring-sidebar">
                 {wishlistCount > 9 ? "9+" : wishlistCount}
               </span>
             )}
@@ -166,8 +166,8 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
             className={cn(
               "rounded-full font-bold text-[10px] h-5 min-w-5 px-1.5 flex items-center justify-center transition-colors",
               isActive
-                ? "bg-white text-rose-600"
-                : "bg-rose-500 text-white"
+                ? "bg-surface-base text-wishlist"
+                : "bg-wishlist text-white"
             )}
           >
             {wishlistCount}
@@ -216,7 +216,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           // Grouped navigation (Customer or Guest)
           activeConfig.sections.map((section: NavSection) => (
             <SidebarGroup key={section.label} className="py-1">
-              <SidebarGroupLabel className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground/80 px-2">
+              <SidebarGroupLabel className="text-[10px] font-bold uppercase tracking-wider text-low px-2">
                 {section.label}
               </SidebarGroupLabel>
               <SidebarGroupContent>
@@ -296,7 +296,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           <Link href="/login" onClick={closeMobileSidebar} className="w-full">
             <Button
               size="sm"
-              className="w-full h-8 justify-start text-xs font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0"
+              className="w-full h-8 justify-start text-xs font-semibold bg-primary text-primary-foreground hover:bg-primary-hover transition-colors group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0"
               title="Sign In / Register"
             >
               <LogIn className="h-3.5 w-3.5 shrink-0 group-data-[collapsible=icon]:h-4 group-data-[collapsible=icon]:w-4" />

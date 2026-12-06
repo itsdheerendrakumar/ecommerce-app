@@ -53,19 +53,19 @@ export default function CustomerOrdersClient() {
   const getStatusIcon = (status: string) => {
     switch (status) {
       case "pending":
-        return <Clock className="w-4 h-4 text-amber-500" />;
+        return <Clock className="w-4 h-4 text-warning" />;
       case "confirmed":
       case "processing":
-        return <Package className="w-4 h-4 text-blue-500" />;
+        return <Package className="w-4 h-4 text-info" />;
       case "shipped":
       case "out_for_delivery":
-        return <Truck className="w-4 h-4 text-purple-500" />;
+        return <Truck className="w-4 h-4 text-dispatch" />;
       case "delivered":
-        return <CheckCircle2 className="w-4 h-4 text-emerald-500" />;
+        return <CheckCircle2 className="w-4 h-4 text-success" />;
       case "cancelled":
         return <XCircle className="w-4 h-4 text-destructive" />;
       case "returned":
-        return <RotateCcw className="w-4 h-4 text-orange-500" />;
+        return <RotateCcw className="w-4 h-4 text-warning" />;
       default:
         return <Clock className="w-4 h-4 text-muted-foreground" />;
     }
@@ -80,10 +80,10 @@ export default function CustomerOrdersClient() {
 
   return (
     <div className="w-full max-w-4xl mx-auto space-y-6 sm:space-y-8 pb-16 min-w-0">
-      <div className="border-b pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div className="border-b border-surface-outline pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">My Orders</h1>
-          <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-primary">My Orders</h1>
+          <p className="text-xs sm:text-sm text-medium mt-1">
             Track and manage your order, delivery, and refund history.
           </p>
         </div>
@@ -266,7 +266,7 @@ export default function CustomerOrdersClient() {
                                 )}`}
                             </p>
                           ) : order.order_status === "returned" ? (
-                            <p className="font-bold text-orange-600 dark:text-orange-400 flex items-center gap-1.5">
+                            <p className="font-bold text-warning flex items-center gap-1.5">
                               <RotateCcw className="w-3.5 h-3.5" />
                               Order Returned
                             </p>
@@ -299,7 +299,7 @@ export default function CustomerOrdersClient() {
                       {hasRefundActivity && (
                         <div className="pt-2 border-t border-border/60 space-y-2">
                           {order.refund_status === "succeeded" && (
-                            <p className="text-emerald-700 dark:text-emerald-400 font-medium">
+                            <p className="text-success font-medium">
                               {formatInrAmount(
                                 order.refunded_amount || order.pricing.total_amount
                               )}{" "}
@@ -313,7 +313,7 @@ export default function CustomerOrdersClient() {
                           )}
 
                           {order.refund_status === "pending" && (
-                            <p className="text-sky-700 dark:text-sky-400 font-medium">
+                            <p className="text-info font-medium">
                               Your Stripe refund has been initiated and is
                               awaiting settlement from your bank (typically 5–7
                               business days).
@@ -398,7 +398,7 @@ export default function CustomerOrdersClient() {
                       <p className="text-xs text-muted-foreground">
                         Total Amount
                       </p>
-                      <p className="text-xl font-black text-primary">
+                      <p className="text-xl font-bold text-primary">
                         {formatInrAmount(order.pricing.total_amount)}
                       </p>
                     </div>

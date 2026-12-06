@@ -149,19 +149,19 @@ export default function AdminOrdersClient() {
   const getOrderStatusBadge = (status: OrderStatus) => {
     switch (status) {
       case "pending":
-        return "bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-400 border-amber-200";
+        return "bg-warning-soft text-warning border-warning-border";
       case "confirmed":
-        return "bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-400 border-blue-200";
+        return "bg-info-soft text-info border-info-border";
       case "processing":
-        return "bg-indigo-100 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-400 border-indigo-200";
+        return "bg-treatment-panel text-primary border-mint";
       case "shipped":
-        return "bg-purple-100 text-purple-800 dark:bg-purple-950/60 dark:text-purple-400 border-purple-200";
+        return "bg-dispatch-soft text-dispatch border-dispatch-border";
       case "out_for_delivery":
-        return "bg-sky-100 text-sky-800 dark:bg-sky-950/60 dark:text-sky-400 border-sky-200";
+        return "bg-info-soft text-info border-info-border";
       case "delivered":
-        return "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-400 border-emerald-200";
+        return "bg-success-soft text-success border-success-border";
       case "cancelled":
-        return "bg-red-100 text-red-800 dark:bg-red-950/60 dark:text-red-400 border-red-200";
+        return "bg-destructive-soft text-destructive border-destructive-border";
       default:
         return "bg-muted text-muted-foreground";
     }
@@ -169,10 +169,10 @@ export default function AdminOrdersClient() {
 
   return (
     <div className="w-full max-w-7xl mx-auto space-y-6 sm:space-y-8 pb-16 min-w-0">
-      <div className="border-b pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="border-b border-surface-outline pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">Orders Management</h1>
-          <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-primary">Orders Management</h1>
+          <p className="text-xs sm:text-sm text-medium mt-1">
             Real-time ecommerce order fulfillment, dispatch pipelines, and payment audit tracking.
           </p>
         </div>
@@ -189,69 +189,69 @@ export default function AdminOrdersClient() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
-        <Card className="rounded-2xl border shadow-xs bg-gradient-to-br from-card to-muted/30">
+        <Card className="rounded-2xl border border-surface-outline bg-surface-base">
           <CardHeader className="p-4 pb-2">
-            <div className="flex items-center justify-between text-muted-foreground">
+            <div className="flex items-center justify-between text-medium">
               <span className="text-xs font-bold uppercase tracking-wider">Total Revenue</span>
-              <IndianRupee className="w-4 h-4 text-emerald-600" />
+              <IndianRupee className="w-4 h-4 text-success" />
             </div>
           </CardHeader>
           <CardContent className="p-4 pt-0">
-            <div className="text-2xl font-black text-foreground">
+            <div className="text-2xl font-bold text-primary">
               {stats && `₹${stats.totalRevenue.toLocaleString("en-IN")}`}
               {!stats && <Skeleton className="h-8 w-24" />}
             </div>
-            <p className="text-[11px] text-muted-foreground mt-1 flex items-center gap-1">
-              <TrendingUp className="w-3 h-3 text-emerald-600" /> Settled Stripe payments
+            <p className="text-[11px] text-medium mt-1 flex items-center gap-1">
+              <TrendingUp className="w-3 h-3 text-success" /> Settled Stripe payments
             </p>
           </CardContent>
         </Card>
 
-        <Card className="rounded-2xl border shadow-xs bg-gradient-to-br from-card to-muted/30">
+        <Card className="rounded-2xl border border-surface-outline bg-surface-base">
           <CardHeader className="p-4 pb-2">
-            <div className="flex items-center justify-between text-muted-foreground">
+            <div className="flex items-center justify-between text-medium">
               <span className="text-xs font-bold uppercase tracking-wider">Total Orders</span>
               <Package className="w-4 h-4 text-primary" />
             </div>
           </CardHeader>
           <CardContent className="p-4 pt-0">
-            <div className="text-2xl font-black text-foreground">
+            <div className="text-2xl font-bold text-primary">
               {stats && stats.totalOrders}
               {!stats && <Skeleton className="h-8 w-16" />}
             </div>
-            <p className="text-[11px] text-muted-foreground mt-1">All-time lifetime orders</p>
+            <p className="text-[11px] text-medium mt-1">All-time lifetime orders</p>
           </CardContent>
         </Card>
 
-        <Card className="rounded-2xl border shadow-xs bg-gradient-to-br from-card to-muted/30">
+        <Card className="rounded-2xl border border-surface-outline bg-surface-base">
           <CardHeader className="p-4 pb-2">
-            <div className="flex items-center justify-between text-muted-foreground">
+            <div className="flex items-center justify-between text-medium">
               <span className="text-xs font-bold uppercase tracking-wider">Needs Fulfillment</span>
-              <Clock className="w-4 h-4 text-amber-500" />
+              <Clock className="w-4 h-4 text-warning" />
             </div>
           </CardHeader>
           <CardContent className="p-4 pt-0">
-            <div className="text-2xl font-black text-amber-600 dark:text-amber-400">
+            <div className="text-2xl font-bold text-warning">
               {stats && stats.pendingFulfillment}
               {!stats && <Skeleton className="h-8 w-16" />}
             </div>
-            <p className="text-[11px] text-muted-foreground mt-1">Confirmed / Processing</p>
+            <p className="text-[11px] text-medium mt-1">Confirmed / Processing</p>
           </CardContent>
         </Card>
 
-        <Card className="rounded-2xl border shadow-xs bg-gradient-to-br from-card to-muted/30">
+        <Card className="rounded-2xl border border-surface-outline bg-surface-base">
           <CardHeader className="p-4 pb-2">
-            <div className="flex items-center justify-between text-muted-foreground">
+            <div className="flex items-center justify-between text-medium">
               <span className="text-xs font-bold uppercase tracking-wider">In Transit</span>
-              <Truck className="w-4 h-4 text-purple-500" />
+              <Truck className="w-4 h-4 text-dispatch" />
             </div>
           </CardHeader>
           <CardContent className="p-4 pt-0">
-            <div className="text-2xl font-black text-purple-600 dark:text-purple-400">
+            <div className="text-2xl font-bold text-dispatch">
               {stats && stats.inTransit}
               {!stats && <Skeleton className="h-8 w-16" />}
             </div>
-            <p className="text-[11px] text-muted-foreground mt-1">With delivery courier</p>
+            <p className="text-[11px] text-medium mt-1">With delivery courier</p>
           </CardContent>
         </Card>
       </div>
@@ -396,7 +396,7 @@ export default function AdminOrdersClient() {
               >
                 <div className="bg-muted/30 border-b p-4 sm:px-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5 flex-wrap">
-                    <span className="font-mono font-black text-sm text-foreground hover:underline">
+                    <span className="font-mono font-bold text-sm text-foreground hover:underline">
                       {order.order_number}
                     </span>
                     <button
@@ -405,13 +405,13 @@ export default function AdminOrdersClient() {
                       className="p-1 text-muted-foreground hover:text-foreground rounded"
                     >
                       {copiedOrderId === order._id && (
-                        <Check className="w-3.5 h-3.5 text-emerald-600" />
+                        <Check className="w-3.5 h-3.5 text-success" />
                       )}
                       {copiedOrderId !== order._id && <Copy className="w-3.5 h-3.5" />}
                     </button>
 
                     <span
-                      className={`text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full border ${getOrderStatusBadge(
+                      className={`text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full border ${getOrderStatusBadge(
                         order.order_status
                       )}`}
                     >
@@ -419,7 +419,7 @@ export default function AdminOrdersClient() {
                     </span>
 
                     <span
-                      className={`text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full ${
+                      className={`text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full ${
                         getPaymentBadgeConfig(order.payment_status).badgeClass
                       }`}
                     >
@@ -427,7 +427,7 @@ export default function AdminOrdersClient() {
                     </span>
 
                     {order.refund_status === "failed" && (
-                      <span className="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-red-100 text-red-800 dark:bg-red-950/60 dark:text-red-400 border border-red-200 dark:border-red-800/60">
+                      <span className="text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-destructive-soft text-destructive border border-destructive-border">
                         Refund Failed
                       </span>
                     )}
@@ -437,7 +437,7 @@ export default function AdminOrdersClient() {
 
                   <div className="flex items-center gap-2">
                     <span className="text-xs text-muted-foreground">Total:</span>
-                    <span className="text-base font-black text-primary">
+                    <span className="text-base font-bold text-primary">
                       ₹{order.pricing.total_amount.toLocaleString("en-IN")}
                     </span>
                   </div>
@@ -499,7 +499,7 @@ export default function AdminOrdersClient() {
                           <Button
                             variant="outline"
                             size="sm"
-                            className="h-9 rounded-xl text-xs border-purple-200 bg-purple-50/50 text-purple-700 dark:bg-purple-950/30 dark:text-purple-300 dark:border-purple-800"
+                            className="h-9 rounded-xl text-xs border-dispatch-border bg-dispatch-soft text-dispatch"
                             disabled={isTerminalStatus || order.order_status === "out_for_delivery"}
                             onClick={(e) => {
                               e.stopPropagation();
@@ -517,13 +517,13 @@ export default function AdminOrdersClient() {
                           <Button
                             variant="outline"
                             size="sm"
-                            className="h-9 rounded-xl text-xs text-amber-700 bg-amber-50/50 border-amber-200 dark:bg-amber-950/30 dark:text-amber-300 dark:border-amber-800 hover:bg-amber-100"
+                            className="h-9 rounded-xl text-xs text-warning bg-warning-soft border-warning-border hover:bg-warning-soft/80"
                             onClick={(e) => {
                               e.stopPropagation();
                               setAssignModalOrder(order);
                             }}
                           >
-                            <UserCheck className="w-3.5 h-3.5 mr-1.5 text-amber-600" /> Assign Rider
+                            <UserCheck className="w-3.5 h-3.5 mr-1.5 text-warning" /> Assign Rider
                           </Button>
                         )}
 
@@ -540,7 +540,7 @@ export default function AdminOrdersClient() {
                       </Button>
 
                       {order.order_status === "pending" && (
-                        <span className="text-xs font-bold text-amber-600 dark:text-amber-400 flex items-center px-2 py-1">
+                        <span className="text-xs font-bold text-warning flex items-center px-2 py-1">
                           <Clock className="w-3.5 h-3.5 mr-1" /> Awaiting Payment
                         </span>
                       )}
@@ -548,7 +548,7 @@ export default function AdminOrdersClient() {
                       {order.order_status === "confirmed" && (
                         <Button
                           size="sm"
-                          className="h-9 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs"
+                          className="h-9 rounded-xl text-xs font-bold bg-primary hover:bg-primary-hover text-primary-foreground shadow-xs"
                           disabled={statusMutation.isPending}
                           onClick={(e) => {
                             e.stopPropagation();
@@ -562,7 +562,7 @@ export default function AdminOrdersClient() {
                       {order.order_status === "processing" && hasRider && (
                         <Button
                           size="sm"
-                          className="h-9 rounded-xl text-xs font-bold bg-purple-600 hover:bg-purple-700 text-white shadow-xs"
+                          className="h-9 rounded-xl text-xs font-bold bg-dispatch hover:bg-primary text-white shadow-xs"
                           disabled={statusMutation.isPending}
                           onClick={(e) => {
                             e.stopPropagation();
@@ -589,7 +589,7 @@ export default function AdminOrdersClient() {
                       )}
 
                       {order.order_status === "shipped" && hasRider && (
-                        <span className="text-xs font-bold text-purple-700 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-800/60 rounded-xl flex items-center px-3 py-1.5">
+                        <span className="text-xs font-bold text-dispatch bg-dispatch-soft border border-dispatch-border rounded-xl flex items-center px-3 py-1.5">
                           <Clock className="w-3.5 h-3.5 mr-1.5" /> Awaiting Rider Pickup
                         </span>
                       )}
@@ -610,13 +610,13 @@ export default function AdminOrdersClient() {
                       )}
 
                       {order.order_status === "out_for_delivery" && (
-                        <span className="text-xs font-bold text-sky-700 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/60 rounded-xl flex items-center px-3 py-1.5">
+                        <span className="text-xs font-bold text-info bg-info-soft border border-info-border rounded-xl flex items-center px-3 py-1.5">
                           <Truck className="w-3.5 h-3.5 mr-1.5" /> Out with Rider
                         </span>
                       )}
 
                       {order.order_status === "delivered" && (
-                        <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center px-2 py-1">
+                        <span className="text-xs font-bold text-success flex items-center px-2 py-1">
                           <Check className="w-4 h-4 mr-1" /> Delivered
                         </span>
                       )}
@@ -628,7 +628,7 @@ export default function AdminOrdersClient() {
                       )}
 
                       {order.order_status === "returned" && (
-                        <span className="text-xs font-bold text-orange-600 dark:text-orange-400 flex items-center px-2 py-1">
+                        <span className="text-xs font-bold text-warning flex items-center px-2 py-1">
                           <RefreshCw className="w-3.5 h-3.5 mr-1" /> Returned
                         </span>
                       )}

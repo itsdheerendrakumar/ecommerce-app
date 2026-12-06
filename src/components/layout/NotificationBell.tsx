@@ -39,73 +39,73 @@ interface NotificationVisualConfig {
 const NOTIFICATION_VISUAL_MAP: Record<NotificationType, NotificationVisualConfig> = {
   order_assigned: {
     icon: Truck,
-    iconBgClass: "bg-purple-100 dark:bg-purple-950/60",
-    iconTextClass: "text-purple-600 dark:text-purple-400",
+    iconBgClass: "bg-dispatch-soft",
+    iconTextClass: "text-dispatch",
   },
   order_ready_for_pickup: {
     icon: PackageCheck,
-    iconBgClass: "bg-sky-100 dark:bg-sky-950/60",
-    iconTextClass: "text-sky-600 dark:text-sky-400",
+    iconBgClass: "bg-info-soft",
+    iconTextClass: "text-info",
   },
   order_reassigned: {
     icon: RefreshCw,
-    iconBgClass: "bg-amber-100 dark:bg-amber-950/60",
-    iconTextClass: "text-amber-600 dark:text-amber-400",
+    iconBgClass: "bg-warning-soft",
+    iconTextClass: "text-warning",
   },
   order_confirmed: {
     icon: CheckCircle2,
-    iconBgClass: "bg-emerald-100 dark:bg-emerald-950/60",
-    iconTextClass: "text-emerald-600 dark:text-emerald-400",
+    iconBgClass: "bg-success-soft",
+    iconTextClass: "text-success",
   },
   order_processing: {
     icon: Package,
-    iconBgClass: "bg-indigo-100 dark:bg-indigo-950/60",
-    iconTextClass: "text-indigo-600 dark:text-indigo-400",
+    iconBgClass: "bg-treatment-panel",
+    iconTextClass: "text-primary",
   },
   order_shipped: {
     icon: PackageCheck,
-    iconBgClass: "bg-purple-100 dark:bg-purple-950/60",
-    iconTextClass: "text-purple-600 dark:text-purple-400",
+    iconBgClass: "bg-dispatch-soft",
+    iconTextClass: "text-dispatch",
   },
   order_out_for_delivery: {
     icon: Truck,
-    iconBgClass: "bg-sky-100 dark:bg-sky-950/60",
-    iconTextClass: "text-sky-600 dark:text-sky-400",
+    iconBgClass: "bg-info-soft",
+    iconTextClass: "text-info",
   },
   order_delivered: {
     icon: CheckCircle2,
-    iconBgClass: "bg-emerald-100 dark:bg-emerald-950/60",
-    iconTextClass: "text-emerald-600 dark:text-emerald-400",
+    iconBgClass: "bg-success-soft",
+    iconTextClass: "text-success",
   },
   order_cancelled: {
     icon: XCircle,
-    iconBgClass: "bg-red-100 dark:bg-red-950/60",
-    iconTextClass: "text-red-600 dark:text-red-400",
+    iconBgClass: "bg-destructive-soft",
+    iconTextClass: "text-destructive",
   },
   order_returned: {
     icon: RotateCcw,
-    iconBgClass: "bg-orange-100 dark:bg-orange-950/60",
-    iconTextClass: "text-orange-600 dark:text-orange-400",
+    iconBgClass: "bg-warning-soft",
+    iconTextClass: "text-warning",
   },
   order_refunded: {
     icon: RotateCcw,
-    iconBgClass: "bg-emerald-100 dark:bg-emerald-950/60",
-    iconTextClass: "text-emerald-600 dark:text-emerald-400",
+    iconBgClass: "bg-success-soft",
+    iconTextClass: "text-success",
   },
   refund_failed: {
     icon: AlertTriangle,
-    iconBgClass: "bg-red-100 dark:bg-red-950/60",
-    iconTextClass: "text-red-600 dark:text-red-400",
+    iconBgClass: "bg-destructive-soft",
+    iconTextClass: "text-destructive",
   },
   new_order_placed: {
     icon: ShoppingBag,
-    iconBgClass: "bg-primary/10",
+    iconBgClass: "bg-treatment-panel",
     iconTextClass: "text-primary",
   },
   payment_failed: {
     icon: AlertTriangle,
-    iconBgClass: "bg-red-100 dark:bg-red-950/60",
-    iconTextClass: "text-red-600 dark:text-red-400",
+    iconBgClass: "bg-destructive-soft",
+    iconTextClass: "text-destructive",
   },
 };
 
@@ -186,7 +186,7 @@ export function NotificationBell() {
       >
         <Bell className="h-4 w-4 text-foreground" />
         {unreadCount > 0 && (
-          <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold leading-none text-white ring-2 ring-background">
+          <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-wishlist px-1 text-[10px] font-bold leading-none text-white ring-2 ring-background">
             {unreadCount > 99 ? "99+" : unreadCount}
           </span>
         )}

@@ -42,10 +42,10 @@ export default function DeliveryEarningsClient() {
 
   return (
     <div className="w-full max-w-5xl mx-auto space-y-6 sm:space-y-8 pb-16 min-w-0">
-      <div className="border-b pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="border-b border-surface-outline pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">Earnings & Payouts</h1>
-          <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-primary">Earnings & Payouts</h1>
+          <p className="text-xs sm:text-sm text-medium mt-1">
             Completed store deliveries and payout breakdown in INR.
           </p>
         </div>
@@ -80,10 +80,10 @@ export default function DeliveryEarningsClient() {
                 <CardTitle className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                   Total Earnings
                 </CardTitle>
-                <IndianRupee className="w-4 h-4 text-emerald-600" />
+                <IndianRupee className="w-4 h-4 text-success" />
               </CardHeader>
               <CardContent>
-                <div className="text-3xl font-black text-foreground">
+                <div className="text-3xl font-bold text-primary">
                   {!isLoading && stats && `₹${stats.totalEarnings.toLocaleString("en-IN")}`}
                   {isLoading && <Skeleton className="h-9 w-28" />}
                 </div>
@@ -99,7 +99,7 @@ export default function DeliveryEarningsClient() {
                 <CalendarDays className="w-4 h-4 text-primary" />
               </CardHeader>
               <CardContent>
-                <div className="text-3xl font-black text-foreground">
+                <div className="text-3xl font-bold text-primary">
                   {!isLoading && stats && `₹${stats.monthEarnings.toLocaleString("en-IN")}`}
                   {isLoading && <Skeleton className="h-9 w-24" />}
                 </div>
@@ -114,10 +114,10 @@ export default function DeliveryEarningsClient() {
                 <CardTitle className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                   Completed Runs
                 </CardTitle>
-                <TrendingUp className="w-4 h-4 text-sky-600" />
+                <TrendingUp className="w-4 h-4 text-info" />
               </CardHeader>
               <CardContent>
-                <div className="text-3xl font-black text-foreground">
+                <div className="text-3xl font-bold text-primary">
                   {!isLoading && stats && stats.totalDeliveredCount}
                   {isLoading && <Skeleton className="h-9 w-16" />}
                 </div>
@@ -132,10 +132,10 @@ export default function DeliveryEarningsClient() {
                 <CardTitle className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                   Per Delivery Rate
                 </CardTitle>
-                <Award className="w-4 h-4 text-amber-500" />
+                <Award className="w-4 h-4 text-warning" />
               </CardHeader>
               <CardContent>
-                <div className="text-3xl font-black text-foreground">
+                <div className="text-3xl font-bold text-primary">
                   {!isLoading && stats && `₹${stats.payoutPerDelivery}`}
                   {isLoading && <Skeleton className="h-9 w-16" />}
                 </div>
@@ -148,12 +148,12 @@ export default function DeliveryEarningsClient() {
             <Card className="rounded-2xl border shadow-2xs p-4 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <p className="text-xs text-muted-foreground font-medium">Today</p>
-                <div className="text-lg font-black text-foreground mt-0.5">
+                <div className="text-lg font-bold text-foreground mt-0.5">
                   {!isLoading && stats && `₹${stats.todayEarnings.toLocaleString("en-IN")}`}
                   {isLoading && <Skeleton className="h-6 w-16" />}
                 </div>
               </div>
-              <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400">
+              <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-success-soft text-success border border-success-border/60">
                 {stats?.deliveredTodayCount ?? 0} drops
               </span>
             </Card>
@@ -161,12 +161,12 @@ export default function DeliveryEarningsClient() {
             <Card className="rounded-2xl border shadow-2xs p-4 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <p className="text-xs text-muted-foreground font-medium">Last 7 Days</p>
-                <div className="text-lg font-black text-foreground mt-0.5">
+                <div className="text-lg font-bold text-foreground mt-0.5">
                   {!isLoading && stats && `₹${stats.weekEarnings.toLocaleString("en-IN")}`}
                   {isLoading && <Skeleton className="h-6 w-16" />}
                 </div>
               </div>
-              <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-primary/10 text-primary">
+              <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-treatment-panel text-primary">
                 {stats?.deliveredWeekCount ?? 0} drops
               </span>
             </Card>
@@ -174,12 +174,12 @@ export default function DeliveryEarningsClient() {
             <Card className="rounded-2xl border shadow-2xs p-4 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <p className="text-xs text-muted-foreground font-medium">This Month</p>
-                <div className="text-lg font-black text-foreground mt-0.5">
+                <div className="text-lg font-bold text-foreground mt-0.5">
                   {!isLoading && stats && `₹${stats.monthEarnings.toLocaleString("en-IN")}`}
                   {isLoading && <Skeleton className="h-6 w-16" />}
                 </div>
               </div>
-              <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 dark:bg-sky-950/40 dark:text-sky-400">
+              <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-info-soft text-info border border-info-border/60">
                 {stats?.deliveredMonthCount ?? 0} drops
               </span>
             </Card>
@@ -220,7 +220,7 @@ export default function DeliveryEarningsClient() {
                           <span className="font-mono font-bold text-xs text-foreground">
                             {item.order_number}
                           </span>
-                          <span className="font-black text-emerald-600 dark:text-emerald-400 text-xs shrink-0">
+                          <span className="font-bold text-savings text-xs shrink-0">
                             +₹{item.payout_amount}
                           </span>
                         </div>
@@ -272,7 +272,7 @@ export default function DeliveryEarningsClient() {
                                 format(new Date(item.delivered_at), "dd MMM yyyy, hh:mm a")}
                               {!item.delivered_at && "—"}
                             </TableCell>
-                            <TableCell className="text-right font-black text-emerald-600 dark:text-emerald-400 text-xs whitespace-nowrap">
+                            <TableCell className="text-right font-bold text-savings text-xs whitespace-nowrap">
                               +₹{item.payout_amount}
                             </TableCell>
                           </TableRow>

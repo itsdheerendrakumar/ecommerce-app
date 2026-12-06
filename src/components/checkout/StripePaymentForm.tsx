@@ -74,7 +74,7 @@ export function StripePaymentForm({
       <Button
         type="submit"
         disabled={!stripe || isProcessing}
-        className="w-full h-12 rounded-xl font-bold text-base shadow-md shadow-primary/25 transition-all"
+        className="w-full h-12 rounded-full font-semibold text-base shadow-sm transition-all"
       >
         {isProcessing ? (
           <>
@@ -87,8 +87,8 @@ export function StripePaymentForm({
         )}
       </Button>
 
-      <div className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
-        <Lock className="w-3 h-3 text-emerald-600" />
+      <div className="flex items-center justify-center gap-1.5 text-xs text-medium">
+        <Lock className="w-3 h-3 text-savings" />
         <span>PCI-DSS compliant encrypted checkout powered by Stripe</span>
       </div>
     </form>

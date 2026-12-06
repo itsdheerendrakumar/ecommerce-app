@@ -12,24 +12,24 @@ interface AuthLayoutProps {
 export function AuthLayout({ children }: AuthLayoutProps) {
   return (
     <div className="relative min-h-dvh w-full flex flex-col lg:flex-row bg-background text-foreground overflow-x-clip">
-      <div className="relative hidden lg:flex lg:w-[56%] xl:w-[58%] 2xl:w-[60%] flex-col justify-between p-10 xl:p-14 overflow-hidden border-r border-border/40">
+      <div className="relative hidden lg:flex lg:w-[56%] xl:w-[58%] 2xl:w-[60%] flex-col justify-between p-10 xl:p-14 overflow-hidden border-r border-border/40 bg-hero-canvas">
         <img
           src="https://images.unsplash.com/photo-1600607686527-6fb886090705?q=80&w=2000&auto=format&fit=crop"
           alt="Ecommerce Lifestyle Store"
           className="absolute inset-0 w-full h-full object-cover scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/60" />
+        <div className="absolute inset-0 bg-gradient-to-t from-hero-surface-deep/90 via-hero-canvas/55 to-hero-canvas/70" />
 
         <div className="relative z-10 flex items-center justify-between">
           <Link
             href="/"
             className="group inline-flex items-center gap-3 transition-transform hover:scale-[1.02]"
           >
-            <div className="size-11 rounded-2xl bg-white text-black flex items-center justify-center shadow-lg shadow-black/30 transition-transform group-hover:rotate-6">
+            <div className="size-11 rounded-2xl bg-surface-base text-primary flex items-center justify-center shadow-lg shadow-hero-surface-deep/30 transition-transform group-hover:rotate-6">
               <ShoppingBag className="size-5" />
             </div>
             <div className="flex flex-col">
-              <span className="font-extrabold text-2xl tracking-tight text-white drop-shadow-md">
+              <span className="font-bold text-2xl tracking-[-0.02em] text-white drop-shadow-md">
                 Ecommerce
               </span>
             </div>
@@ -54,13 +54,13 @@ export function AuthLayout({ children }: AuthLayoutProps) {
         </div>
       </div>
 
-      <div className="flex-1 lg:w-[44%] xl:w-[42%] 2xl:w-[40%] flex flex-col justify-center items-center px-4 sm:px-10 md:px-16 lg:px-12 xl:px-16 py-6 sm:py-10 lg:py-16 bg-background min-w-0">
+      <div className="flex-1 lg:w-[44%] xl:w-[42%] 2xl:w-[40%] flex flex-col justify-center items-center px-4 sm:px-10 md:px-16 lg:px-12 xl:px-16 py-6 sm:py-10 lg:py-16 bg-surface-base min-w-0">
         <div className="w-full max-w-lg lg:hidden flex items-center justify-between gap-2 mb-6 sm:mb-8">
           <Link href="/" className="flex items-center gap-2.5 font-bold text-xl">
-            <div className="size-9 rounded-xl bg-primary text-primary-foreground flex items-center justify-center shadow-sm">
+            <div className="size-9 rounded-xl bg-primary text-primary-foreground flex items-center justify-center shadow-xs">
               <ShoppingBag className="size-4.5" />
             </div>
-            <span className="font-extrabold">Ecommerce</span>
+            <span className="font-bold tracking-[-0.02em] text-primary">Ecommerce</span>
           </Link>
           <Link
             href="/"

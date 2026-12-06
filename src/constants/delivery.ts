@@ -10,21 +10,18 @@ export const DUTY_STATUS_CONFIG: Record<
 > = {
   "on-duty": {
     label: "On Duty",
-    dotClass: "bg-emerald-500",
-    badgeClass:
-      "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-400 dark:border-emerald-800/60",
+    dotClass: "bg-success",
+    badgeClass: "bg-success-soft text-success border-success-border",
   },
   "in-delivery": {
     label: "In Delivery",
-    dotClass: "bg-sky-500",
-    badgeClass:
-      "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/40 dark:text-sky-400 dark:border-sky-800/60",
+    dotClass: "bg-info",
+    badgeClass: "bg-info-soft text-info border-info-border",
   },
   "off-duty": {
     label: "Off Duty",
-    dotClass: "bg-zinc-400",
-    badgeClass:
-      "bg-zinc-100 text-zinc-700 border-zinc-200 dark:bg-zinc-900/60 dark:text-zinc-400 dark:border-zinc-800",
+    dotClass: "bg-disabled",
+    badgeClass: "bg-muted text-muted-foreground border-border",
   },
 };
 

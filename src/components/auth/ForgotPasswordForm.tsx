@@ -81,15 +81,15 @@ export function ForgotPasswordForm() {
       >
         <div className="space-y-3 text-left">
           <div className="flex items-center gap-3">
-            <div className="size-12 rounded-2xl bg-emerald-500/12 text-emerald-600 dark:text-emerald-400 ring-1 ring-emerald-500/25 flex items-center justify-center shadow-xs">
+            <div className="size-12 rounded-2xl bg-success-soft text-success ring-1 ring-success-border flex items-center justify-center shadow-xs">
               <MailCheck className="size-6" />
             </div>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-success-soft text-success border border-success-border">
               Reset link sent
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-primary">
             Check your inbox
           </h1>
           <p className="text-sm text-muted-foreground leading-relaxed">
@@ -136,7 +136,7 @@ export function ForgotPasswordForm() {
         <div className="space-y-2.5">
           <Link
             href="/login"
-            className="w-full h-12 rounded-xl bg-primary text-primary-foreground font-semibold text-sm shadow-lg shadow-primary/25 hover:bg-primary/90 hover:shadow-primary/35 transition-all flex items-center justify-center gap-2"
+            className="w-full h-12 rounded-full bg-primary text-primary-foreground font-semibold text-sm shadow-sm hover:bg-primary-hover transition-all flex items-center justify-center gap-2"
           >
             <ArrowLeft className="size-4" />
             <span>Back to Sign In</span>
@@ -181,10 +181,10 @@ export function ForgotPasswordForm() {
   return (
     <div className="w-full space-y-5">
       <div className="space-y-1.5 text-left">
-        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-primary">
           Forgot password?
         </h1>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm text-medium">
           Enter your account email and we&apos;ll send you a secure reset link.
         </p>
       </div>
@@ -226,7 +226,7 @@ export function ForgotPasswordForm() {
           disabled={resetRequestMutation.isPending}
           whileHover={{ scale: 1.01 }}
           whileTap={{ scale: 0.99 }}
-          className="w-full h-12 mt-2 rounded-xl bg-primary text-primary-foreground font-semibold text-sm shadow-lg shadow-primary/25 hover:bg-primary/90 hover:shadow-primary/35 transition-all flex items-center justify-center gap-2 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+          className="w-full h-12 mt-2 rounded-full bg-primary text-primary-foreground font-semibold text-sm shadow-sm hover:bg-primary-hover active:bg-primary-pressed transition-all flex items-center justify-center gap-2 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
         >
           {resetRequestMutation.isPending ? (
             <>

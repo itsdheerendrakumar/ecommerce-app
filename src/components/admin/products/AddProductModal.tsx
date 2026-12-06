@@ -457,10 +457,10 @@ export function AddProductModal({ open, onOpenChange, onSuccess }: AddProductMod
   };
 
   const inputClass = (hasError: boolean, hasIcon = true) =>
-    `w-full h-10 ${hasIcon ? "pl-9" : "px-3"} pr-3 rounded-lg border bg-background text-sm text-foreground transition-all placeholder:text-muted-foreground/60 outline-none ${
+    `w-full h-10 ${hasIcon ? "pl-9" : "px-3"} pr-3 rounded-lg border bg-surface-base text-sm text-high transition-all placeholder:text-low outline-none ${
       hasError
         ? "border-destructive focus:ring-2 focus:ring-destructive/30"
-        : "border-border hover:border-zinc-400 focus:border-primary focus:ring-2 focus:ring-primary/20"
+        : "border-border hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-secondary/40"
     }`;
 
   return (
@@ -484,7 +484,7 @@ export function AddProductModal({ open, onOpenChange, onSuccess }: AddProductMod
 
         {activeStep === "finished" ? (
           <div className="py-8 space-y-6 text-center">
-            <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto shadow-sm">
+            <div className="w-14 h-14 rounded-2xl bg-success-soft text-success flex items-center justify-center mx-auto shadow-sm">
               <CheckCircle2 className="w-7 h-7" />
             </div>
             <div className="space-y-1.5">
@@ -513,7 +513,7 @@ export function AddProductModal({ open, onOpenChange, onSuccess }: AddProductMod
               </div>
               <div className="flex justify-between gap-2">
                 <span className="text-muted-foreground">Status:</span>
-                <span className={`font-bold capitalize ${isPublished ? "text-emerald-600" : "text-amber-600"}`}>
+                <span className={`font-bold capitalize ${isPublished ? "text-success" : "text-warning"}`}>
                   {isPublished ? "Published" : "Draft"}
                 </span>
               </div>
@@ -587,10 +587,10 @@ export function AddProductModal({ open, onOpenChange, onSuccess }: AddProductMod
                       <span className="text-xs font-mono text-primary font-semibold">{img.progress}%</span>
                     )}
                     {img.status === "registering" && (
-                      <span className="text-xs text-amber-600 font-medium">Verifying…</span>
+                      <span className="text-xs text-warning font-medium">Verifying…</span>
                     )}
                     {img.status === "success" && (
-                      <span className="inline-flex items-center gap-1 text-emerald-600 font-bold text-xs">
+                      <span className="inline-flex items-center gap-1 text-success font-bold text-xs">
                         <Check className="w-4 h-4" /> Done
                       </span>
                     )}
@@ -647,10 +647,10 @@ export function AddProductModal({ open, onOpenChange, onSuccess }: AddProductMod
                 rows={3}
                 placeholder="Detailed description with key specifications…"
                 {...register("description")}
-                className={`w-full px-3 py-2.5 rounded-lg border bg-background text-sm text-foreground transition-all placeholder:text-muted-foreground/60 outline-none resize-none ${
+                className={`w-full px-3 py-2.5 rounded-lg border bg-surface-base text-sm text-high transition-all placeholder:text-low outline-none resize-none ${
                   errors.description
                     ? "border-destructive focus:ring-2 focus:ring-destructive/30"
-                    : "border-border hover:border-zinc-400 focus:border-primary focus:ring-2 focus:ring-primary/20"
+                    : "border-border hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-secondary/40"
                 }`}
               />
               {errors.description && (
@@ -894,8 +894,8 @@ export function AddProductModal({ open, onOpenChange, onSuccess }: AddProductMod
                           }}
                           className={`w-6 h-6 rounded-md flex items-center justify-center transition-colors ${
                             img.isPrimary
-                              ? "bg-amber-500 text-white"
-                              : "bg-black/50 text-white/80 hover:text-amber-300"
+                              ? "bg-warning text-warning-foreground"
+                              : "bg-black/50 text-white/80 hover:text-secondary"
                           }`}
                         >
                           <Star className={`w-3.5 h-3.5 ${img.isPrimary ? "fill-current" : ""}`} />
@@ -908,7 +908,7 @@ export function AddProductModal({ open, onOpenChange, onSuccess }: AddProductMod
                             e.stopPropagation();
                             removeImage(i);
                           }}
-                          className="w-6 h-6 rounded-md bg-black/50 text-white/80 hover:text-rose-400 hover:bg-black/70 flex items-center justify-center transition-colors"
+                          className="w-6 h-6 rounded-md bg-black/50 text-white/80 hover:text-wishlist hover:bg-black/70 flex items-center justify-center transition-colors"
                         >
                           <X className="w-3.5 h-3.5" />
                         </button>

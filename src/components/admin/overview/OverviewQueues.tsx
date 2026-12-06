@@ -114,7 +114,7 @@ export function OverviewQueues({
           <CardContent className="p-4 flex-1">
             {ordersNeedingAction.length === 0 ? (
               <div className="h-full min-h-[240px] rounded-2xl border border-dashed bg-muted/20 flex flex-col items-center justify-center text-center p-6">
-                <CheckCircle2 className="w-8 h-8 text-emerald-500 mb-2" />
+                <CheckCircle2 className="w-8 h-8 text-success mb-2" />
                 <p className="text-sm font-bold text-foreground">Queue is all caught up</p>
                 <p className="text-xs text-muted-foreground mt-1">
                   No pending or unfulfilled orders waiting right now.
@@ -147,8 +147,8 @@ export function OverviewQueues({
                           <span
                             className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${
                               order.payment_status === "paid"
-                                ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-400"
-                                : "bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-400"
+                                ? "bg-success-soft text-success"
+                                : "bg-warning-soft text-warning"
                             }`}
                           >
                             {order.payment_method.toUpperCase()} • {order.payment_status}
@@ -165,7 +165,7 @@ export function OverviewQueues({
                       </div>
 
                       <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0">
-                        <span className="text-sm font-black text-primary mr-1">
+                        <span className="text-sm font-bold text-primary mr-1">
                           {formatCurrency(order.total_amount)}
                         </span>
 
@@ -211,7 +211,7 @@ export function OverviewQueues({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <CardTitle className="text-base font-bold flex items-center gap-2">
                 {catalogTab === "low-stock" ? (
-                  <AlertTriangle className="w-4 h-4 text-amber-500 shrink-0" />
+                  <AlertTriangle className="w-4 h-4 text-warning shrink-0" />
                 ) : (
                   <Flame className="w-4 h-4 text-primary shrink-0" />
                 )}
@@ -264,7 +264,7 @@ export function OverviewQueues({
               <>
                 {lowStockProducts.length === 0 ? (
                   <div className="h-full min-h-[220px] rounded-2xl border border-dashed bg-muted/20 flex flex-col items-center justify-center text-center p-6">
-                    <CheckCircle2 className="w-8 h-8 text-emerald-500 mb-2" />
+                    <CheckCircle2 className="w-8 h-8 text-success mb-2" />
                     <p className="text-sm font-bold text-foreground">Inventory levels healthy</p>
                     <p className="text-xs text-muted-foreground mt-1">
                       All published products have more than 10 units in stock.
@@ -294,9 +294,9 @@ export function OverviewQueues({
                           <span
                             className={`text-[11px] font-bold px-2.5 py-1 rounded-full shrink-0 ${
                               isOut
-                                ? "bg-red-100 text-red-700 dark:bg-red-950/60 dark:text-red-400"
+                                ? "bg-destructive-soft text-destructive"
                                 : product.stock <= 5
-                                  ? "bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-400"
+                                  ? "bg-warning-soft text-warning"
                                   : "bg-muted text-foreground"
                             }`}
                           >
@@ -328,7 +328,7 @@ export function OverviewQueues({
                         className="p-3 rounded-xl border bg-card flex items-center justify-between gap-3"
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <span className="text-xs font-black text-muted-foreground w-4 text-center shrink-0">
+                          <span className="text-xs font-bold text-muted-foreground w-4 text-center shrink-0">
                             {idx + 1}
                           </span>
                           <ProductThumbnail src={item.image} alt={item.name} />
@@ -343,7 +343,7 @@ export function OverviewQueues({
                           </div>
                         </div>
 
-                        <span className="text-xs font-black text-primary shrink-0">
+                        <span className="text-xs font-bold text-primary shrink-0">
                           {formatCurrency(item.revenue)}
                         </span>
                       </div>
@@ -372,21 +372,21 @@ export function OverviewQueues({
           </CardHeader>
           <CardContent className="p-4 space-y-3">
             <div className="grid grid-cols-3 gap-2 text-center">
-              <div className="p-2 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/60 dark:border-emerald-800/40">
-                <p className="text-[10px] font-bold uppercase text-emerald-700 dark:text-emerald-400">
+              <div className="p-2 rounded-xl bg-success-soft border border-success-border">
+                <p className="text-[10px] font-bold uppercase text-success">
                   On Duty
                 </p>
-                <p className="text-base font-black">{usersAndFleet.onDutyRiders}</p>
+                <p className="text-base font-bold text-foreground">{usersAndFleet.onDutyRiders}</p>
               </div>
-              <div className="p-2 rounded-xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200/60 dark:border-sky-800/40">
-                <p className="text-[10px] font-bold uppercase text-sky-700 dark:text-sky-400">
+              <div className="p-2 rounded-xl bg-info-soft border border-info-border">
+                <p className="text-[10px] font-bold uppercase text-info">
                   In Delivery
                 </p>
-                <p className="text-base font-black">{usersAndFleet.inDeliveryRiders}</p>
+                <p className="text-base font-bold text-foreground">{usersAndFleet.inDeliveryRiders}</p>
               </div>
               <div className="p-2 rounded-xl bg-muted/60 border">
                 <p className="text-[10px] font-bold uppercase text-muted-foreground">Off Duty</p>
-                <p className="text-base font-black">{usersAndFleet.offDutyRiders}</p>
+                <p className="text-base font-bold text-foreground">{usersAndFleet.offDutyRiders}</p>
               </div>
             </div>
 
@@ -439,16 +439,16 @@ export function OverviewQueues({
             <div className="grid grid-cols-2 gap-3">
               <div className="p-3 rounded-xl border bg-muted/20">
                 <p className="text-[11px] font-semibold text-muted-foreground">Total Customers</p>
-                <p className="text-2xl font-black text-foreground mt-0.5">
+                <p className="text-2xl font-bold text-foreground mt-0.5">
                   {usersAndFleet.totalCustomers}
                 </p>
-                <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5">
+                <p className="text-[11px] text-success font-semibold mt-0.5">
                   +{usersAndFleet.newCustomersInRange} in range
                 </p>
               </div>
               <div className="p-3 rounded-xl border bg-muted/20">
                 <p className="text-[11px] font-semibold text-muted-foreground">Active Accounts</p>
-                <p className="text-2xl font-black text-foreground mt-0.5">
+                <p className="text-2xl font-bold text-foreground mt-0.5">
                   {usersAndFleet.activeCustomers}
                 </p>
                 <p className="text-[11px] text-muted-foreground mt-0.5">
@@ -459,14 +459,14 @@ export function OverviewQueues({
 
             <div className="p-3 rounded-xl border bg-card flex items-center justify-between text-xs">
               <span className="text-muted-foreground font-medium">Catalog Stock Value</span>
-              <span className="font-black text-foreground">
+              <span className="font-bold text-foreground">
                 {formatCurrency(data.catalogSummary.catalogValue)}
               </span>
             </div>
             <div className="p-3 rounded-xl border bg-card flex items-center justify-between text-xs">
               <span className="text-muted-foreground font-medium">Cancellation / Return Rate</span>
               <span
-                className={`font-black ${
+                className={`font-bold ${
                   data.kpis.cancellationRate > 15
                     ? "text-destructive"
                     : "text-foreground"
@@ -487,8 +487,8 @@ export function OverviewQueues({
             <span
               className={`text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full ${
                 hasSystemIssues
-                  ? "bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-400"
-                  : "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-400"
+                  ? "bg-warning-soft text-warning"
+                  : "bg-success-soft text-success"
               }`}
             >
               {hasSystemIssues ? "Needs Review" : "Operational"}
@@ -501,8 +501,8 @@ export function OverviewQueues({
                 Failed Stripe Webhooks
               </span>
               <span
-                className={`font-black ${
-                  systemHealth.failedWebhooks > 0 ? "text-destructive" : "text-emerald-600"
+                className={`font-bold ${
+                  systemHealth.failedWebhooks > 0 ? "text-destructive" : "text-success"
                 }`}
               >
                 {systemHealth.failedWebhooks}
@@ -515,8 +515,8 @@ export function OverviewQueues({
                 Failed Payments (Range)
               </span>
               <span
-                className={`font-black ${
-                  systemHealth.failedPayments > 0 ? "text-amber-600" : "text-emerald-600"
+                className={`font-bold ${
+                  systemHealth.failedPayments > 0 ? "text-warning" : "text-success"
                 }`}
               >
                 {systemHealth.failedPayments}
@@ -528,7 +528,7 @@ export function OverviewQueues({
                 <Package className="w-3.5 h-3.5 text-muted-foreground" />
                 Expired Upload Sessions
               </span>
-              <span className="font-black text-foreground">
+              <span className="font-bold text-foreground">
                 {systemHealth.expiredUploadSessions}
               </span>
             </div>

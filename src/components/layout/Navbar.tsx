@@ -26,15 +26,15 @@ export function PublicNavbar() {
   const isCustomerActive = pathname.startsWith("/customer") && !isWishlistActive;
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 w-full border-b border-surface-outline bg-surface-base/95 backdrop-blur-md">
       <div className="container mx-auto px-4 md:px-8 h-16 flex items-center justify-between gap-4">
         {/* Brand */}
         <Link href="/" className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-extrabold text-lg shadow-sm">
+          <div className="w-9 h-9 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-bold text-lg shadow-xs">
             E
           </div>
-          <span className="font-extrabold text-xl tracking-tight">
-            Ecommerce<span className="text-primary">.</span>
+          <span className="font-bold text-xl tracking-[-0.02em] text-primary">
+            Ecommerce<span className="text-secondary-hover">.</span>
           </span>
         </Link>
 
@@ -73,8 +73,8 @@ export function PublicNavbar() {
                   className={cn(
                     "ml-1 sm:ml-1.5 rounded-full text-[10px] font-bold h-4 min-w-4 px-1 flex items-center justify-center transition-colors",
                     isWishlistActive
-                      ? "bg-white text-rose-600"
-                      : "bg-rose-500 text-white"
+                      ? "bg-surface-base text-wishlist"
+                      : "bg-wishlist text-white"
                   )}
                 >
                   {wishlistCount}
@@ -120,10 +120,10 @@ export function PublicNavbar() {
                   <Button
                     size="sm"
                     className={cn(
-                      "rounded-full px-3.5 text-xs font-bold transition-all",
+                      "rounded-full px-3.5 text-xs font-semibold transition-all",
                       isAdminActive
-                        ? "bg-primary text-primary-foreground shadow-sm ring-2 ring-primary/30 hover:bg-primary/90"
-                        : "bg-purple-600 hover:bg-purple-700 text-white"
+                        ? "bg-primary text-primary-foreground shadow-sm ring-2 ring-primary/30 hover:bg-primary-hover"
+                        : "bg-dispatch text-white hover:bg-primary"
                     )}
                   >
                     <LayoutDashboard className="w-3.5 h-3.5 sm:mr-1.5" />
@@ -135,10 +135,10 @@ export function PublicNavbar() {
                   <Button
                     size="sm"
                     className={cn(
-                      "rounded-full px-3.5 text-xs font-bold transition-all",
+                      "rounded-full px-3.5 text-xs font-semibold transition-all",
                       isDeliveryActive
-                        ? "bg-primary text-primary-foreground shadow-sm ring-2 ring-primary/30 hover:bg-primary/90"
-                        : "bg-emerald-600 hover:bg-emerald-700 text-white"
+                        ? "bg-primary text-primary-foreground shadow-sm ring-2 ring-primary/30 hover:bg-primary-hover"
+                        : "bg-success text-success-foreground hover:bg-success/90"
                     )}
                   >
                     <Truck className="w-3.5 h-3.5 sm:mr-1.5" />
@@ -150,9 +150,9 @@ export function PublicNavbar() {
                   <Button
                     size="sm"
                     className={cn(
-                      "rounded-full px-3.5 text-xs font-bold transition-all",
+                      "rounded-full px-3.5 text-xs font-semibold transition-all",
                       isCustomerActive
-                        ? "bg-primary text-primary-foreground shadow-sm ring-2 ring-primary/30 hover:bg-primary/90"
+                        ? "bg-primary text-primary-foreground shadow-sm ring-2 ring-primary/30 hover:bg-primary-hover"
                         : "bg-muted text-foreground hover:bg-muted/80"
                     )}
                   >
@@ -169,10 +169,10 @@ export function PublicNavbar() {
               >
                 <div
                   className={cn(
-                    "flex h-8 w-8 items-center justify-center rounded-full font-extrabold text-[11px] ring-2 hover:scale-105 transition-transform overflow-hidden",
+                    "flex h-8 w-8 items-center justify-center rounded-full font-bold text-[11px] ring-2 hover:scale-105 transition-transform overflow-hidden",
                     (role === "admin" ? isAdminActive : role === "delivery-partner" ? isDeliveryActive : isCustomerActive)
                       ? "bg-primary text-primary-foreground ring-primary shadow-xs"
-                      : "bg-primary/10 text-primary ring-primary/20"
+                      : "bg-treatment-panel text-primary ring-primary/20"
                   )}
                 >
                   {avatarUrl ? (

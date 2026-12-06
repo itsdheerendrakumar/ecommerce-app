@@ -32,10 +32,10 @@ function DeltaPill({ delta }: { delta: number | null }) {
   const isPositive = delta >= 0;
   return (
     <span
-      className={`inline-flex items-center gap-0.5 text-[11px] font-bold px-2 py-0.5 rounded-full ${
+      className={`inline-flex items-center gap-0.5 text-[11px] font-bold px-2 py-0.5 rounded-full border ${
         isPositive
-          ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400"
-          : "bg-red-100 text-red-700 dark:bg-red-950/60 dark:text-red-400"
+          ? "bg-success-soft text-success border-success-border/60"
+          : "bg-destructive-soft text-destructive border-destructive-border/60"
       }`}
     >
       {isPositive ? (
@@ -55,7 +55,7 @@ export function OverviewKpis({ data, isLoading }: OverviewKpisProps) {
         {[1, 2, 3, 4].map((idx) => (
           <Card
             key={idx}
-            className="rounded-2xl border shadow-xs bg-gradient-to-br from-card to-muted/30"
+            className="rounded-2xl border border-surface-outline bg-surface-base"
           >
             <CardHeader className="pb-2">
               <Skeleton className="h-4 w-28" />
@@ -76,23 +76,23 @@ export function OverviewKpis({ data, isLoading }: OverviewKpisProps) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
       {/* 1. Net Revenue */}
-      <Card className="rounded-2xl border shadow-xs bg-gradient-to-br from-card to-muted/30 min-w-0">
+      <Card className="rounded-2xl border border-surface-outline bg-surface-base min-w-0">
         <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
-          <CardTitle className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+          <CardTitle className="text-xs font-bold uppercase tracking-wider text-medium">
             Net Revenue
           </CardTitle>
-          <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+          <div className="w-8 h-8 rounded-xl bg-success-soft text-success flex items-center justify-center">
             <IndianRupee className="w-4 h-4" />
           </div>
         </CardHeader>
         <CardContent className="space-y-2">
           <div className="flex items-baseline justify-between gap-2 flex-wrap">
-            <p className="text-2xl sm:text-3xl font-black text-foreground tracking-tight">
+            <p className="text-2xl sm:text-3xl font-bold text-primary tracking-tight">
               {formatCurrency(kpis.netRevenue)}
             </p>
             <DeltaPill delta={kpis.revenueDeltaPercent} />
           </div>
-          <p className="text-[11px] text-muted-foreground">
+          <p className="text-[11px] text-medium">
             Gross {formatCurrency(kpis.grossRevenue)} • Refunded{" "}
             {formatCurrency(kpis.refundedAmount)}
           </p>
@@ -100,23 +100,23 @@ export function OverviewKpis({ data, isLoading }: OverviewKpisProps) {
       </Card>
 
       {/* 2. Orders & AOV */}
-      <Card className="rounded-2xl border shadow-xs bg-gradient-to-br from-card to-muted/30 min-w-0">
+      <Card className="rounded-2xl border border-surface-outline bg-surface-base min-w-0">
         <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
-          <CardTitle className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+          <CardTitle className="text-xs font-bold uppercase tracking-wider text-medium">
             Total Orders
           </CardTitle>
-          <div className="w-8 h-8 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+          <div className="w-8 h-8 rounded-xl bg-treatment-panel text-primary flex items-center justify-center">
             <ShoppingCart className="w-4 h-4" />
           </div>
         </CardHeader>
         <CardContent className="space-y-2">
           <div className="flex items-baseline justify-between gap-2 flex-wrap">
-            <p className="text-2xl sm:text-3xl font-black text-foreground tracking-tight">
+            <p className="text-2xl sm:text-3xl font-bold text-primary tracking-tight">
               {kpis.totalOrders.toLocaleString("en-IN")}
             </p>
             <DeltaPill delta={kpis.ordersDeltaPercent} />
           </div>
-          <p className="text-[11px] text-muted-foreground">
+          <p className="text-[11px] text-medium">
             Paid: <span className="font-semibold text-foreground">{kpis.paidOrders}</span> • AOV{" "}
             <span className="font-semibold text-foreground">
               {formatCurrency(kpis.averageOrderValue)}
@@ -126,31 +126,31 @@ export function OverviewKpis({ data, isLoading }: OverviewKpisProps) {
       </Card>
 
       {/* 3. Live Fulfillment & Dispatch Queue */}
-      <Card className="rounded-2xl border shadow-xs bg-gradient-to-br from-card to-muted/30 min-w-0">
+      <Card className="rounded-2xl border border-surface-outline bg-surface-base min-w-0">
         <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
-          <CardTitle className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+          <CardTitle className="text-xs font-bold uppercase tracking-wider text-medium">
             Needs Fulfillment
           </CardTitle>
-          <div className="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+          <div className="w-8 h-8 rounded-xl bg-warning-soft text-warning flex items-center justify-center">
             <Clock className="w-4 h-4" />
           </div>
         </CardHeader>
         <CardContent className="space-y-2">
           <div className="flex items-baseline justify-between gap-2 flex-wrap">
-            <p className="text-2xl sm:text-3xl font-black text-amber-600 dark:text-amber-400 tracking-tight">
+            <p className="text-2xl sm:text-3xl font-bold text-warning tracking-tight">
               {kpis.needsFulfillment}
             </p>
             {kpis.unassignedActive > 0 ? (
-              <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-700 dark:bg-red-950/60 dark:text-red-400">
+              <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-destructive-soft text-destructive border border-destructive-border/60">
                 <AlertTriangle className="w-3 h-3" /> {kpis.unassignedActive} unassigned
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 dark:bg-purple-950/60 dark:text-purple-400">
+              <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-dispatch-soft text-dispatch border border-dispatch-border/60">
                 <Truck className="w-3 h-3" /> {kpis.inTransitCount} in transit
               </span>
             )}
           </div>
-          <p className="text-[11px] text-muted-foreground">
+          <p className="text-[11px] text-medium">
             In transit: <span className="font-semibold text-foreground">{kpis.inTransitCount}</span> •
             Delivered rate{" "}
             <span className="font-semibold text-foreground">{kpis.fulfillmentRate}%</span>
@@ -159,31 +159,31 @@ export function OverviewKpis({ data, isLoading }: OverviewKpisProps) {
       </Card>
 
       {/* 4. Published Catalog & Fleet */}
-      <Card className="rounded-2xl border shadow-xs bg-gradient-to-br from-card to-muted/30 min-w-0">
+      <Card className="rounded-2xl border border-surface-outline bg-surface-base min-w-0">
         <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
-          <CardTitle className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+          <CardTitle className="text-xs font-bold uppercase tracking-wider text-medium">
             Active Products
           </CardTitle>
-          <div className="w-8 h-8 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+          <div className="w-8 h-8 rounded-xl bg-info-soft text-info flex items-center justify-center">
             <Package className="w-4 h-4" />
           </div>
         </CardHeader>
         <CardContent className="space-y-2">
           <div className="flex items-baseline justify-between gap-2 flex-wrap">
-            <p className="text-2xl sm:text-3xl font-black text-foreground tracking-tight">
+            <p className="text-2xl sm:text-3xl font-bold text-primary tracking-tight">
               {catalogSummary.publishedProducts}
             </p>
             <span
-              className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
+              className={`text-[11px] font-bold px-2 py-0.5 rounded-full border ${
                 stockAlertsCount > 0
-                  ? "bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-400"
-                  : "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400"
+                  ? "bg-warning-soft text-warning border-warning-border/60"
+                  : "bg-success-soft text-success border-success-border/60"
               }`}
             >
               {stockAlertsCount > 0 ? `${stockAlertsCount} stock alerts` : "Stock healthy"}
             </span>
           </div>
-          <p className="text-[11px] text-muted-foreground">
+          <p className="text-[11px] text-medium">
             Drafts: <span className="font-semibold text-foreground">{catalogSummary.draftProducts}</span> •
             Riders on-duty:{" "}
             <span className="font-semibold text-foreground">

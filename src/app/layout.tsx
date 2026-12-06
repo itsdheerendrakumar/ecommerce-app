@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
+import { Mulish } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import TanstackProvider from "@/components/providers/Tanstack";
@@ -8,10 +8,11 @@ import { Toaster } from "@/components/ui/sonner";
 import { AppShell } from "@/components/layout/AppShell";
 import { Suspense } from "react";
 
-const poppins = Poppins({
+const mulish = Mulish({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700", "800", "900"],
-  variable: "--font-sans",
+  variable: "--font-mulish",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -23,7 +24,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={cn("h-full", "antialiased", "font-sans", poppins.variable)}
+      className={cn("h-full", "antialiased", "font-sans", mulish.variable)}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <Toaster position="top-right" richColors theme="system" />

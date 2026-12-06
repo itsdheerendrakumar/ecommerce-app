@@ -160,7 +160,7 @@ export function DeliveryPartnersTab() {
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
         <Card className="rounded-xl border shadow-2xs">
           <CardContent className="p-3.5 flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-lg bg-info-soft text-info flex items-center justify-center shrink-0">
               <Truck className="w-4 h-4" />
             </div>
             <div>
@@ -172,12 +172,12 @@ export function DeliveryPartnersTab() {
 
         <Card className="rounded-xl border shadow-2xs">
           <CardContent className="p-3.5 flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-lg bg-success-soft text-success flex items-center justify-center shrink-0">
               <CheckCircle className="w-4 h-4" />
             </div>
             <div>
               <p className="text-[11px] font-medium text-muted-foreground">On Duty (Page)</p>
-              <p className="text-lg font-bold tracking-tight text-emerald-600 dark:text-emerald-400">
+              <p className="text-lg font-bold tracking-tight text-success">
                 {onDutyCount}
               </p>
             </div>
@@ -186,12 +186,12 @@ export function DeliveryPartnersTab() {
 
         <Card className="rounded-xl border shadow-2xs">
           <CardContent className="p-3.5 flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-lg bg-info-soft text-info flex items-center justify-center shrink-0">
               <Truck className="w-4 h-4" />
             </div>
             <div>
               <p className="text-[11px] font-medium text-muted-foreground">In Delivery (Page)</p>
-              <p className="text-lg font-bold tracking-tight text-sky-600 dark:text-sky-400">
+              <p className="text-lg font-bold tracking-tight text-info">
                 {inDeliveryCount}
               </p>
             </div>
@@ -200,7 +200,7 @@ export function DeliveryPartnersTab() {
 
         <Card className="rounded-xl border shadow-2xs">
           <CardContent className="p-3.5 flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-zinc-500/10 text-zinc-600 dark:text-zinc-400 flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-lg bg-muted text-medium flex items-center justify-center shrink-0">
               <Bike className="w-4 h-4" />
             </div>
             <div>
@@ -411,7 +411,7 @@ export function DeliveryPartnersTab() {
             return (
               <Card
                 key={partnerId}
-                className="rounded-2xl border border-border/80 shadow-xs hover:border-zinc-300 dark:hover:border-zinc-700 transition-all overflow-hidden flex flex-col justify-between"
+                className="rounded-2xl border border-surface-outline shadow-xs hover:border-mint transition-all overflow-hidden flex flex-col justify-between"
               >
                 <CardContent className="p-5 space-y-4 flex-1">
                   <div className="flex items-start justify-between gap-3">
@@ -440,7 +440,7 @@ export function DeliveryPartnersTab() {
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-1 bg-amber-500/10 text-amber-600 dark:text-amber-400 px-2 py-1 rounded-lg text-xs font-bold shrink-0">
+                    <div className="flex items-center gap-1 bg-warning-soft text-warning px-2 py-1 rounded-lg text-xs font-bold shrink-0">
                       <Star className="w-3.5 h-3.5 fill-current" />
                       <span>{Number(rating).toFixed(1)}</span>
                     </div>
@@ -461,7 +461,7 @@ export function DeliveryPartnersTab() {
                     <div>
                       <p className="text-[11px] text-muted-foreground">Vehicle</p>
                       <div className="flex items-center gap-1.5 mt-0.5">
-                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-md bg-info-soft text-info">
                           <Bike className="w-3 h-3" />
                           {dp?.vehicle_name || "N/A"}
                         </span>
@@ -549,7 +549,7 @@ export function DeliveryPartnersTab() {
 
                     <TableCell>
                       <div className="space-y-0.5 text-xs">
-                        <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400">
+                        <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-md bg-info-soft text-info">
                           <Bike className="w-3 h-3" />
                           {dp?.vehicle_name || "N/A"}
                         </span>
@@ -562,7 +562,7 @@ export function DeliveryPartnersTab() {
                     </TableCell>
 
                     <TableCell className="text-center">
-                      <span className="inline-flex items-center gap-1 bg-amber-500/10 text-amber-600 dark:text-amber-400 px-2 py-0.5 rounded-md text-xs font-bold">
+                      <span className="inline-flex items-center gap-1 bg-warning-soft text-warning px-2 py-0.5 rounded-md text-xs font-bold">
                         <Star className="w-3 h-3 fill-current" />
                         {Number(rating).toFixed(1)}
                       </span>

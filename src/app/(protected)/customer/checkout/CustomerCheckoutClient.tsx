@@ -237,24 +237,24 @@ export default function CustomerCheckoutClient() {
           animate={{ scale: 1, opacity: 1 }}
           className="max-w-md w-full bg-card border rounded-3xl p-6 sm:p-8 shadow-lg space-y-6"
         >
-          <div className="w-20 h-20 bg-emerald-100 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400 rounded-3xl flex items-center justify-center mx-auto shadow-sm">
+          <div className="w-20 h-20 bg-success-soft text-success rounded-3xl flex items-center justify-center mx-auto shadow-sm border border-success-border">
             <CheckCircle2 className="w-10 h-10" />
           </div>
           <div className="space-y-2">
-            <h1 className="text-2xl font-black text-foreground">
+            <h1 className="text-2xl font-bold tracking-tight text-primary">
               Payment Successful!
             </h1>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-medium">
               Your order has been confirmed and placed with the merchant.
             </p>
           </div>
 
           {confirmedOrderNumber && (
-            <div className="p-4 rounded-2xl bg-muted/50 border text-center space-y-1">
-              <span className="text-xs text-muted-foreground uppercase tracking-wider font-semibold">
+            <div className="p-4 rounded-2xl bg-surface-dim border border-surface-outline text-center space-y-1">
+              <span className="text-xs text-medium uppercase tracking-wider font-semibold">
                 Order Tracking Number
               </span>
-              <p className="text-lg font-mono font-black text-primary">
+              <p className="text-lg font-mono font-bold text-primary">
                 {confirmedOrderNumber}
               </p>
             </div>
@@ -262,7 +262,7 @@ export default function CustomerCheckoutClient() {
 
           <div className="flex flex-col gap-2.5 pt-2">
             <Button
-              className="w-full h-12 rounded-xl font-bold shadow-md shadow-primary/20"
+              className="w-full h-12 rounded-full font-semibold shadow-sm"
               onClick={() => router.push("/customer/orders")}
             >
               Track Order Status <ArrowRight className="w-4 h-4 ml-1.5" />
@@ -304,11 +304,11 @@ export default function CustomerCheckoutClient() {
 
   return (
     <div className="w-full max-w-4xl mx-auto space-y-6 sm:space-y-8 pb-16 min-w-0">
-      <div className="border-b pb-4">
-        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+      <div className="border-b border-surface-outline pb-4">
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-primary">
           Express Checkout
         </h1>
-        <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+        <p className="text-xs sm:text-sm text-medium mt-1">
           Complete your delivery address and pay securely via Stripe.
         </p>
       </div>
@@ -456,7 +456,7 @@ export default function CustomerCheckoutClient() {
                                 {typeMeta.label}
                               </span>
                               {addr.is_default && (
-                                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-success-soft text-success border border-success-border/60">
                                   Default
                                 </span>
                               )}
@@ -518,7 +518,7 @@ export default function CustomerCheckoutClient() {
                         <CreditCard className="w-4 h-4 mr-2 text-primary shrink-0" /> 2.
                         Complete Payment via Stripe
                       </span>
-                      <span className="text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-400 px-2.5 py-0.5 rounded-full">
+                      <span className="text-xs font-semibold bg-success-soft text-success border border-success-border/60 px-2.5 py-0.5 rounded-full">
                         Secure
                       </span>
                     </CardTitle>
@@ -531,7 +531,7 @@ export default function CustomerCheckoutClient() {
                         appearance: {
                           theme: "stripe",
                           variables: {
-                            colorPrimary: "#0f172a",
+                            colorPrimary: "#0b383e",
                             borderRadius: "12px",
                           },
                         },
@@ -603,7 +603,7 @@ export default function CustomerCheckoutClient() {
                   <span>Delivery Fee</span>
                   <span className="font-semibold text-foreground">
                     {shippingFee === 0 ? (
-                      <span className="text-emerald-600 font-bold">FREE</span>
+                      <span className="text-savings font-bold">FREE</span>
                     ) : (
                       `₹${shippingFee.toLocaleString("en-IN")}`
                     )}
@@ -615,7 +615,7 @@ export default function CustomerCheckoutClient() {
                     free delivery!
                   </p>
                 )}
-                <div className="border-t pt-2.5 flex justify-between font-black text-base text-foreground">
+                <div className="border-t pt-2.5 flex justify-between font-bold text-base text-foreground">
                   <span>Total Payable</span>
                   <span className="text-primary text-lg">
                     ₹{total.toLocaleString("en-IN")}
@@ -624,8 +624,8 @@ export default function CustomerCheckoutClient() {
               </div>
             </CardContent>
 
-            <CardFooter className="bg-muted/10 border-t p-4 flex items-center justify-center text-xs text-muted-foreground">
-              <ShieldCheck className="w-4 h-4 mr-1.5 text-emerald-600" /> 100%
+            <CardFooter className="bg-surface-dim border-t p-4 flex items-center justify-center text-xs text-medium">
+              <ShieldCheck className="w-4 h-4 mr-1.5 text-savings" /> 100%
               Buyer Protection & Safe Delivery
             </CardFooter>
           </Card>

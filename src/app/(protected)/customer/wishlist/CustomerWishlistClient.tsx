@@ -23,12 +23,12 @@ export default function CustomerWishlistClient() {
 
   return (
     <div className="w-full max-w-5xl mx-auto space-y-6 sm:space-y-8 pb-16 min-w-0">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-surface-outline pb-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">Saved Wishlist</h1>
-          <p className="text-xs sm:text-sm text-muted-foreground mt-1">Keep track of items you wish to purchase later.</p>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-primary">Saved Wishlist</h1>
+          <p className="text-xs sm:text-sm text-medium mt-1">Keep track of items you wish to purchase later.</p>
         </div>
-        <span className="text-xs sm:text-sm font-semibold bg-muted px-3 py-1 rounded-full shrink-0">
+        <span className="text-xs sm:text-sm font-semibold bg-treatment-panel text-primary px-3 py-1 rounded-full shrink-0">
           {wishlistProducts.length} saved
         </span>
       </div>
@@ -39,7 +39,7 @@ export default function CustomerWishlistClient() {
         </div>
       ) : wishlistProducts.length === 0 ? (
         <div className="text-center py-16 sm:py-20 px-4 sm:px-8 bg-card rounded-3xl border border-dashed space-y-4">
-          <div className="flex h-16 w-16 mx-auto items-center justify-center rounded-2xl bg-rose-50 text-rose-500 dark:bg-rose-950/30">
+          <div className="flex h-16 w-16 mx-auto items-center justify-center rounded-2xl bg-wishlist-soft text-wishlist">
             <Heart className="w-8 h-8" />
           </div>
           <h2 className="text-xl sm:text-2xl font-bold">Your wishlist is empty</h2>
@@ -73,21 +73,21 @@ export default function CustomerWishlistClient() {
                   <button
                     type="button"
                     onClick={() => toggleWishlist(product.id)}
-                    className="absolute top-3 right-3 bg-background/80 backdrop-blur-md p-2 rounded-full hover:bg-rose-500 hover:text-white transition-colors text-rose-500 shadow-xs"
+                    className="absolute top-3 right-3 bg-surface-base/90 backdrop-blur-md p-2 rounded-full hover:bg-wishlist hover:text-white transition-colors text-wishlist shadow-xs"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
                 </div>
                 <div className="p-5 flex flex-col flex-1">
-                  <span className="text-[10px] font-bold text-primary uppercase tracking-wider mb-1">
+                  <span className="text-[11px] font-semibold text-primary-hover uppercase tracking-wider mb-1">
                     {product.category}
                   </span>
-                  <h3 className="font-bold text-base line-clamp-1 mb-2 text-foreground">{product.name}</h3>
-                  <p className="font-extrabold text-xl text-primary mb-4">
+                  <h3 className="font-bold text-base line-clamp-1 mb-2 text-high">{product.name}</h3>
+                  <p className="font-bold text-xl text-primary mb-4">
                     ₹{product.price.toLocaleString("en-IN")}
                   </p>
                   <Button
-                    className="w-full mt-auto rounded-xl font-semibold"
+                    className="w-full mt-auto rounded-full font-semibold"
                     onClick={() => {
                       addToCart(product);
                       toggleWishlist(product.id);

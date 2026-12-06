@@ -49,23 +49,21 @@ type ActiveStatusFilter = "all" | "shipped" | "out_for_delivery";
 
 function getCardAccentClass(status: string) {
   if (status === "out_for_delivery") {
-    return "border-l-4 border-l-sky-500";
+    return "border-l-4 border-l-info";
   }
-  return "border-l-4 border-l-purple-500";
+  return "border-l-4 border-l-dispatch";
 }
 
 function getStatusPillConfig(status: string) {
   if (status === "out_for_delivery") {
     return {
       label: "Out for Delivery",
-      className:
-        "bg-sky-100 text-sky-800 dark:bg-sky-950/60 dark:text-sky-400 border-sky-200 dark:border-sky-800/60",
+      className: "bg-info-soft text-info border-info-border",
     };
   }
   return {
     label: "Ready for Pickup",
-    className:
-      "bg-purple-100 text-purple-800 dark:bg-purple-950/60 dark:text-purple-400 border-purple-200 dark:border-purple-800/60",
+    className: "bg-dispatch-soft text-dispatch border-dispatch-border",
   };
 }
 
@@ -174,10 +172,10 @@ export default function DeliveryDashboardClient() {
 
   return (
     <div className="w-full max-w-5xl mx-auto space-y-6 pb-16 min-w-0">
-      <div className="border-b pb-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="border-b border-surface-outline pb-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="min-w-0">
           <div className="flex items-center gap-2.5 flex-wrap">
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">Active Deliveries</h1>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-primary">Active Deliveries</h1>
             {stats?.vehicle?.number && (
               <span className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full bg-muted text-muted-foreground border">
                 <Bike className="w-3.5 h-3.5 text-primary" />
@@ -204,7 +202,7 @@ export default function DeliveryDashboardClient() {
           {stats?.dutyStatus === "off-duty" && (
             <Button
               size="sm"
-              className="rounded-xl h-9 px-3.5 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white gap-1.5"
+              className="rounded-xl h-9 px-3.5 text-xs font-bold bg-success hover:bg-success/90 text-success-foreground gap-1.5"
               disabled={dutyMutation.isPending}
               onClick={() => dutyMutation.mutate("on-duty")}
             >
@@ -247,10 +245,10 @@ export default function DeliveryDashboardClient() {
             <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
               Ready for Pickup
             </span>
-            <Package className="w-4 h-4 text-purple-600" />
+            <Package className="w-4 h-4 text-dispatch" />
           </CardHeader>
           <CardContent className="p-4 pt-0">
-            <div className="text-2xl font-black text-foreground">
+            <div className="text-2xl font-bold text-foreground">
               {!isStatsLoading && (stats?.readyForPickupCount ?? 0)}
               {isStatsLoading && <Skeleton className="h-8 w-14" />}
             </div>
@@ -263,10 +261,10 @@ export default function DeliveryDashboardClient() {
             <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
               Out for Delivery
             </span>
-            <Truck className="w-4 h-4 text-sky-600" />
+            <Truck className="w-4 h-4 text-info" />
           </CardHeader>
           <CardContent className="p-4 pt-0">
-            <div className="text-2xl font-black text-sky-600 dark:text-sky-400">
+            <div className="text-2xl font-bold text-info">
               {!isStatsLoading && (stats?.inTransitCount ?? 0)}
               {isStatsLoading && <Skeleton className="h-8 w-14" />}
             </div>
@@ -279,10 +277,10 @@ export default function DeliveryDashboardClient() {
             <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
               Delivered Today
             </span>
-            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+            <CheckCircle2 className="w-4 h-4 text-success" />
           </CardHeader>
           <CardContent className="p-4 pt-0">
-            <div className="text-2xl font-black text-emerald-600 dark:text-emerald-400">
+            <div className="text-2xl font-bold text-success">
               {!isStatsLoading && (stats?.deliveredTodayCount ?? 0)}
               {isStatsLoading && <Skeleton className="h-8 w-14" />}
             </div>
@@ -300,7 +298,7 @@ export default function DeliveryDashboardClient() {
             <IndianRupee className="w-4 h-4 text-primary" />
           </CardHeader>
           <CardContent className="p-4 pt-0">
-            <div className="text-2xl font-black text-foreground">
+            <div className="text-2xl font-bold text-foreground">
               {!isStatsLoading && `₹${(stats?.todayEarnings ?? 0).toLocaleString("en-IN")}`}
               {isStatsLoading && <Skeleton className="h-8 w-20" />}
             </div>
@@ -432,18 +430,18 @@ export default function DeliveryDashboardClient() {
               >
                 <div className="bg-muted/30 border-b px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5 flex-wrap">
-                    <span className="font-mono font-black text-sm text-foreground">
+                    <span className="font-mono font-bold text-sm text-foreground">
                       {order.order_number}
                     </span>
                     <span
                       className={cn(
-                        "text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full border",
+                        "text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full border",
                         pill.className
                       )}
                     >
                       {pill.label}
                     </span>
-                    <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-400 inline-flex items-center gap-1">
+                    <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-success-soft text-success border border-success-border/60 inline-flex items-center gap-1">
                       <ShieldCheck className="w-3 h-3" /> Prepaid
                     </span>
                   </div>
@@ -464,7 +462,7 @@ export default function DeliveryDashboardClient() {
                         <span>{fullAddress}</span>
                       </p>
                       {order.notes && (
-                        <div className="mt-2 p-2.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 text-xs text-amber-800 dark:text-amber-300 flex items-start gap-1.5">
+                        <div className="mt-2 p-2.5 rounded-xl bg-warning-soft border border-warning-border text-xs text-warning flex items-start gap-1.5">
                           <StickyNote className="w-3.5 h-3.5 shrink-0 mt-0.5" />
                           <span>{order.notes}</span>
                         </div>
@@ -508,7 +506,7 @@ export default function DeliveryDashboardClient() {
                           href={`tel:${phone}`}
                           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border bg-background hover:bg-muted text-xs font-semibold text-foreground transition-colors"
                         >
-                          <Phone className="w-3.5 h-3.5 text-emerald-600" /> Call
+                          <Phone className="w-3.5 h-3.5 text-success" /> Call
                         </a>
                       )}
                       <a
@@ -533,7 +531,7 @@ export default function DeliveryDashboardClient() {
                       {order.order_status === "shipped" && (
                         <Button
                           size="sm"
-                          className="w-full sm:w-auto rounded-xl h-9 px-4 text-xs font-bold bg-sky-600 hover:bg-sky-700 text-white"
+                          className="w-full sm:w-auto rounded-xl h-9 px-4 text-xs font-bold bg-info hover:bg-info/90 text-info-foreground"
                           disabled={orderStatusMutation.isPending}
                           onClick={() =>
                             orderStatusMutation.mutate({
@@ -549,7 +547,7 @@ export default function DeliveryDashboardClient() {
                       {order.order_status === "out_for_delivery" && (
                         <Button
                           size="sm"
-                          className="w-full sm:w-auto rounded-xl h-9 px-4 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white"
+                          className="w-full sm:w-auto rounded-xl h-9 px-4 text-xs font-bold bg-success hover:bg-success/90 text-success-foreground"
                           disabled={orderStatusMutation.isPending}
                           onClick={() => setConfirmDeliveryOrder(order)}
                         >
