@@ -23,11 +23,16 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { queryKeys } from "@/constants/query-key";
 import { getProfile, login } from "@/lib/client-api/auth";
-import type { LoginPayload, PendingGoogleSignup } from "@/lib/client-api/auth/types";
+import type {
+  LoginPayload,
+  MfaChallengeData,
+  PendingGoogleSignup,
+} from "@/lib/client-api/auth/types";
 import { useAuthSuccess } from "@/hooks/useAuthSuccess";
 import { getApiErrorMessage } from "./auth-form-utils";
 import { GoogleAuthButton } from "./GoogleAuthButton";
 import { GoogleCompleteProfileForm } from "./GoogleCompleteProfileForm";
+import { MfaVerifyForm } from "./MfaVerifyForm";
 import { toast } from "sonner";
 
 const ROLE_CREDENTIALS = [
@@ -54,6 +59,7 @@ const ROLE_CREDENTIALS = [
 export function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [pendingGoogleSignup, setPendingGoogleSignup] = useState<PendingGoogleSignup | null>(null);
+  const [pendingMfa, setPendingMfa] = useState<MfaChallengeData | null>(null);
   const [isGooglePending, setIsGooglePending] = useState(false);
   const queryClient = useQueryClient();
   const handleAuthSuccess = useAuthSuccess();
@@ -74,7 +80,14 @@ export function LoginForm() {
 
   const loginMutation = useMutation({
     mutationFn: async (payload: LoginPayload) => {
-      await login(payload);
+      const loginResult = await login(payload);
+      if (loginResult.status === "mfa_required") {
+        return {
+          status: "mfa_required" as const,
+          challenge: loginResult,
+        };
+      }
+
       const profile = await queryClient.fetchQuery({
         queryKey: [queryKeys.me],
         queryFn: getProfile,
@@ -84,10 +97,18 @@ export function LoginForm() {
       if (!loggedInUser) {
         throw new Error("Unable to fetch user profile");
       }
-      return loggedInUser;
+      return {
+        status: "authenticated" as const,
+        user: loggedInUser,
+      };
     },
-    onSuccess: (loggedInUser) => {
-      handleAuthSuccess(loggedInUser, "Signed in successfully!");
+    onSuccess: (result) => {
+      if (result.status === "mfa_required") {
+        setPendingMfa(result.challenge);
+        toast.success("Verification code sent to your email.");
+        return;
+      }
+      handleAuthSuccess(result.user, "Signed in successfully!");
     },
     onError: (error: unknown) => {
       toast.error(getApiErrorMessage(error, "Invalid credentials"));
@@ -117,6 +138,18 @@ export function LoginForm() {
       <GoogleCompleteProfileForm
         pending={pendingGoogleSignup}
         onCancel={() => setPendingGoogleSignup(null)}
+      />
+    );
+  }
+
+  if (pendingMfa) {
+    return (
+      <MfaVerifyForm
+        challenge={pendingMfa}
+        onBack={() => setPendingMfa(null)}
+        onVerified={(loggedInUser) =>
+          handleAuthSuccess(loggedInUser, "Signed in successfully!")
+        }
       />
     );
   }

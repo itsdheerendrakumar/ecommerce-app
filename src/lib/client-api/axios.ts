@@ -45,6 +45,8 @@ const refreshClient = axios.create({
 const EXCLUDED_REFRESH_ENDPOINTS = [
     "/refresh",
     "/login",
+    "/mfa/verify",
+    "/mfa/resend",
     "/signup",
     "/logout",
     "/google",

@@ -28,6 +28,7 @@ import {
   MapPin,
 } from "lucide-react";
 import { SavedAddressesTab } from "@/components/customer/SavedAddressesTab";
+import { TwoFactorAuthCard } from "@/components/common/TwoFactorAuthCard";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 
@@ -517,27 +518,8 @@ export function ChangePasswordCard() {
         </CardContent>
       </Card>
 
-      {/* Two-Factor Authentication Info Card */}
-      <Card className="rounded-2xl border shadow-xs">
-        <CardHeader>
-          <CardTitle className="text-base flex items-center gap-2">
-            <Shield className="w-4 h-4 text-primary" /> Two-Factor Authentication (2FA)
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 p-3.5 border rounded-xl bg-muted/20">
-            <div>
-              <p className="font-semibold text-sm">Authenticator App (TOTP)</p>
-              <p className="text-xs text-muted-foreground mt-0.5">
-                Use apps like Google Authenticator or 1Password for an added layer of login security.
-              </p>
-            </div>
-            <span className="px-2.5 py-1 text-[11px] font-bold rounded-full bg-success-soft text-success border border-success-border/60 shrink-0">
-              Enabled
-            </span>
-          </div>
-        </CardContent>
-      </Card>
+      {/* Two-Factor Authentication Card */}
+      <TwoFactorAuthCard />
     </div>
   );
 }

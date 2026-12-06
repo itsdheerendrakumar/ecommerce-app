@@ -3,13 +3,16 @@ import type {
   SignupPayload,
   LoginPayload,
   SignupResponse,
-  LoginResponse,
+  LoginResult,
   ProfileResponse,
   GoogleAuthCodePayload,
   GoogleAuthResponse,
   GoogleCompleteSignupPayload,
   ForgotPasswordPayload,
   ResetPasswordPayload,
+  MfaChallengeData,
+  MfaVerifyPayload,
+  MfaResendPayload,
 } from "./types";
 
 export async function signup(payload: SignupPayload): Promise<SignupResponse> {
@@ -17,9 +20,58 @@ export async function signup(payload: SignupPayload): Promise<SignupResponse> {
   return response.data;
 }
 
-export async function login(payload: LoginPayload): Promise<LoginResponse> {
-  const response = await instance.post<LoginResponse>("/login", payload);
-  return response.data;
+export async function login(payload: LoginPayload): Promise<LoginResult> {
+  const response = await instance.post<{
+    message: string;
+    data: { data: LoginResult };
+  }>("/login", payload);
+  return response.data.data.data;
+}
+
+export async function verifyLoginMfa(
+  payload: MfaVerifyPayload
+): Promise<{ status: "authenticated" }> {
+  const response = await instance.post<{
+    message: string;
+    data: { data: { status: "authenticated" } };
+  }>("/mfa/verify", payload);
+  return response.data.data.data;
+}
+
+export async function resendLoginMfa(
+  payload: MfaResendPayload
+): Promise<MfaChallengeData> {
+  const response = await instance.post<{
+    message: string;
+    data: { data: MfaChallengeData };
+  }>("/mfa/resend", payload);
+  return response.data.data.data;
+}
+
+export async function initiateMfaSetup(): Promise<MfaChallengeData> {
+  const response = await instance.post<{
+    message: string;
+    data: { data: MfaChallengeData };
+  }>("/mfa/setup", {});
+  return response.data.data.data;
+}
+
+export async function verifyMfaSetup(
+  payload: MfaVerifyPayload
+): Promise<{ mfaEnabled: true }> {
+  const response = await instance.post<{
+    message: string;
+    data: { data: { mfaEnabled: true } };
+  }>("/mfa/setup/verify", payload);
+  return response.data.data.data;
+}
+
+export async function disableMfa(): Promise<{ mfaEnabled: false }> {
+  const response = await instance.post<{
+    message: string;
+    data: { data: { mfaEnabled: false } };
+  }>("/mfa/disable", {});
+  return response.data.data.data;
 }
 
 export async function authenticateWithGoogle(

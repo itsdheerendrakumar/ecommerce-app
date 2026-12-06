@@ -31,11 +31,31 @@ export interface UpdateProfilePayload {
   newPassword?: string;
 }
 
+export interface MfaChallengeData {
+  mfaToken: string;
+  maskedEmail: string;
+  expiresInSeconds: number;
+  resendCooldownSeconds: number;
+}
+
+export type LoginResult =
+  | { status: "authenticated" }
+  | ({ status: "mfa_required" } & MfaChallengeData);
+
 export interface LoginResponse {
-  data?: {
-    message: string;
-  };
   message?: string;
+  data?: {
+    data: LoginResult;
+  };
+}
+
+export interface MfaVerifyPayload {
+  mfaToken: string;
+  otp: string;
+}
+
+export interface MfaResendPayload {
+  mfaToken: string;
 }
 
 export interface UserProfile {
@@ -48,6 +68,7 @@ export interface UserProfile {
   profile_picture?: string;
   dob?: string | Date;
   phone?: string;
+  mfaEnabled?: boolean;
   deliveryPartner?: IDeliveryPartnerProfile | null;
   createdAt?: string | Date;
   updatedAt?: string | Date;

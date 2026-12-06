@@ -51,6 +51,36 @@ const userSchema = new Schema(
             type: Date,
             select: false,
         },
+        mfaEnabled: {
+            type: Boolean,
+            default: false,
+        },
+        mfaChallengeIdHash: {
+            type: String,
+            select: false,
+        },
+        mfaOtpHash: {
+            type: String,
+            select: false,
+        },
+        mfaOtpExpiresAt: {
+            type: Date,
+            select: false,
+        },
+        mfaOtpLastSentAt: {
+            type: Date,
+            select: false,
+        },
+        mfaOtpAttempts: {
+            type: Number,
+            default: 0,
+            select: false,
+        },
+        mfaChallengePurpose: {
+            type: String,
+            enum: ["login", "setup"],
+            select: false,
+        },
     },
     {
         timestamps: true,
