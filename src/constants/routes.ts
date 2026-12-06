@@ -153,6 +153,22 @@ export const SIDEBAR_ROLE_CONFIGS: Record<string, RoleSidebarConfig> = {
   },
 };
 
+export function getRoleHomeRoute(role?: string | null): string {
+  if (role === "admin") return APP_ROUTES.ADMIN.DASHBOARD;
+  if (role === "delivery-partner") return APP_ROUTES.DELIVERY.PORTAL;
+  return APP_ROUTES.PUBLIC.HOME;
+}
+
+export function isRoleAllowedOnPath(
+  pathname: string,
+  role?: string | null
+): boolean {
+  if (pathname.startsWith("/admin")) return role === "admin";
+  if (pathname.startsWith("/delivery")) return role === "delivery-partner";
+  if (pathname.startsWith("/customer")) return role === "customer";
+  return true;
+}
+
 export function getSidebarRoleConfig(
   role?: string | null,
   isAuthenticated = false

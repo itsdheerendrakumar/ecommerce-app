@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -24,8 +24,6 @@ import { Label } from "@/components/ui/label";
 import { useMutation } from "@tanstack/react-query";
 import { signup } from "@/lib/client-api/auth";
 import type { PendingGoogleSignup, SignupPayload } from "@/lib/client-api/auth/types";
-import { useRouter } from "next/navigation";
-import { useAppStore } from "@/store/useAppStore";
 import { GoogleAuthButton } from "./GoogleAuthButton";
 import { GoogleCompleteProfileForm } from "./GoogleCompleteProfileForm";
 
@@ -34,8 +32,6 @@ export function SignupForm() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [pendingGoogleSignup, setPendingGoogleSignup] = useState<PendingGoogleSignup | null>(null);
   const [isGooglePending, setIsGooglePending] = useState(false);
-  const router = useRouter();
-  const {user} = useAppStore();
 
   const {
     register,
@@ -67,10 +63,6 @@ export function SignupForm() {
   })
 
   const passwordValue = watch("password") || "";
-
-  useEffect(() => {
-    if(user) router.push("/")
-  }, [user, router]);
 
   if (pendingGoogleSignup) {
     return (

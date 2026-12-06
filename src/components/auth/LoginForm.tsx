@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -20,11 +20,12 @@ import {
 import { loginSchema, type LoginFormData } from "@/lib/validations/auth";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
-import { useMutation } from "@tanstack/react-query";
-import { login } from "@/lib/client-api/auth";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { queryKeys } from "@/constants/query-key";
+import { getProfile, login } from "@/lib/client-api/auth";
 import type { LoginPayload, PendingGoogleSignup } from "@/lib/client-api/auth/types";
-import { useRouter } from "next/navigation";
-import { useAppStore } from "@/store/useAppStore";
+import { useAuthSuccess } from "@/hooks/useAuthSuccess";
+import { getApiErrorMessage } from "./auth-form-utils";
 import { GoogleAuthButton } from "./GoogleAuthButton";
 import { GoogleCompleteProfileForm } from "./GoogleCompleteProfileForm";
 import { toast } from "sonner";
@@ -54,8 +55,8 @@ export function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [pendingGoogleSignup, setPendingGoogleSignup] = useState<PendingGoogleSignup | null>(null);
   const [isGooglePending, setIsGooglePending] = useState(false);
-  const router = useRouter();
-  const { user } = useAppStore();
+  const queryClient = useQueryClient();
+  const handleAuthSuccess = useAuthSuccess();
   const {
     register,
     handleSubmit,
@@ -72,14 +73,26 @@ export function LoginForm() {
   });
 
   const loginMutation = useMutation({
-    mutationFn: (payload: LoginPayload) => login(payload),
-    onSuccess: () => {
-      router.push("/");
+    mutationFn: async (payload: LoginPayload) => {
+      await login(payload);
+      const profile = await queryClient.fetchQuery({
+        queryKey: [queryKeys.me],
+        queryFn: getProfile,
+        staleTime: 0,
+      });
+      const loggedInUser = profile.user ?? profile.data?.data ?? null;
+      if (!loggedInUser) {
+        throw new Error("Unable to fetch user profile");
+      }
+      return loggedInUser;
     },
-    onError: (error) => {
-      toast.error("Invalid credentials");
-    }
-  })
+    onSuccess: (loggedInUser) => {
+      handleAuthSuccess(loggedInUser, "Signed in successfully!");
+    },
+    onError: (error: unknown) => {
+      toast.error(getApiErrorMessage(error, "Invalid credentials"));
+    },
+  });
 
   const rememberMe = watch("rememberMe");
   const currentEmail = watch("email");
@@ -98,10 +111,6 @@ export function LoginForm() {
       ? "border-destructive focus:border-transparent focus:ring-2 focus:ring-destructive/60"
       : "border-border/80 hover:border-zinc-400 dark:hover:border-zinc-600 focus:border-transparent focus:ring-2 focus:ring-primary/70"
     }`;
-
-  useEffect(() => {
-    if (user) router.push("/")
-  }, [user, router]);
 
   if (pendingGoogleSignup) {
     return (

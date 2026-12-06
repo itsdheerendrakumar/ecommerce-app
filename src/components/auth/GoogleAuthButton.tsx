@@ -1,42 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import { useGoogleLogin, useGoogleOAuth } from "@react-oauth/google";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
-import { queryKeys } from "@/constants/query-key";
 import { authenticateWithGoogle } from "@/lib/client-api/auth";
-import type {
-  PendingGoogleSignup,
-  UserProfile,
-} from "@/lib/client-api/auth/types";
-import { useAppStore } from "@/store/useAppStore";
-
-export function useGoogleAuthSuccess() {
-  const router = useRouter();
-  const queryClient = useQueryClient();
-  const setUser = useAppStore((state) => state.setUser);
-
-  return useCallback(
-    (user: UserProfile, message: string) => {
-      setUser(user);
-      queryClient.setQueryData([queryKeys.me], { user });
-      queryClient.invalidateQueries({ queryKey: [queryKeys.me] });
-      toast.success(message);
-      const target =
-        user.role === "admin"
-          ? "/admin/dashboard"
-          : user.role === "delivery-partner"
-            ? "/delivery"
-            : "/";
-      router.push(target);
-      router.refresh();
-    },
-    [queryClient, router, setUser]
-  );
-}
+import type { PendingGoogleSignup } from "@/lib/client-api/auth/types";
+import { useAuthSuccess } from "@/hooks/useAuthSuccess";
 
 interface GoogleAuthButtonProps {
   mode: "login" | "signup";
@@ -55,7 +26,7 @@ export function GoogleAuthButton({
 }: GoogleAuthButtonProps) {
   const { clientId, scriptLoadedSuccessfully } = useGoogleOAuth();
   const [isPopupActive, setIsPopupActive] = useState(false);
-  const handleAuthSuccess = useGoogleAuthSuccess();
+  const handleAuthSuccess = useAuthSuccess();
 
   const googleMutation = useMutation({
     mutationFn: authenticateWithGoogle,
@@ -65,7 +36,8 @@ export function GoogleAuthButton({
           result.user,
           mode === "signup"
             ? "Welcome back! Signed in with Google."
-            : "Signed in with Google successfully!"
+            : "Signed in with Google successfully!",
+          { syncProfile: true }
         );
         return;
       }

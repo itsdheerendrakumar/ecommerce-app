@@ -25,7 +25,7 @@ import type { PendingGoogleSignup } from "@/lib/client-api/auth/types";
 import { DatePicker } from "@/components/common/DatePicker";
 import { Label } from "@/components/ui/label";
 import { getInitials } from "@/lib/utils";
-import { useGoogleAuthSuccess } from "./GoogleAuthButton";
+import { useAuthSuccess } from "@/hooks/useAuthSuccess";
 
 interface GoogleCompleteProfileFormProps {
   pending: PendingGoogleSignup;
@@ -36,7 +36,7 @@ export function GoogleCompleteProfileForm({
   pending,
   onCancel,
 }: GoogleCompleteProfileFormProps) {
-  const handleAuthSuccess = useGoogleAuthSuccess();
+  const handleAuthSuccess = useAuthSuccess();
 
   const {
     register,
@@ -58,7 +58,8 @@ export function GoogleCompleteProfileForm({
       if (result.status === "authenticated") {
         handleAuthSuccess(
           result.user,
-          "Account created with Google successfully!"
+          "Account created with Google successfully!",
+          { syncProfile: true }
         );
       }
     },
