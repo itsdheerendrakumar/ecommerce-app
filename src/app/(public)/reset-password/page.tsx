@@ -7,8 +7,12 @@ import { ResetPasswordForm } from "@/components/auth/ResetPasswordForm";
 import { verifyResetToken } from "@/services/forgot-password";
 
 export const metadata: Metadata = {
-  title: "Reset Password | Ecommerce",
+  title: "Reset Password",
   description: "Set a new password for your Ecommerce account.",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 async function ResetPasswordContent({

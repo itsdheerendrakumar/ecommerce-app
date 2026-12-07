@@ -15,6 +15,7 @@ import {
   createNotificationService,
   notifyAdminsService,
 } from "@/services/notification.service";
+import { revalidatePublicCatalog } from "@/services/public-product.service";
 
 /**
  * Service to process verified Stripe webhook events.
@@ -226,6 +227,9 @@ async function handlePaymentIntentSucceeded(paymentIntent: Stripe.PaymentIntent)
       { $inc: { stock: -item.quantity } }
     );
   }
+  revalidatePublicCatalog(
+    fulfilledOrder.items.map((item) => item.product_id.toString())
+  );
 
   const metadata = {
     order_number: fulfilledOrder.order_number,

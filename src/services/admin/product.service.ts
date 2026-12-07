@@ -17,6 +17,7 @@ import {
   deleteCloudinaryAssets,
   CloudinarySignedUploadConfig,
 } from "@/lib/cloudinary";
+import { revalidatePublicCatalog } from "@/services/public-product.service";
 
 const SESSION_TTL_MS = 60 * 60 * 1000; // 1 hour
 
@@ -360,6 +361,7 @@ export async function publishProduct(
 
   product.status = "published";
   await product.save();
+  revalidatePublicCatalog([productId]);
 
   return product;
 }

@@ -25,6 +25,7 @@ import {
   dismissEntityNotificationsForRecipientService,
   notifyAdminsService,
 } from "@/services/notification.service";
+import { revalidatePublicCatalog } from "@/services/public-product.service";
 
 const CANCELLABLE_STATUSES: Record<"customer" | "admin", OrderStatus[]> = {
   customer: ["pending", "confirmed", "processing"],
@@ -336,6 +337,7 @@ export async function restoreOrderInventoryStock(items: IOrder["items"]): Promis
       },
     }))
   );
+  revalidatePublicCatalog(items.map((item) => item.product_id.toString()));
 }
 
 async function resolveCapturedPayment(

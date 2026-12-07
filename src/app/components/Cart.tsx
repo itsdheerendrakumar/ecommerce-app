@@ -6,6 +6,7 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/componen
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { ShoppingBag, Trash2, ArrowRight } from "lucide-react";
+import { StoreImage } from "@/components/common/StoreImage";
 
 export default function Cart() {
   const { cart, removeFromCart, updateCartQuantity } = useAppStore();
@@ -34,7 +35,7 @@ export default function Cart() {
             <CardHeader>
               <CardTitle className="text-xl sm:text-2xl font-bold">Your cart is currently empty</CardTitle>
               <p className="text-xs sm:text-sm text-muted-foreground max-w-sm mx-auto mt-2">
-                Looks like you haven't added anything to your cart yet. Explore our collection of premium items.
+                Looks like you haven&apos;t added anything to your cart yet. Explore our collection of premium items.
               </p>
             </CardHeader>
             <CardFooter className="justify-center pt-4">
@@ -56,11 +57,15 @@ export default function Cart() {
                   <Card className="rounded-2xl overflow-hidden border">
                     <CardContent className="flex flex-col sm:flex-row items-stretch sm:items-center p-4 sm:p-5 gap-4 sm:gap-5">
                       <div className="flex items-center gap-4 flex-1 min-w-0">
-                        <img
-                          src={item.product.images[0]}
-                          alt={item.product.name}
-                          className="w-20 h-20 sm:w-24 sm:h-24 object-cover rounded-xl border shrink-0 bg-muted"
-                        />
+                        <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-xl border shrink-0 bg-muted overflow-hidden">
+                          <StoreImage
+                            src={item.product.images?.[0]}
+                            alt={item.product.name}
+                            fill
+                            sizes="96px"
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
                         <div className="flex-1 min-w-0 space-y-1 text-left">
                           <span className="text-[10px] font-bold text-primary uppercase tracking-wider">
                             {item.product.category}
@@ -71,6 +76,7 @@ export default function Cart() {
                           <div className="flex items-center justify-start gap-2 pt-1.5">
                             <button
                               type="button"
+                              aria-label={`Decrease quantity of ${item.product.name}`}
                               className="w-7 h-7 rounded-md border flex items-center justify-center text-sm font-bold hover:bg-muted"
                               onClick={() => updateCartQuantity(item.product.id, item.quantity - 1)}
                             >
@@ -79,6 +85,7 @@ export default function Cart() {
                             <span className="w-8 text-center text-xs font-semibold">{item.quantity}</span>
                             <button
                               type="button"
+                              aria-label={`Increase quantity of ${item.product.name}`}
                               className="w-7 h-7 rounded-md border flex items-center justify-center text-sm font-bold hover:bg-muted"
                               onClick={() => updateCartQuantity(item.product.id, item.quantity + 1)}
                             >
