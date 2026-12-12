@@ -14,7 +14,7 @@ export function AuthLayout({ children }: AuthLayoutProps) {
     <div className="relative min-h-dvh w-full flex flex-col lg:flex-row bg-background text-foreground overflow-x-clip">
       <div className="relative hidden lg:flex lg:w-[56%] xl:w-[58%] 2xl:w-[60%] flex-col justify-between p-10 xl:p-14 overflow-hidden border-r border-border/40 bg-hero-canvas">
         <img
-          src="https://images.unsplash.com/photo-1600607686527-6fb886090705?q=80&w=2000&auto=format&fit=crop"
+          src="/images/login-store.jpg"
           alt="Ecommerce Lifestyle Store"
           className="absolute inset-0 w-full h-full object-cover scale-105"
         />
