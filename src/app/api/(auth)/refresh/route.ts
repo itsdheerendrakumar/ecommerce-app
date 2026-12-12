@@ -24,7 +24,13 @@ export const POST = asyncHandler(async () => {
     const access_token = generateJwtToken(decoded.data, "accessToken");
     const mode = process.env.MODE;
 
-    cookieStore.set({ name: "access_token", value: access_token, httpOnly: mode !== "dev" });
+    cookieStore.set({
+        name: "access_token",
+        value: access_token,
+        httpOnly: mode !== "dev",
+        path: "/",
+        sameSite: "lax",
+    });
 
     return Response.json(apiResponse("Token refreshed successfully"), { status: 200 });
 });

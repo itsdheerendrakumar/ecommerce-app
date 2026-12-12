@@ -1,11 +1,10 @@
 import "server-only";
 
-import { cookies } from "next/headers";
 import { OAuth2Client } from "google-auth-library";
 import { connectDb } from "@/lib/db";
 import User from "@/models/user.model";
 import ApiError from "@/lib/api-error";
-import { generateJwtToken } from "@/lib/jsonwebtoken";
+import { issueAuthSessionCookies } from "@/lib/auth-session";
 import type { GoogleCompleteSignupPayload } from "@/lib/validations/auth";
 
 function getGoogleOAuthClient() {
@@ -53,25 +52,6 @@ async function verifyGoogleIdToken(
     name: payload.name?.trim() || "",
     picture: payload.picture?.trim() || "",
   };
-}
-
-async function issueSessionCookies(
-  user: { _id: unknown; role?: string },
-  rememberMe?: boolean
-) {
-  const access_token = generateJwtToken(
-    { _id: user._id, role: user.role },
-    "accessToken"
-  );
-  const refresh_token = generateJwtToken(
-    { _id: user._id, role: user.role },
-    "refreshToken",
-    rememberMe
-  );
-  const cookieStore = await cookies();
-  const mode = process.env.MODE;
-  cookieStore.set({ name: "access_token", value: access_token, httpOnly: mode !== "dev" });
-  cookieStore.set({ name: "refresh_token", value: refresh_token, httpOnly: mode !== "dev" });
 }
 
 function escapeRegExp(value: string): string {
@@ -160,7 +140,7 @@ export async function authenticateWithGoogleCode(params: {
       await existingUser.save();
     }
 
-    await issueSessionCookies(
+    await issueAuthSessionCookies(
       { _id: existingUser._id, role: existingUser.role },
       params.rememberMe
     );
@@ -218,7 +198,7 @@ export async function completeGoogleSignup(payload: GoogleCompleteSignupPayload)
     is_active: true,
   });
 
-  await issueSessionCookies(
+  await issueAuthSessionCookies(
     { _id: user._id, role: user.role },
     payload.rememberMe
   );

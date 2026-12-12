@@ -2,7 +2,10 @@ import "server-only";
 import { cookies } from "next/headers";
 import type { z } from "zod";
 import ApiError from "@/lib/api-error";
-import { generateJwtToken } from "@/lib/jsonwebtoken";
+import {
+  generateJwtToken,
+  getRefreshTokenMaxAgeSeconds,
+} from "@/lib/jsonwebtoken";
 
 export async function parseJsonBody<T>(
   request: Request,
@@ -67,7 +70,12 @@ export async function issueAuthSessionCookies(
   };
 
   cookieStore.set({ name: "access_token", value: accessToken, ...cookieOptions });
-  cookieStore.set({ name: "refresh_token", value: refreshToken, ...cookieOptions });
+  cookieStore.set({
+    name: "refresh_token",
+    value: refreshToken,
+    ...cookieOptions,
+    maxAge: getRefreshTokenMaxAgeSeconds(rememberMe),
+  });
 }
 
 export async function clearAuthSessionCookies(): Promise<void> {

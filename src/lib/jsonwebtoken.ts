@@ -6,6 +6,32 @@ const acessTokenExpiry = process.env.ACCESS_TOEKEN_EXPIRY
 const refreshTokenExpiry = process.env.REFRESH_TOEKEN_EXPIRY
 const jwtSecret = process.env.JWT_SECRET ?? ""
 
+export function getRefreshTokenMaxAgeSeconds(rememberMe?: boolean): number | undefined {
+    const expiry = rememberMe ? refreshTokenExpiry : "30m";
+    if (!expiry) return undefined;
+
+    const match = /^\s*(\d+(?:\.\d+)?)\s*(ms|milliseconds?|s|seconds?|m|minutes?|h|hours?|d|days?|w|weeks?|y|years?)?\s*$/i.exec(expiry);
+    if (!match) return undefined;
+
+    const amount = Number(match[1]);
+    const unit = match[2]?.toLowerCase();
+    const millisecondsPerUnit = !unit || unit === "ms" || unit.startsWith("millisecond")
+        ? 1
+        : unit === "s" || unit.startsWith("second")
+          ? 1_000
+          : unit === "m" || unit.startsWith("minute")
+            ? 60_000
+            : unit === "h" || unit.startsWith("hour")
+              ? 3_600_000
+              : unit === "d" || unit.startsWith("day")
+                ? 86_400_000
+                : unit === "w" || unit.startsWith("week")
+                  ? 604_800_000
+                  : 31_557_600_000;
+
+    return Math.ceil((amount * millisecondsPerUnit) / 1_000);
+}
+
 export interface JwtUserPayload {
     _id: unknown;
     role?: string;
